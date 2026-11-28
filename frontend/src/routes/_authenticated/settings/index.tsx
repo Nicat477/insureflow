@@ -20,12 +20,11 @@ function DemoSettings() {
           <select
             value={theme}
             onChange={(e) =>
-              setTheme(e.target.value as 'light' | 'dark' | 'system')
+              setTheme(e.target.value as 'light' | 'dark')
             }
           >
             <option value="light">{t("Light")}</option>
             <option value="dark">{t("Dark")}</option>
-            <option value="system">{t("System default")}</option>
           </select>
         </Field>
       </Panel>

@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
 
-type Theme = 'dark' | 'light' | 'system'
-type ResolvedTheme = Exclude<Theme, 'system'>
+type Theme = 'dark' | 'light'
+type ResolvedTheme = Theme
 
-const DEFAULT_THEME = 'system'
+// InsureFlow explicit theme v2
+const DEFAULT_THEME: Theme = 'light'
 const THEME_COOKIE_NAME = 'vite-ui-theme'
 const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365 // 1 year
 
@@ -40,24 +41,9 @@ export function ThemeProvider({
 }: ThemeProviderProps) {
   const [theme, _setTheme] = useState<Theme>(() => {
     const saved = getCookie(storageKey)
-    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : defaultTheme
+    return saved === 'light' || saved === 'dark' ? saved : defaultTheme
   })
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() =>
-    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  )
-  const resolvedTheme: ResolvedTheme = theme === 'system' ? systemTheme : theme
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const sync = () => setSystemTheme(media.matches ? 'dark' : 'light')
-    sync()
-    if (media.addEventListener) {
-      media.addEventListener('change', sync)
-      return () => media.removeEventListener('change', sync)
-    }
-    media.addListener(sync)
-    return () => media.removeListener(sync)
-  }, [])
+  const resolvedTheme: ResolvedTheme = theme
 
   useEffect(() => {
     const root = document.documentElement
