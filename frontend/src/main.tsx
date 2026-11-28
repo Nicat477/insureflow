@@ -108,3 +108,14 @@ if (!rootElement.innerHTML) {
     </StrictMode>
   )
 }
+
+// Register only the production PWA worker, never during Vite development.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  const register = () => {
+    void navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Website functionality remains available if registration fails.
+    })
+  }
+  if (document.readyState === 'complete') register()
+  else window.addEventListener('load', register, { once: true })
+}
