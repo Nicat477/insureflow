@@ -6,6 +6,7 @@ import { SearchProvider } from '@/context/search-provider'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/components/layout/app-sidebar'
 import { SkipToMain } from '@/components/skip-to-main'
+import { MobileNavigation } from './mobile-navigation'
 
 type AuthenticatedLayoutProps = {
   children?: React.ReactNode
@@ -22,7 +23,7 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
           <SidebarInset
             className={cn(
               // Set content container, so we can use container queries
-              '@container/content min-w-0',
+              '@container/content min-w-0 if-mobile-workspace',
 
               // If layout is fixed, set the height
               // to 100svh to prevent overflow
@@ -35,6 +36,7 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
           >
             {children ?? <Outlet />}
           </SidebarInset>
+          <MobileNavigation />
         </SidebarProvider>
       </LayoutProvider>
     </SearchProvider>
