@@ -1,7 +1,7 @@
 .if-mobile-nav { display: none; }
 @media (max-width: 767px) {
   .if-mobile-workspace {
-    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(86px + var(--if-safe-bottom));
   }
   .if-mobile-nav {
     position: fixed;
@@ -11,8 +11,8 @@
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2px;
-    padding: 7px max(5px, env(safe-area-inset-right, 0px)) calc(7px + env(safe-area-inset-bottom, 0px)) max(5px, env(safe-area-inset-left, 0px));
-    background: var(--card);
+    padding: 7px max(5px, var(--if-safe-right)) calc(7px + var(--if-safe-bottom)) max(5px, var(--if-safe-left));
+    background: var(--background);
     color: var(--foreground);
     border-top: 1px solid var(--border);
     box-shadow: 0 -8px 26px rgb(0 0 0 / .07);

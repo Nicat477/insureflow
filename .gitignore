@@ -8,3 +8,13 @@ dist/
 *.rar
 *.zip
 *.tsbuildinfo
+
+# Android generated files and local signing material
+frontend/android/local.properties
+frontend/android/.gradle/
+frontend/android/**/build/
+frontend/android/app/src/main/assets/public/
+frontend/android/app/src/main/assets/capacitor.config.json
+frontend/android/app/src/main/assets/capacitor.plugins.json
+*.jks
+*.keystore

@@ -63,7 +63,9 @@ async function body(req) {
 }
 const hosted = process.env.HOSTED_DEMO === '1';
 const web = hosted ? hosting({ directory: process.env.STATIC_DIR, password: accounts ? randomUUID() : process.env.DEMO_PASSWORD }) : null;
+const nativeOrigin = 'https://localhost';
 const allowedOrigins = [
+  ...(hosted && accounts ? [nativeOrigin] : []),
   'http://localhost:5173', 'http://127.0.0.1:5173',
   'http://localhost:4173', 'http://127.0.0.1:4173',
   ...(hosted && process.env.RENDER_EXTERNAL_URL ? [new URL(process.env.RENDER_EXTERNAL_URL).origin] : []),
@@ -96,6 +98,17 @@ function serial(fn) {
 }
 const server = http.createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
+  // Android bundled WebView: exact origin only, account mode and HTTPS hosted service only.
+  if (hosted && accounts && path.startsWith('/api/') && req.headers.origin === nativeOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', nativeOrigin);
+    res.setHeader('Vary', 'Origin');
+    if (req.method === 'OPTIONS') {
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Idempotency-Key');
+      res.setHeader('Cache-Control', 'no-store');
+      res.writeHead(204); res.end(); return;
+    }
+  }
   if (req.method === 'GET' && path === '/api/auth/config') return send(res, 200, accounts ? { enabled: true, ...accounts } : { enabled: false });
   if (accounts && req.method === 'GET' && path === '/api/health') {
     try { await storage.checkAccounts(); return send(res, 200, { ok:true, mode:hosted?'hosted-demo':'local-demo', storage:mode, auth:'supabase' }); }

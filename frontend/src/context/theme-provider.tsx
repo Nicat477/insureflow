@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
+import { syncSystemBars } from '@/features/account/native-mobile'
 
 type Theme = 'dark' | 'light' | 'system'
 type ResolvedTheme = Exclude<Theme, 'system'>
@@ -65,6 +66,7 @@ export function ThemeProvider({
     root.classList.add(resolvedTheme)
     const scheme = resolvedTheme === 'dark' ? 'dark' : 'only light'
     root.style.colorScheme = scheme
+    syncSystemBars(resolvedTheme === 'dark')
     document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', scheme)
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolvedTheme === 'dark' ? '#0b1018' : '#f5f7fa')
   }, [resolvedTheme])
