@@ -1,5 +1,4 @@
 import { accountAuthorization } from '@/features/account/account-client'
-import { apiUrl } from '@/features/account/native-mobile'
 import type {
   Policy,
   Claim,
@@ -15,7 +14,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (authorization) headers.set('Authorization', authorization)
   let response: Response
   try {
-    response = await fetch(apiUrl('/api' + path), {
+    response = await fetch('/api' + path, {
       ...init,
       headers,
       signal: AbortSignal.timeout(12000),

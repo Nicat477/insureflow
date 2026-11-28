@@ -1,7 +1,0 @@
-{
-  "appId": "com.insureflow.demo",
-  "appName": "InsureFlow",
-  "webDir": "dist",
-  "server": { "hostname": "localhost", "androidScheme": "https", "cleartext": false },
-  "plugins": { "SystemBars": { "insetsHandling": "css", "style": "LIGHT", "hidden": false } }
-}

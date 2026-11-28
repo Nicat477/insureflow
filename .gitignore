@@ -18,3 +18,9 @@ frontend/android/app/src/main/assets/capacitor.config.json
 frontend/android/app/src/main/assets/capacitor.plugins.json
 *.jks
 *.keystore
+
+# Local Android experiment (not part of PWA)
+/frontend/android/
+/frontend/assets/logo.svg
+*.apk
+*.aab

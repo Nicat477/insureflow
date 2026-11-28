@@ -18,8 +18,7 @@ import { ThemeProvider } from './context/theme-provider'
 import { routeTree } from './routeTree.gen'
 // Styles
 import './styles/index.css'
-import './styles/system-areas.css'
-import { isNative } from '@/features/account/native-mobile'
+import './styles/pwa-system-areas.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -112,7 +111,7 @@ if (!rootElement.innerHTML) {
 }
 
 // Register only the production PWA worker, never during Vite development.
-if (!isNative && import.meta.env.PROD && 'serviceWorker' in navigator) {
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   const register = () => {
     void navigator.serviceWorker.register('/sw.js').catch(() => {
       // Website functionality remains available if registration fails.

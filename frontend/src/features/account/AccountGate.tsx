@@ -5,7 +5,6 @@ import { useQueryClient } from '@tanstack/react-query'
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import { ArrowRight, CheckCircle2, Eye, EyeOff, LoaderCircle, LockKeyhole, Mail, ShieldCheck, UserRound, AlertCircle } from 'lucide-react'
 import { getAccountClient } from './account-client'
-import { googleOAuth, isNative, openWebAccount } from './native-mobile'
 import { useLocale, LanguageSwitcher } from '@/i18n/locale'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { Button } from '@/components/ui/button'
@@ -26,7 +25,7 @@ function AccountLayout({children}:{children:ReactNode}){const t=useWords();retur
 function AccountForm({client,mode,setMode,onReset,initialError}:{client:SupabaseClient;mode:Mode;setMode:(m:Mode)=>void;onReset:()=>void;initialError?:Word}) {
   const t=useWords();const [email,setEmail]=useState(''),[name,setName]=useState(''),[password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState<Word|null>(initialError??null),[notice,setNotice]=useState<Word|null>(null),[pending,setPending]=useState<'register'|'forgot'|null>(null),[visible,setVisible]=useState(false),[confirmVisible,setConfirmVisible]=useState(false),[cooldown,setCooldown]=useState(0);const lock=useRef(false)
   useEffect(()=>{if(cooldown<=0)return;const timer=window.setTimeout(()=>setCooldown(c=>c-1),1000);return ()=>window.clearTimeout(timer)},[cooldown])
-  function change(m:Mode){if(lock.current)return;if(isNative&&(m==='register'||m==='forgot')){void openWebAccount(m).catch(()=>setError('failure'));return;}setError(null);setNotice(null);setPending(null);setPassword('');setConfirm('');setVisible(false);setConfirmVisible(false);setMode(m)}
+  function change(m:Mode){if(lock.current)return;setError(null);setNotice(null);setPending(null);setPassword('');setConfirm('');setVisible(false);setConfirmVisible(false);setMode(m)}
   async function run(action:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(true);setError(null);setNotice(null);try{await action()}catch(e){setError(errorKey(e))}finally{lock.current=false;setBusy(false)}}
   const redirectTo=window.location.origin+'/'
   async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if((mode==='register'||mode==='reset')&&password!==confirm){setError('mismatch');return}await run(async()=>{
@@ -37,7 +36,7 @@ function AccountForm({client,mode,setMode,onReset,initialError}:{client:Supabase
     else {const {error}=await client.auth.updateUser({password});if(error)throw error;toast.success(t('resetDone'));onReset()}
     setPassword('');setConfirm('');setVisible(false);setConfirmVisible(false)
   })}
-  async function googleSignIn(){if(lock.current)return;lock.current=true;setBusy(true);setError(null);setNotice(null);try{await googleOAuth(client,redirectTo)}catch{setError('oauthError')}finally{lock.current=false;setBusy(false)}}
+  async function googleSignIn(){if(lock.current)return;lock.current=true;setBusy(true);setError(null);setNotice(null);try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo,scopes:'openid email profile',queryParams:{prompt:'select_account'}}});if(error)throw error}catch{setError('oauthError')}finally{lock.current=false;setBusy(false)}}
   const googleButton=<div className="if-auth-oauth"><Button variant="outline" type="button" className="if-auth-google" disabled={busy} onClick={()=>void googleSignIn()}><span className="if-auth-google-mark" aria-hidden="true">G</span>{t('google')}</Button><p>{t('googleHint')}</p></div>;
   async function resend(){if(cooldown>0)return;await run(async()=>{const {error}=await client.auth.resend({type:'signup',email:email.trim(),options:{emailRedirectTo:redirectTo}});if(error)throw error;setCooldown(60);setNotice('resendDone')})}
   const title:Word=mode==='login'?'welcome':mode==='register'?'start':mode==='forgot'?'forgotTitle':'resetTitle';const description:Word=mode==='login'?'loginText':mode==='register'?'registerText':mode==='forgot'?'forgotText':'resetText';
@@ -53,7 +52,7 @@ function AccountForm({client,mode,setMode,onReset,initialError}:{client:Supabase
   </form>{mode!=='reset'&&<div className="if-account-links"><span>{mode==='login'?t('noAccount'):t('haveAccount')}</span><button type="button" className="if-auth-link" disabled={busy} onClick={()=>change(mode==='login'?'register':'login')}>{t(mode==='login'?'register':'login')}</button></div>}</div>}</AccountLayout>
 }
 export function AccountGate({children}:{children:ReactNode}) {
-  const t=useWords();const qc=useQueryClient();const [initialError]=useState<Word|undefined>(()=>{const p=new URLSearchParams(window.location.hash.slice(1));return p.has('error')||new URLSearchParams(window.location.search).has('error')?'badLink':undefined});const [client,setClient]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0),[mode,setMode]=useState<Mode>(()=>{if(new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery')return 'reset';const requested=new URLSearchParams(window.location.search).get('account');return !isNative&&(requested==='register'||requested==='forgot')?requested:'login'});
+  const t=useWords();const qc=useQueryClient();const [initialError]=useState<Word|undefined>(()=>{const p=new URLSearchParams(window.location.hash.slice(1));return p.has('error')||new URLSearchParams(window.location.search).has('error')?'badLink':undefined});const [client,setClient]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0),[mode,setMode]=useState<Mode>(()=>new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery'?'reset':'login');
   useEffect(()=>{let active=true;let unsubscribe:(()=>void)|undefined;let previous:string|null|undefined;
     void getAccountClient().then(c=>{if(!active)return;setClient(c);if(!c){setReady(true);return}
       const {data}=c.auth.onAuthStateChange((event,next)=>{if(!active)return;const id=next?.user.id??null;if(previous!==id){qc.clear();previous=id}if(event==='PASSWORD_RECOVERY')setMode('reset');if(event==='SIGNED_OUT')setMode('login');setSession(next);setReady(true)});unsubscribe=()=>data.subscription.unsubscribe();
