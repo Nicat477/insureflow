@@ -61,3 +61,5 @@
 @media (prefers-reduced-motion: reduce) {
   .if-mobile-nav__item { transition: none; }
 }
+
+@media(max-width:767px){.if-mobile-nav__item { min-height:60px; }.if-mobile-nav { box-shadow:0 -6px 20px color-mix(in srgb,var(--foreground) 6%,transparent); }}

@@ -5,6 +5,8 @@ import { api } from './api'
 import { integrations } from './integrationApi'
 import { products } from './types'
 import { PolicyChart } from './Visuals'
+import { ProductTiles } from './Redesign'
+import { ShieldCheck, FileText, Users, Wallet } from 'lucide-react'
 import { Heading, Panel, Status, Table, QueryState, useData } from './ui'
 export default function InsuranceOverview() {
   const { t, money } = useLocale()
@@ -57,13 +59,17 @@ export default function InsuranceOverview() {
                     .reduce((n, p) => n + p.premium, 0),
                 ),
               ],
-            ].map(([label, value]) => (
+            ].map(([label, value], index) => {
+              const Icon = [ShieldCheck, FileText, Users, Wallet][index]
+              return (
               <div className="if-metric" key={label}>
+                <Icon size={22} className="mb-2 text-primary" aria-hidden="true"/>
                 <span>{t(String(label))}</span>
                 <strong>{value}</strong>
               </div>
-            ))}
+            )})}
           </div>
+          <ProductTiles />
           <div className="if-grid">
             <Panel
               title="Policy distribution"

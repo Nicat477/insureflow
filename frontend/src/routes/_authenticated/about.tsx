@@ -1,3 +1,4 @@
+import { MotionShowcase } from '@/features/insurance/MotionExperience'
 // InsureFlow About workspace
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
@@ -41,6 +42,7 @@ function AboutPage() {
         </div>
         <div><Photo file="about-banner.jpg" fallback="baku-dashboard.jpg" /><p className="if-muted mt-2">{t('Illustrative photo')}</p></div>
       </section>
+      <MotionShowcase />
       <section className="if-about-section">
         <h2>{t('Our insurance categories')}</h2>
         <p className="if-muted">{t('Explore the illustrative premium calculator for each category.')}</p>

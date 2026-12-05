@@ -9,6 +9,7 @@ import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { connectPostgres, storageMode } from './postgres-store.mjs';
 import { authConfig, verifiedUser } from './account-auth.mjs';
+import { isWorkspaceRead, readWorkspaceEndpoint, workspaceCustomers } from './workspace-reads.mjs';
 const accounts = authConfig();
 // InsureFlow PostgreSQL storage v1
 const mode = storageMode();
@@ -133,6 +134,12 @@ const server = http.createServer(async (req, res) => {
     }
     if (path !== '/api' && !path.startsWith('/api/')) { void web.serve(req, res, path); return; }
   }
+  // The user ID comes exclusively from the existing verified bearer-token guard.
+  // Read-only routes never use activeSnapshot or the global mutable db.
+  if (accounts && userId && isWorkspaceRead(req.method, path)) {
+    try { return send(res, 200, await readWorkspaceEndpoint(path, userId, storage, external)); }
+    catch { return send(res, 503, { message: 'Request could not be completed.' }); }
+  }
   return serial(async () => {
     if (!storage) return handle(req, res, path);
     try {
@@ -188,29 +195,8 @@ async function handle(req, res, path) {
         return send(res, 200, await external.payments());
       if (req.method === 'GET' && path === '/api/integrations/deals')
         return send(res, 200, await external.deals());
-      if (req.method === 'GET' && path === '/api/customers') {
-        const names = [
-          ...new Set([
-            ...db.policies.map((p) => p.customer),
-            ...(db.applications || []).map((a) => a.customer),
-          ]),
-        ];
-        const added = db.customers || [];
-        return send(res, 200, [
-          ...added,
-          ...names
-            .filter(
-              (n) =>
-                !added.some((c) => c.name.toLowerCase() === n.toLowerCase()),
-            )
-            .map((n) => ({
-              id: 'seed-' + n,
-              name: n,
-              email: '',
-              source: 'Insurance records',
-            })),
-        ]);
-      }
+      if (req.method === 'GET' && path === '/api/customers')
+        return send(res, 200, workspaceCustomers(db));
       if (req.method === 'POST' && path === '/api/customers') {
         const data = await body(req);
         const name = typeof data?.name === 'string' ? data.name.trim() : '';

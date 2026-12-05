@@ -1,6 +1,7 @@
 import { useLocale } from '@/i18n/locale'
 import { useState } from 'react'
 import { ProductPhoto, PropertyPhoto, IntegrationBrand, WorkflowProgress } from './Visuals'
+import { ProductTiles, PolicyLibrary, ClaimStage, PropertyExplorer, ReservationPreview } from './Redesign'
 import { Link } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 import { api } from './api'
@@ -166,7 +167,7 @@ export function InsuranceWorkspace({ tab }: { tab: InsuranceTab }) {
   )
 }
 function Policies() {
-  const { t, money, date } = useLocale()
+  const { t } = useLocale()
   const q = useData('policies', api.policies),
     [search, setSearch] = useState(''),
     [status, setStatus] = useState('All')
@@ -203,16 +204,7 @@ function Policies() {
         retry={() => void q.refetch()}
       />
       {q.data && (
-        <Table
-          headers={[
-            'Policy',
-            'Customer',
-            'Product',
-            'Premium',
-            'Period',
-            'Status',
-          ]}
-          rows={q.data
+        <PolicyLibrary items={q.data
             .filter(
               (p) =>
                 (status === 'All' || p.status === status) &&
@@ -220,26 +212,14 @@ function Policies() {
                   .join(' ')
                   .toLocaleLowerCase()
                   .includes(search.toLocaleLowerCase()),
-            )
-            .map((p) => ({
-              id: p.id,
-              cells: [
-                p.id,
-                p.customer,
-                t(p.type),
-                money(p.premium),
-                `${date(p.start)} – ${date(p.end)}`,
-                <Status value={p.status} />,
-              ],
-            }))}
-        />
+            )} />
       )}
     </Panel>
   )
 }
 function Calculator() {
   const { t, money, months: monthLabel } = useLocale()
-  const [type, setType] = useState<Product>('Property'),
+  const [type, setType] = useState<Product>(() => { const hash = window.location.hash.slice(1).replace(/^product-/, ''); return products.find(p => p === hash) ?? 'Property' }),
     [coverage, setCoverage] = useState('100000'),
     [months, setMonths] = useState('12')
   const quote = useAction(
@@ -248,6 +228,8 @@ function Calculator() {
     'Premium calculated successfully.',
   )
   return (
+    <>
+    <ProductTiles value={type} onSelect={product => { setType(product); quote.reset() }} />
     <div className="if-grid">
       <Panel
         title="Premium calculator"
@@ -291,6 +273,9 @@ function Calculator() {
               }}
             />
           </Field>
+          <Field label="Coverage amount (AZN)">
+            <input type="range" min={100} max={1000000} step={100} value={Math.max(100, Math.min(1000000, Number(coverage) || 100))} onChange={e => { setCoverage(e.target.value); quote.reset() }} />
+          </Field>
           <Field label="Coverage period">
             <select
               value={months}
@@ -324,12 +309,13 @@ function Calculator() {
         </Button>
       </Panel>
     </div>
+    </>
   )
 }
 function Properties() {
-  const { t, money } = useLocale()
+  const { t, money, language } = useLocale()
   const q = useData('integrations', integrations.load)
-  const [view, setView] = useState<'grid' | 'table'>('grid')
+  const [view, setView] = useState<'grid' | 'table' | 'map'>('map')
   return (
     <Panel
       title="Property reservations"
@@ -348,8 +334,9 @@ function Properties() {
           <div className="if-v6-view-switch" role="group" aria-label={t('Property view')}>
             <Button type="button" variant={view === 'grid' ? 'default' : 'outline'} aria-pressed={view === 'grid'} onClick={() => setView('grid')}>{t('Grid view')}</Button>
             <Button type="button" variant={view === 'table' ? 'default' : 'outline'} aria-pressed={view === 'table'} onClick={() => setView('table')}>{t('Table view')}</Button>
+            <Button type="button" variant={view === 'map' ? 'default' : 'outline'} aria-pressed={view === 'map'} onClick={() => setView('map')}>{language === 'az' ? 'Demo xəritə' : language === 'ru' ? 'Демо-карта' : 'Demo map'}</Button>
           </div>
-          {view === 'grid' ? (
+          {view === 'map' ? <PropertyExplorer items={q.data.properties} applications={q.data.applications}/> : view === 'grid' ? (
             q.data.properties.length ? <div className="if-v6-property-grid">
               {q.data.properties.map(p => {
                 const existing = q.data?.applications.some(x => x.propertyId === p.id)
@@ -460,6 +447,7 @@ function Applications() {
                   ))}
                 </select>
               </Field>
+              {available.filter(p => p.id === property).map(p => <ReservationPreview key={p.id} property={p}/>)}
               {!available.length && (
                 <p className="if-muted">{t("No unused reservations are available.")}</p>
               )}
@@ -763,7 +751,7 @@ export function Claims() {
                   x.description,
                   money(x.amount),
                   date(x.date),
-                  <Status value={x.status} />,
+                  <ClaimStage status={x.status} />,
                   <select
                     className="if-select min-w-30"
                     aria-label={`${t('Update status')}: ${x.id}`}

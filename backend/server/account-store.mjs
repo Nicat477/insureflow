@@ -22,6 +22,15 @@ export function makeAccountStore(pool, assertSnapshot) {
       });
     },
     async checkAccounts() { await pool.query(`SELECT user_id FROM ${table} LIMIT 0`); },
+    // Existing accounts need only one read query; first access initializes as before.
+    async accountRead(id) {
+      checkId(id);
+      const { rows } = await pool.query(`SELECT payload FROM ${table} WHERE user_id = $1`, [id]);
+      if (rows.length === 1) return assertSnapshot(structuredClone(rows[0].payload));
+      if (rows.length !== 0) throw Error('Account workspace unavailable.');
+      const result = await this.accountTransaction(id, snapshot => ({ value: structuredClone(snapshot), commit: true }));
+      return result.value;
+    },
     async accountTransaction(id, fn) {
       checkId(id);
       return tx(async c => {

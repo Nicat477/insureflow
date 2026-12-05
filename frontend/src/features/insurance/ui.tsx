@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { PhotoBanner } from './PhotoBanner'
 import { useLocale, currentText } from '@/i18n/locale'
 import { toast } from 'sonner'
 import type { ReactNode } from 'react'
@@ -17,16 +17,7 @@ export function Heading({
   const { t } = useLocale()
   return (
     <>
-      {title === 'Dashboard' && (
-        <section className="if-dashboard-hero" aria-label={t('Baku skyline dashboard banner')}>
-          <div className="if-dashboard-hero__overlay">
-            <span className="if-dashboard-hero__eyebrow">{t('Digital insurance portal')}</span>
-            <h2>{t('Insurance, made simpler.')}</h2>
-            <p>{t('Quotes, policies, claims and payments from a single workspace.')}</p>
-            <div className="if-actions"><Button asChild><Link to="/applications">{t('New application')}</Link></Button></div>
-          </div>
-        </section>
-      )}
+      {title === 'Dashboard' && <PhotoBanner />}
       <header className="if-heading">
       <div>
         <p className="if-eyebrow">{t("INSUREFLOW / OPERATIONS")}</p>
@@ -90,21 +81,21 @@ export function Table({
   const { t } = useLocale()
   return rows.length ? (
     <div className="if-table-wrap">
-      <table className="if-table">
-        <thead>
-          <tr>
+      <table className="if-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
             {headers.map((h) => (
-              <th scope="col" key={h}>
+              <th role="columnheader" scope="col" key={h}>
                 {t(h)}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map((r) => (
-            <tr key={r.id}>
+            <tr key={r.id} role="row">
               {r.cells.map((c, i) => (
-                <td key={i}>{c}</td>
+                <td role="cell" key={i} data-label={t(headers[i] ?? '')}><div className="if-v2-cell">{c}</div></td>
               ))}
             </tr>
           ))}
@@ -165,7 +156,8 @@ export function useData<T>(key: string, fn: () => Promise<T>) {
     queryKey: ['insurance', key],
     queryFn: fn,
     retry: false,
-    staleTime: 0,
+    staleTime: 30_000, // InsureFlow memory-only freshness
+    gcTime: 5 * 60_000,
   })
 }
 // Report business outcomes, not just an HTTP 200 response.
