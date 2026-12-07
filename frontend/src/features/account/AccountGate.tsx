@@ -21,7 +21,7 @@ const words = {
 type Word = keyof typeof words
 function useWords(){const {language}=useLocale();return (key:Word)=>words[key][language==='az'?0:language==='en'?1:2]}
 function errorKey(error:unknown):Word { const e=error as {code?:string;status?:number;message?:string}|null;const code=e?.code??'';if(e?.status===429||code.includes('rate_limit'))return 'limit';if(code==='invalid_credentials')return 'invalid';if(code==='email_not_confirmed')return 'unconfirmed';if(code==='weak_password')return 'weak';if(code==='user_already_exists'||code==='email_exists')return 'existing';if(code.includes('email')&&(/send|smtp|delivery|not_authorized/.test(code)||/send|smtp/i.test(e?.message??'')))return 'mailError';return 'failure' }
-function Brand(){return <div className="if-auth-brand"><img src="/images/insureflow.svg" alt="" width="56" height="56"/><span>InsureFlow</span></div>}
+function Brand(){return <div className="if-auth-brand"><img src="/pwa/icon-192.png?v=shield-flow-20261207" alt="" width="56" height="56"/><span className="if-auth-wordmark">Insure<span className="if-brand-flow">Flow</span></span></div>}
 function AccountLayout({children}:{children:ReactNode}){const t=useWords();return <div className="if-account-screen"><aside className="if-auth-hero if-auth-photo-hero"><PhotoBanner variant="login"/><div className="if-auth-photo-brand"><Brand/></div><small className="if-auth-photo-note">InsureFlow · Demo</small></aside><section className="if-auth-main"><header><Brand/><div><LanguageSwitcher/><ThemeSwitch/></div></header><main className="if-account-card">{children}</main><footer>{t('note')} <span> · </span><a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{textDecoration:'underline'}}>Privacy Policy</a><span> · </span><a href="/terms.html" target="_blank" rel="noopener noreferrer" style={{textDecoration:'underline'}}>Terms of Service</a></footer></section></div>}
 function AccountForm({client,mode,setMode,onReset,initialError}:{client:SupabaseClient;mode:Mode;setMode:(m:Mode)=>void;onReset:()=>void;initialError?:Word}) {
   const t=useWords();const [email,setEmail]=useState(''),[name,setName]=useState(''),[password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState<Word|null>(initialError??null),[notice,setNotice]=useState<Word|null>(null),[pending,setPending]=useState<'register'|'forgot'|null>(null),[visible,setVisible]=useState(false),[confirmVisible,setConfirmVisible]=useState(false),[cooldown,setCooldown]=useState(0);const lock=useRef(false)
@@ -38,12 +38,7 @@ function AccountForm({client,mode,setMode,onReset,initialError}:{client:Supabase
     setPassword('');setConfirm('');setVisible(false);setConfirmVisible(false)
   })}
   async function googleSignIn(){if(lock.current)return;lock.current=true;setBusy(true);setError(null);setNotice(null);try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo,scopes:'openid email profile',queryParams:{prompt:'select_account'}}});if(error)throw error}catch{setError('oauthError')}finally{lock.current=false;setBusy(false)}}
-  const googleButton=<div className="if-auth-oauth"><Button variant="outline" type="button" className="if-auth-google" disabled={busy} onClick={()=>void googleSignIn()}><svg className="size-5 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
-  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.2 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.89 46.98 24.55z"/>
-  <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.77 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.94 23.94 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78z"/>
-  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-</svg>{t('google')}</Button><p>{t('googleHint')}</p></div>;
+  const googleButton=<div className="if-auth-oauth"><Button variant="outline" type="button" className="if-auth-google" disabled={busy} onClick={()=>void googleSignIn()}><GoogleMark className="size-5 shrink-0" />{t('google')}</Button><p>{t('googleHint')}</p></div>;
   async function resend(){if(cooldown>0)return;await run(async()=>{const {error}=await client.auth.resend({type:'signup',email:email.trim(),options:{emailRedirectTo:redirectTo}});if(error)throw error;setCooldown(60);setNotice('resendDone')})}
   const title:Word=mode==='login'?'welcome':mode==='register'?'start':mode==='forgot'?'forgotTitle':'resetTitle';const description:Word=mode==='login'?'loginText':mode==='register'?'registerText':mode==='forgot'?'forgotText':'resetText';
   const feedback=<>{error&&<div className="if-auth-feedback is-error" role="alert"><AlertCircle size={19}/><span>{t(error)}</span></div>}{notice&&<div className="if-auth-feedback is-success" role="status"><CheckCircle2 size={19}/><span>{t(notice)}</span></div>}</>;
@@ -69,6 +64,44 @@ export function AccountGate({children}:{children:ReactNode}) {
   if(client&&(!session||mode==='reset'))return <AccountForm client={client} mode={mode} setMode={setMode} initialError={initialError} onReset={()=>setMode('login')}/>
   return <AccountContext.Provider value={{client,session}}>{children}</AccountContext.Provider>
 }
+// InsureFlow profile menu v2
+function GoogleMark({ className = 'if-profile-google' }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.2 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.89 46.98 24.55z"/>
+    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.77 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.94 23.94 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78z"/>
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+  </svg>
+}
+// Account identity, not a guess based on the email domain or a claim about the latest sign-in method.
+function profileIdentity(user: Session['user']) {
+  const primary = user.app_metadata?.provider === 'google'
+  const google = user.identities?.find(identity => identity.provider === 'google')
+  const linked = !!google || (Array.isArray(user.app_metadata?.providers) && user.app_metadata.providers.includes('google'))
+  const kind = primary ? 'google' : linked ? 'linked' : 'email'
+  let avatarUrl: string | undefined
+  if (kind !== 'email') {
+    const candidates = [google?.identity_data?.avatar_url, google?.identity_data?.picture, user.user_metadata?.avatar_url, user.user_metadata?.picture]
+    for (const candidate of candidates) {
+      if (typeof candidate !== 'string') continue
+      try {
+        const url = new URL(candidate)
+        if (url.protocol === 'https:' && !url.username && !url.password && !url.port && /^lh[0-9]+\.googleusercontent\.com$/.test(url.hostname)) {
+          avatarUrl = url.href
+          break
+        }
+      } catch { /* invalid or unsupported avatar: initials instead */ }
+    }
+  }
+  return { kind, avatarUrl }
+}
+function ProfileAvatar({ initials, url, large = false }: { initials: string; url?: string; large?: boolean }) {
+  const [failed, setFailed] = useState(false)
+  return <span className={large ? 'if-profile-avatar if-profile-avatar-large' : 'if-profile-avatar'} aria-hidden="true">
+    {url && !failed ? <img src={url} alt="" referrerPolicy="no-referrer" onError={() => setFailed(true)} /> : initials}
+  </span>
+}
+
 // InsureFlow account-card v1
 export function AccountMenu() {
   const { client, session } = useContext(AccountContext)
@@ -82,13 +115,16 @@ export function AccountMenu() {
   const meta = user.user_metadata ?? {}
   const name = [meta.full_name, meta.name].find((value): value is string => typeof value === 'string' && value.trim().length > 0)?.trim() || email.split('@')[0] || t('profile')
   const initials = name.split(/\s+/u).filter(Boolean).slice(0, 2).map(part => Array.from(part)[0]).join('').toLocaleUpperCase() || 'U'
-  const isGoogle = user.app_metadata?.provider === 'google'
+  const { kind, avatarUrl } = profileIdentity(user)
+  const isGoogle = kind !== 'email'
   const labels = language === 'az'
     ? { menu: 'Hesab menyusu', details: 'Hesab məlumatları', google: 'Google hesabı', email: 'Email hesabı', signedIn: 'Şəxsi iş məkanı' }
     : language === 'en'
       ? { menu: 'Account menu', details: 'Account details', google: 'Google account', email: 'Email account', signedIn: 'Personal workspace' }
       : { menu: 'Меню аккаунта', details: 'Данные аккаунта', google: 'Аккаунт Google', email: 'Аккаунт с почтой', signedIn: 'Личное пространство' }
-  const provider = isGoogle ? labels.google : labels.email
+  const linkedLabel = language === 'az' ? 'Google bağlıdır' : language === 'ru' ? 'Google привязан' : 'Google linked'
+  const provider = kind === 'linked' ? linkedLabel : isGoogle ? labels.google : labels.email
+  const providerIcon = isGoogle ? <GoogleMark /> : <Mail size={13} aria-hidden="true"/>
   async function signOut() {
     if (lock.current || !client) return
     lock.current = true
@@ -107,9 +143,8 @@ export function AccountMenu() {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
         <button type="button" className="if-profile-trigger" aria-label={`${labels.menu}: ${name}`} disabled={busy} title={email || name}>
-          <span className="if-profile-avatar" aria-hidden="true">{initials}</span>
-          <span className="if-profile-trigger-meta"><strong>{name}</strong><span>{email || labels.signedIn}</span></span>
-          <span className="if-profile-provider if-profile-provider-compact">{isGoogle ? <><span className="if-profile-google" aria-hidden="true">G</span>Google</> : <><Mail size={13} aria-hidden="true"/>Email</>}</span>
+          <ProfileAvatar key={avatarUrl ?? 'initials'} initials={initials} url={avatarUrl}/>
+          <span className="if-profile-trigger-meta"><strong>{name}</strong><span className="if-profile-trigger-provider">{providerIcon}{provider}</span></span>
           {busy ? <LoaderCircle size={15} className="if-auth-spin" aria-hidden="true"/> : <ChevronDown size={15} className="if-profile-chevron" aria-hidden="true"/>}
         </button>
       </DropdownMenu.Trigger>
@@ -117,8 +152,8 @@ export function AccountMenu() {
         <DropdownMenu.Content className="if-profile-dropdown" align="end" sideOffset={10} collisionPadding={12}>
           <DropdownMenu.Label className="if-profile-heading">{labels.details}</DropdownMenu.Label>
           <div className="if-profile-identity">
-            <span className="if-profile-avatar if-profile-avatar-large" aria-hidden="true">{initials}</span>
-            <div className="if-profile-identity-meta"><strong>{name}</strong><span>{email}</span><span className="if-profile-provider">{isGoogle ? <span className="if-profile-google" aria-hidden="true">G</span> : <Mail size={13} aria-hidden="true"/>}{provider}</span></div>
+            <ProfileAvatar key={avatarUrl ?? 'initials'} initials={initials} url={avatarUrl} large/>
+            <div className="if-profile-identity-meta"><strong>{name}</strong><span>{email}</span><span className="if-profile-provider">{providerIcon}{provider}</span></div>
           </div>
           <div className="if-profile-workspace"><ShieldCheck size={16} aria-hidden="true"/>{labels.signedIn}</div>
           <DropdownMenu.Separator className="if-profile-separator"/>

@@ -511,3 +511,9 @@
  .if-v2-product { padding:13px; gap:9px; }.if-v2-product strong { font-size:15px; }.if-v2-product a,.if-v2-product button { font-size:12px; min-height:44px; }.if-v2-map-detail { grid-template-columns:1fr; }.if-v2-map { min-height:220px; }.if-v2-policy-list { grid-template-columns:1fr; }.if-v2-policy { padding:14px; }.if-v6-progress ol { grid-template-columns:1fr; }.if-v6-progress li { align-items:center; }.if-page .if-actions :is(button,a) { min-height:44px; }.if-tabs { overflow-x:auto; flex-wrap:nowrap; }.if-tab { flex-shrink:0; }.if-v2-claim-stage { min-width:0; }
  .if-auth-hero { min-height:170px; }.if-auth-main { gap:14px; }.if-account-card { padding:20px; }
 }
+
+/* InsureFlow shield flow brand v3 */
+.if-brand-logo { background:transparent; overflow:visible; }
+.if-brand-logo > .if-brand-mark { display:block; width:100%; height:100%; object-fit:contain; }
+.if-brand-title { font-style:italic; letter-spacing:-.04em; }
+.if-brand-title .if-brand-flow { color:#67e8f9; }

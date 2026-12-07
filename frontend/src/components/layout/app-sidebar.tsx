@@ -1,6 +1,6 @@
 import { useLocale } from '@/i18n/locale'
 import { Link } from '@tanstack/react-router'
-import { ShieldCheck, Settings, Info } from 'lucide-react'
+import { Settings, Info } from 'lucide-react'
 import { useLayout } from '@/context/layout-provider'
 import {
   Sidebar,
@@ -24,11 +24,11 @@ export function AppSidebar() {
           onClick={() => setOpenMobile(false)}
           className="flex items-center gap-3 rounded-lg p-2"
         >
-          <span className="if-brand-logo grid size-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <ShieldCheck className="size-5" />
+          <span className="if-brand-logo grid size-9 shrink-0 place-items-center rounded-lg">
+            <img src="/pwa/icon-192.png?v=shield-flow-20261207" alt="" width={44} height={44} className="if-brand-mark" />
           </span>
           <span className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <strong className="if-brand-title block text-lg font-bold">InsureFlow</strong>
+            <strong className="if-brand-title block text-lg font-bold">Insure<span className="if-brand-flow">Flow</span></strong>
             <span className="if-brand-subtitle block text-xs text-muted-foreground">{t("Insurance management")}</span>
           </span>
         </Link>
