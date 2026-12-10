@@ -9,10 +9,10 @@ import { Photo } from '@/features/insurance/Visuals'
 import { useLocale } from '@/i18n/locale'
 
 const categories = [
-  { image: '/insurance-images/motor.jpg', title: 'Motor insurance', description: 'Estimate the cost of coverage for your vehicle.' },
-  { image: '/insurance-images/property.jpg', title: 'Property insurance', description: 'Calculate a premium or create an application from an available Emlax reservation.' },
-  { image: '/insurance-images/travel.jpg', title: 'Travel insurance', description: 'Explore illustrative insurance pricing for your next trip.' },
-  { image: '/insurance-images/health.png', title: 'Health insurance', description: 'Estimate the cost of health insurance coverage.' },
+  { slug: 'insurance-motor', image: '/insurance-images/motor.jpg', title: 'Motor insurance', description: 'Estimate the cost of coverage for your vehicle.' },
+  { slug: 'insurance-property', image: '/insurance-images/property.jpg', title: 'Property insurance', description: 'Calculate a premium or create an application from an available Emlax reservation.' },
+  { slug: 'insurance-travel', image: '/insurance-images/travel.jpg', title: 'Travel insurance', description: 'Explore illustrative insurance pricing for your next trip.' },
+  { slug: 'insurance-health', image: '/insurance-images/health.png', title: 'Health insurance', description: 'Estimate the cost of health insurance coverage.' },
 ] as const
 const values = [
   { title: 'Clarity', description: 'Clear information, straightforward steps and visible application statuses.' },
@@ -47,8 +47,8 @@ function AboutPage() {
         <h2>{t('Our insurance categories')}</h2>
         <p className="if-muted">{t('Explore the illustrative premium calculator for each category.')}</p>
         <div className="if-about-services">
-          {categories.map(({ image, title, description }) => (
-            <article className="if-panel if-about-service" key={title}>
+          {categories.map(({ slug, image, title, description }) => (
+            <article id={slug} className="if-panel if-about-service" key={title}>
               <img className="if-about-photo" src={image} alt="" width={480} height={180} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = 'none' }} />
               <h3 className="font-semibold">{t(title)}</h3>
               <p className="if-muted">{t(description)}</p>

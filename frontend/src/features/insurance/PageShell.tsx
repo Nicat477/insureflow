@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ThemeSwitch } from '@/components/theme-switch'
 import './insurance.css'
+import { WorkspaceFooter } from './WorkspaceFooter'
 export function PageShell({ children }: { children: ReactNode }) {
   const { t } = useLocale()
   return (
@@ -15,9 +16,10 @@ export function PageShell({ children }: { children: ReactNode }) {
         <ThemeSwitch />
         <AccountMenu />
       </Header>
-      <Main id="content" className="if-page">
+      <Main id="content" className="if-page if-footer-page">
         {children}
       </Main>
+      <WorkspaceFooter />
     </>
   )
 }

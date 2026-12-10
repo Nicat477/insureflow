@@ -1,0 +1,49 @@
+/* Compact footer within the normal insurance page flow, never fixed over navigation. */
+.if-page.if-footer-page { flex: 1 0 auto; }
+.if-workspace-footer { width:100%; min-width:0; margin-top:auto; padding:0 clamp(16px,2.6vw,36px) 20px; color:var(--foreground); container-type:inline-size; }
+.if-footer-inner { width:100%; max-width:1378px; margin-inline:auto; padding:22px clamp(16px,2.4vw,30px) 14px; background:var(--card); border:1px solid var(--border); border-radius:16px; box-sizing:border-box; }
+.if-footer-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr); gap:18px 28px; align-items:start; }
+.if-footer-brand,.if-footer-group { min-width:0; }
+.if-footer-logo { display:inline-flex; align-items:center; gap:8px; color:var(--foreground); text-decoration:none; font-size:1.18rem; font-weight:750; letter-spacing:-.025em; max-width:100%; overflow-wrap:anywhere; }
+.if-footer-logo img { flex:none; object-fit:contain; }
+.if-footer-logo>span>span { color:var(--primary); }
+.if-footer-brand p { color:var(--muted-foreground); font-size:.875rem; line-height:1.5; margin:7px 0 10px; max-width:30ch; }
+.if-footer-social,.if-footer-top { display:inline-grid; place-items:center; width:38px; height:38px; border-radius:10px; border:1px solid var(--border); background:var(--background); color:var(--primary); flex:none; }
+.if-footer-group h2 { font-size:.94rem; font-weight:700; margin:2px 0 8px; line-height:1.4; }
+.if-footer-group ul { list-style:none; padding:0; margin:0; display:grid; gap:2px; }
+.if-footer-group a,.if-footer-group button,.if-footer-legal button:not(.if-footer-top) { display:inline-flex; align-items:center; gap:7px; max-width:100%; min-height:29px; text-align:start; font-size:.85rem; line-height:1.4; color:var(--muted-foreground); background:none; border:0; padding:3px 0; text-decoration:none; overflow-wrap:anywhere; }
+.if-footer-group button svg { flex:none; color:var(--primary); }
+.if-footer-group a:hover,.if-footer-group button:hover,.if-footer-legal button:hover,.if-footer-logo:hover { color:var(--primary); text-decoration:underline; text-underline-offset:3px; }
+.if-footer-social:hover,.if-footer-top:hover { background:var(--accent); }
+.if-workspace-footer :is(a,button,summary):focus-visible { outline:2px solid var(--ring); outline-offset:3px; border-radius:5px; }
+.if-footer-bottom { margin-top:15px; padding-top:10px; padding-inline-end:68px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 18px; }
+.if-footer-bottom small { color:var(--muted-foreground); font-size:.75rem; line-height:1.5; overflow-wrap:anywhere; }
+.if-footer-legal { display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; min-width:0; }
+.if-footer-legal button:not(.if-footer-top) { font-size:.75rem; }
+.if-footer-status { color:var(--muted-foreground); font-size:.85rem; margin-top:8px; }
+.if-footer-dialog { position:fixed; inset:0; margin:auto; padding:0; width:min(540px,calc(100% - 28px)); max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); border:1px solid var(--border); border-radius:18px; background:var(--card); color:var(--foreground); overflow:auto; box-shadow:0 20px 80px #0004; }
+.if-footer-dialog:not([open]) { display:none; }
+.if-footer-dialog::backdrop { background:rgb(10 22 40 / .5); }
+.if-footer-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; position:sticky; top:0; background:var(--card); border-bottom:1px solid var(--border); z-index:1; }
+.if-footer-dialog-head h2 { font-size:1.06rem; font-weight:700; overflow-wrap:anywhere; }
+.if-footer-dialog-head button { display:grid; place-items:center; width:44px; height:44px; flex:none; border:1px solid var(--border); border-radius:50%; color:var(--foreground); }
+.if-footer-dialog-body { padding:18px; display:grid; gap:13px; font-size:.92rem; line-height:1.65; overflow-wrap:anywhere; }
+.if-footer-dialog-body details { border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+.if-footer-dialog-body summary { font-weight:600; cursor:pointer; }
+.if-footer-dialog-body details p { margin-top:8px; color:var(--muted-foreground); }
+[id^='insurance-'].if-about-service { scroll-margin-top:90px; }
+@container (max-width:640px) {
+  .if-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 14px; }
+  .if-footer-brand { grid-column:1/-1; }
+  .if-footer-bottom { padding-inline-end:0; }
+  .if-footer-group a,.if-footer-group button { min-height:36px; }
+}
+@container (max-width:265px) { .if-footer-grid { grid-template-columns:minmax(0,1fr); } .if-footer-brand { grid-column:auto; } }
+@media(max-width:767px) { .if-workspace-footer { padding:0 12px 70px; } .if-footer-inner { padding:16px 14px 12px; border-radius:14px; } .if-footer-legal { gap:4px 12px; } .if-footer-legal button { min-height:38px; } }
+.if-footer-social { width:auto; padding:0 10px; display:inline-flex; align-items:center; gap:6px; font-size:.8rem; font-weight:600; text-decoration:none; }
+/* if-footer-social-share-v11 */
+.if-footer-social-share-v11{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:3px}
+.if-footer-social-share-v11>a{display:inline-flex;align-items:center;justify-content:center;inline-size:44px;block-size:44px;flex:none;color:var(--foreground);border-radius:9px;text-decoration:none;background:transparent}
+.if-footer-social-share-v11>a:hover{background:var(--accent)}
+.if-footer-social-share-v11>a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.if-footer-social-share-v11>a>svg{flex:none;display:block}

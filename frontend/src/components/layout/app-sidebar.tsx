@@ -37,8 +37,7 @@ export function AppSidebar() {
         {sidebarData.navGroups.map((g) => (
           <NavGroup key={g.title} {...g} />
         ))}
-      </SidebarContent>
-      <SidebarFooter className="if-platform-nav">
+      <div className="if-platform-nav">
         <p className="if-platform-label px-2 text-xs font-semibold text-muted-foreground group-data-[collapsible=icon]:hidden">{t('Platform')}</p>
         <NavGroup title="" items={[{ title: 'About us', url: '/about', icon: Info }]} />
         <Link
@@ -49,6 +48,10 @@ export function AppSidebar() {
           <Settings className="size-6 shrink-0" />
           <span className="group-data-[collapsible=icon]:hidden">{t("Settings")}</span>
         </Link>
+      </div>
+      </SidebarContent>
+      <SidebarFooter className="if-a11y-dock-footer">
+        <div className="if-a11y-slot" data-if-a11y-slot="" />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

@@ -1,3 +1,4 @@
+import { turnstileConfig } from './turnstile-config.mjs'; // if-turnstile-v1
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function validUserId(id) { return typeof id === 'string' && uuid.test(id); }
 export function authConfig(env = process.env) {
@@ -8,7 +9,7 @@ export function authConfig(env = process.env) {
   if (url.protocol !== 'https:' || !/^[a-z0-9-]+\.supabase\.co$/.test(url.hostname) || url.port || url.pathname !== '/' || url.search || url.hash || url.username || url.password) throw Error('Use the HTTPS Supabase project URL.');
   const key = env.SUPABASE_PUBLISHABLE_KEY;
   if (!key || !key.startsWith('sb_publishable_')) throw Error('SUPABASE_PUBLISHABLE_KEY must be a publishable key, never a secret key.');
-  return { url: url.origin, key };
+  return { url: url.origin, key, ...turnstileConfig(env) };
 }
 export async function verifiedUser(header, config, fetcher = fetch) {
   const token = typeof header === 'string' && /^Bearer ([A-Za-z0-9_.-]+)$/.exec(header)?.[1];
