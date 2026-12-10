@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useAccessibilityMotion } from '@/features/accessibility/use-accessibility-motion'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { useLocale } from '@/i18n/locale'
@@ -36,7 +37,8 @@ export function PhotoBanner({ variant = 'dashboard' }: { variant?: 'dashboard' |
     document.addEventListener('visibilitychange', visibility)
     return () => { media.removeEventListener('change', change); document.removeEventListener('visibilitychange', visibility) }
   }, [])
-  const running = visible && !reduced && !hover && !focused
+  const accessibilityPaused = useAccessibilityMotion()
+  const running = visible && !reduced && !hover && !focused && !accessibilityPaused
   useEffect(() => {
     if (!running) return
     const timer = window.setInterval(() => setIndex(i => (i + 1) % slides.length), 6500)

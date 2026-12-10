@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useAccessibilityMotion } from '@/features/accessibility/use-accessibility-motion'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Pause, Play, ShieldCheck, Home, FileCheck, Wallet, CheckCircle2 } from 'lucide-react'
 import { useLocale } from '@/i18n/locale'
@@ -22,7 +23,8 @@ const brands = [{name:'Emlax',image:'emlax-logo.png'},{name:'Bitrix24 CRM',image
 function BrandSet({duplicate=false}:{duplicate?:boolean}) { return <div className="if-motion-brand-set" aria-hidden={duplicate||undefined}>{brands.map(b=><div className="if-motion-brand" key={b.name}><img src={'/insurance-images/'+b.image} alt="" loading="lazy" onError={e=>{e.currentTarget.hidden=true}}/><span>{b.name}</span></div>)}</div> }
 export function MotionShowcase() {
   const { t } = useLocale(); const w = useCopy(); const reduced=useMotionPreference(); const visible=usePageVisible(); const [paused,setPaused]=useState(false)
-  const running=!reduced&&!paused&&visible
+  const accessibilityPaused=useAccessibilityMotion()
+  const running=!reduced&&!paused&&visible&&!accessibilityPaused
   return <section className="if-motion-showcase" data-running={running}>
     <div className="if-motion-feature"><div><span className="if-eyebrow">INSUREFLOW</span><h2>{t('Digital convenience')}</h2><p>{t('Quotes, applications, policies and claims in a single workspace.')}</p><Link to="/applications" className="if-motion-feature-link">{t('New application')} <ArrowRight size={18}/></Link></div>
       <div className="if-motion-scene" role="img" aria-label={w.visual}><div className="if-motion-orbit"/><div className="if-motion-phone"><div className="if-motion-phone-head"><ShieldCheck size={32}/><strong>InsureFlow</strong></div><div className="if-motion-phone-line"/><div className="if-motion-phone-line short"/><div className="if-motion-phone-chart"><i/><i/><i/><i/><i/></div><div className="if-motion-phone-status"><CheckCircle2 size={20}/><span>{t('Active')}</span></div></div><div className="if-motion-float first"><Home size={22}/>{t('Property')}</div><div className="if-motion-float second"><FileCheck size={22}/>{t('Applications')}</div><div className="if-motion-float third"><Wallet size={22}/>{t('Payments')}</div></div>

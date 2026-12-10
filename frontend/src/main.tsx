@@ -1,4 +1,5 @@
 import { LocaleProvider, currentError } from '@/i18n/locale'
+import { AccessibilityWidget } from '@/features/accessibility/AccessibilityWidget'
 import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
 import { AxiosError } from 'axios'
@@ -101,6 +102,7 @@ if (!rootElement.innerHTML) {
             <DirectionProvider>
               <LocaleProvider>
                 <RouterProvider router={router} />
+                <AccessibilityWidget />
               </LocaleProvider>
             </DirectionProvider>
           </FontProvider>
