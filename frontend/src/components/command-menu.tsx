@@ -1,3 +1,5 @@
+// if-premium-experience-v1
+import { WorkspaceRecordSearch } from '@/features/insurance/WorkspaceExperience'
 import React from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { ArrowRight, ChevronRight, Moon, Sun } from 'lucide-react'
@@ -31,6 +33,7 @@ export function CommandMenu() {
   return (
     <CommandDialog modal open={open} onOpenChange={setOpen}>
       <CommandInput placeholder='Type a command or search...' />
+      {open && <WorkspaceRecordSearch enabled={open}/>}
       <CommandList>
         <ScrollArea type='hover' className='h-72 pe-1'>
           <CommandEmpty>No results found.</CommandEmpty>

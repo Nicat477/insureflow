@@ -130,3 +130,10 @@ html[data-if-a11y-text] :is(#root,.if-floating-copilot) :is(main p,article p,td,
 html[data-if-a11y-headings] :is(#root,.if-floating-copilot) :is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--ring)!important;outline-offset:3px}
 /* Hide meaningful images visually while keeping their DOM and accessible names. */
 html[data-if-a11y-images] :is(#root,.if-floating-copilot) img:not([alt=""]){opacity:0!important}
+
+/* InsureFlow: align Platform navigation with workspace navigation. */
+.if-workspace-nav .if-platform-nav { padding-inline: .5rem; box-sizing: border-box; }
+[data-collapsible='icon'] .if-workspace-nav .if-platform-nav { padding-inline: 0; }
+.if-platform-label {
+  margin-bottom: 10px;
+}

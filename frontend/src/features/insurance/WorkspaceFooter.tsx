@@ -1,6 +1,8 @@
+// if-premium-experience-v1
+import { FeedbackLink } from './WorkspaceExperience'
 import { useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowUp, Bot, X } from 'lucide-react'
+import { ArrowUp, ArrowRight, Headphones, Bot, X } from 'lucide-react'
 import { useLocale } from '@/i18n/locale'
 import './workspace-footer.css'
 
@@ -27,12 +29,17 @@ const copy = {
     termsText: ['InsureFlow — независимый портфолио-проект, а не лицензированный страховщик или официальный продукт PAŞA Sığorta.', 'Цены, договоры, платежи и интеграции моделируются. Расчёты не создают реального страхового предложения или юридического обязательства.', 'Приложение предназначено для обучения и демонстрации. Ответы ИИ не заменяют профессиональные страховые консультации.'],
   },
 } as const
+const corporateCopy = {
+  az: { platform: 'Platforma', dashboard: 'İdarəetmə paneli', customers: 'Müştərilər', claims: 'Sığorta hadisələri', payments: 'Ödənişlər', help: 'Dəstək lazımdır?', helpText: 'AI köməkçi ilə suallarınıza cavab tapın.', helpAction: 'Kömək al', cookies: 'Cookie siyasəti', cookieText: ['Tətbiq görünüş, sol panel və digər interfeys seçimlərini yadda saxlamaq üçün cookie və brauzer yaddaşından istifadə edə bilər.', 'Məsələn, mövzu seçimi bir il, panel seçimləri isə adətən yeddi gün saxlanılır. Autentifikasiya və təhlükəsizlik xidmətlərinin ayrıca məxfilik qaydaları ola bilər.', 'Brauzer parametrlərindən cookie və sayt məlumatlarını silə bilərsiniz. Bu zaman bəzi seçimlər sıfırlana və yenidən giriş tələb oluna bilər.'] },
+  en: { platform: 'Platform', dashboard: 'Dashboard', customers: 'Customers', claims: 'Claims', payments: 'Payments', help: 'Need support?', helpText: 'Find answers with the AI assistant.', helpAction: 'Get help', cookies: 'Cookie policy', cookieText: ['The app may use cookies and browser storage to remember appearance, sidebar and other interface preferences.', 'For example, the theme preference is stored for one year and layout preferences typically for seven days. Authentication and security providers may have separate privacy policies.', 'You can clear cookies and site data in your browser settings. Some preferences may reset and you may need to sign in again.'] },
+  ru: { platform: 'Платформа', dashboard: 'Панель управления', customers: 'Клиенты', claims: 'Страховые случаи', payments: 'Платежи', help: 'Нужна помощь?', helpText: 'Найдите ответы с ИИ-помощником.', helpAction: 'Получить помощь', cookies: 'Политика cookie', cookieText: ['Приложение может использовать cookie и хранилище браузера для запоминания оформления, боковой панели и других настроек интерфейса.', 'Например, тема сохраняется на один год, а настройки панели обычно на семь дней. У служб аутентификации и безопасности могут быть отдельные политики конфиденциальности.', 'Cookie и данные сайта можно удалить в настройках браузера. Некоторые настройки могут сброситься, и может потребоваться повторный вход.'] },
+} as const
 const anchors = ['insurance-motor', 'insurance-property', 'insurance-travel', 'insurance-health'] as const
-type Info = 'faq' | 'privacy' | 'terms'
+type Info = 'faq' | 'privacy' | 'terms' | 'cookies'
 
 export function WorkspaceFooter() {
   const { language } = useLocale()
-  const w = copy[language]
+  const w = { ...copy[language], ...corporateCopy[language] }
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement | null>(null)
   const [info, setInfo] = useState<Info>('faq')
@@ -63,7 +70,7 @@ export function WorkspaceFooter() {
       heading.focus({ preventScroll: true })
     }
   }
-  return <footer className="if-workspace-footer" aria-label={w.footer}>
+  return <footer className="if-workspace-footer if-corporate-footer-v4" aria-label={w.footer}>
     <div className="if-footer-inner">
       <div className="if-footer-grid">
         <div className="if-footer-brand">
@@ -76,21 +83,33 @@ export function WorkspaceFooter() {
               { name: 'LinkedIn', url: 'https://www.linkedin.com/sharing/share-offsite/?url=', icon: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="#0a66c2"/><circle cx="6.4" cy="7" r="1.6" fill="#fff"/><path d="M5 10H8V19H5ZM10 10H13V11Q14 9 17 10Q20 10 20 14V19H17V14Q17 12 15 12Q13 12 13 14V19H10Z" fill="#fff"/></svg> },
             ].map(({ name, url, icon }) => { const label = language === 'az' ? name + ' vasitəsilə paylaş' : language === 'ru' ? 'Поделиться через ' + name : 'Share via ' + name; return <a key={name} href={url + encodeURIComponent('https://insureflow-demo.onrender.com/')} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>{icon}</a> })}
           </div>
+          
         </div>
         <nav aria-label={w.services} className="if-footer-group"><h2>{w.services}</h2><ul>{anchors.map((hash, i) => <li key={hash}><Link to="/about" hash={hash}>{w.products[i]}</Link></li>)}</ul></nav>
+        <nav aria-label={w.platform} className="if-footer-group"><h2>{w.platform}</h2><ul>
+          <li><Link to="/">{w.dashboard}</Link></li>
+          <li><Link to="/customers">{w.customers}</Link></li>
+          <li><Link to="/claims">{w.claims}</Link></li>
+          <li><Link to="/payments">{w.payments}</Link></li>
+        </ul></nav>
         <nav aria-label={w.support} className="if-footer-group"><h2>{w.support}</h2><ul>
           <li><Link to="/about">{w.about}</Link></li>
           <li><button type="button" onClick={() => openWidget('.if-floating-launch')}><Bot size={15} aria-hidden="true"/>{w.assistant}</button></li>
           <li><button type="button" onClick={() => openWidget('.if-a11y-launch')}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M4 8l8 2 8-2M12 10v6m0-2-5 7m5-7 5 7"/></svg>{w.accessibility}</button></li>
           <li><button type="button" onClick={e => showInfo('faq', e.currentTarget)}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.5 1-1.5 1.5-1.5 2.5M12 17h.01"/></svg>{w.faq}</button></li>
+          <li><FeedbackLink /></li>
         </ul></nav>
+        <aside className="if-footer-help" aria-label={w.help}>
+          <div className="if-footer-help-heading"><Headphones size={28} aria-hidden="true"/><div><h2>{w.help}</h2><p>{w.helpText}</p></div></div>
+          <button type="button" className="if-footer-help-action" onClick={() => openWidget('.if-floating-launch')}>{w.helpAction}<ArrowRight size={17} aria-hidden="true"/></button>
+        </aside>
       </div>
       {status && <p className="if-footer-status" role="status">{status}</p>}
-      <div className="if-footer-bottom"><small>© {new Date().getFullYear()} InsureFlow. {w.rights}</small><div className="if-footer-legal"><button type="button" onClick={e => showInfo('privacy', e.currentTarget)}>{w.privacy}</button><button type="button" onClick={e => showInfo('terms', e.currentTarget)}>{w.terms}</button><button type="button" className="if-footer-top" onClick={goTop} aria-label={w.top} title={w.top}><ArrowUp size={17} aria-hidden="true"/></button></div></div>
+      <div className="if-footer-bottom"><small>© {new Date().getFullYear()} InsureFlow. {w.rights}</small><div className="if-footer-legal"><button type="button" onClick={e => showInfo('privacy', e.currentTarget)}>{w.privacy}</button><button type="button" onClick={e => showInfo('terms', e.currentTarget)}>{w.terms}</button><button type="button" onClick={e => showInfo('cookies', e.currentTarget)}>{w.cookies}</button><button type="button" className="if-footer-top" onClick={goTop} aria-label={w.top} title={w.top}><ArrowUp size={17} aria-hidden="true"/></button></div></div>
     </div>
     <dialog ref={dialog} className="if-footer-dialog" aria-labelledby="if-footer-dialog-title" onClose={() => trigger.current?.focus()} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
       <div className="if-footer-dialog-head"><h2 id="if-footer-dialog-title">{w[info]}</h2><button type="button" onClick={() => dialog.current?.close()} aria-label={w.close} autoFocus><X size={21}/></button></div>
-      <div className="if-footer-dialog-body">{info === 'faq' ? w.faqItems.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>) : (info === 'privacy' ? w.privacyText : w.termsText).map(p => <p key={p}>{p}</p>)}</div>
+      <div className="if-footer-dialog-body">{info === 'faq' ? w.faqItems.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>) : (info === 'privacy' ? w.privacyText : info === 'cookies' ? w.cookieText : w.termsText).map(p => <p key={p}>{p}</p>)}</div>
     </dialog>
   </footer>
 }

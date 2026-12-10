@@ -1,6 +1,10 @@
+import { PanoramaV2 } from './PanoramaV2'
+// if-premium-experience-v1
+import { PremiumPropertyGrid } from './PremiumGallery'
+import { useExperienceWords } from './WorkspaceExperience'
 import { useLocale } from '@/i18n/locale'
 import { useState } from 'react'
-import { ProductPhoto, PropertyPhoto, IntegrationBrand, WorkflowProgress } from './Visuals'
+import { ProductPhoto, IntegrationBrand, WorkflowProgress } from './Visuals'
 import { ProductTiles, PolicyLibrary, ClaimStage, PropertyExplorer, ReservationPreview } from './Redesign'
 import { Link } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
@@ -315,7 +319,7 @@ function Calculator() {
 function Properties() {
   const { t, money, language } = useLocale()
   const q = useData('integrations', integrations.load)
-  const [view, setView] = useState<'grid' | 'table' | 'map'>('map')
+  const [view, setView] = useState<'grid' | 'table' | 'map'>('grid')
   return (
     <Panel
       title="Property reservations"
@@ -331,27 +335,14 @@ function Properties() {
           {q.data.emlaxError && (
             <ErrorMessage error={new Error(q.data.emlaxError)} />
           )}
+          <PanoramaV2 property/>
           <div className="if-v6-view-switch" role="group" aria-label={t('Property view')}>
             <Button type="button" variant={view === 'grid' ? 'default' : 'outline'} aria-pressed={view === 'grid'} onClick={() => setView('grid')}>{t('Grid view')}</Button>
             <Button type="button" variant={view === 'table' ? 'default' : 'outline'} aria-pressed={view === 'table'} onClick={() => setView('table')}>{t('Table view')}</Button>
             <Button type="button" variant={view === 'map' ? 'default' : 'outline'} aria-pressed={view === 'map'} onClick={() => setView('map')}>{language === 'az' ? 'Demo xəritə' : language === 'ru' ? 'Демо-карта' : 'Demo map'}</Button>
           </div>
           {view === 'map' ? <PropertyExplorer items={q.data.properties} applications={q.data.applications}/> : view === 'grid' ? (
-            q.data.properties.length ? <div className="if-v6-property-grid">
-              {q.data.properties.map(p => {
-                const existing = q.data?.applications.some(x => x.propertyId === p.id)
-                return <article className="if-v6-property-card" key={p.id}>
-                  <PropertyPhoto id={p.id} />
-                  <p className="if-muted">{t('Illustrative photo')}</p>
-                  <div className="flex flex-wrap justify-between gap-2"><h3>{p.unit}</h3><Status value={p.status} /></div>
-                  <p className="if-muted">{p.id} · {p.customer}</p>
-                  <strong className="if-v6-property-value">{money(p.value)}</strong>
-                  <div className="if-actions">
-                    {p.status === 'Reserved' && !existing ? <Button asChild><Link to="/applications" hash={'property-' + p.id}>{t('Create application')}</Link></Button> : existing ? <span className="if-muted">{t('Application already created')}</span> : <span className="if-muted">{t('Available')}</span>}
-                  </div>
-                </article>
-              })}
-            </div> : <p className="if-empty">{t('No records found.')}</p>
+            <PremiumPropertyGrid items={q.data.properties} applications={q.data.applications}/>
           ) : (<Table
             headers={['Property', 'Customer', 'Value', 'Status']}
             rows={q.data.properties.map((p) => ({
@@ -598,6 +589,9 @@ function Applications() {
 }
 export function Claims() {
   const { t, money, date } = useLocale()
+  const { w } = useExperienceWords()
+  const [review, setReview] = useState(false)
+  const [reviewError, setReviewError] = useState(false)
   const q = useData('claims', api.claims),
     p = useData('policies', api.policies),
     [open, setOpen] = useState(false),
@@ -617,7 +611,7 @@ export function Claims() {
         title="Claims"
         description="Submit and track claims for active insurance policies."
         action={
-          <Button onClick={() => setOpen(!open)}>
+          <Button disabled={add.isPending} onClick={() => { setOpen(!open); setReview(false); setReviewError(false) }}>
             {open ? t("Close form") : t("+ Create claim")}
           </Button>
         }
@@ -628,11 +622,15 @@ export function Claims() {
             className="if-form"
             onSubmit={(e) => {
               e.preventDefault()
+              if (add.isPending || !p.data?.some(x => x.id === policyId && x.status === 'Active') || !Number.isFinite(Number(amount)) || Number(amount) < .01 || Number(amount) > 1000000 || description.trim().length < 10 || description.length > 500) { setReviewError(true); return }
+              setReviewError(false)
+              if (!review) { setReview(true); return }
               add.mutate(
                 { policyId, description, amount: Number(amount) },
                 {
                   onSuccess: () => {
                     setOpen(false)
+                    setReview(false)
                     setPolicyId('')
                     setDescription('')
                     setAmount('')
@@ -646,7 +644,8 @@ export function Claims() {
               error={p.error}
               retry={() => void p.refetch()}
             />
-            <div className="if-form-row">
+            <div className="if-ex-form-step" aria-label={w('Claim progress','Müraciət mərhələsi','Этап обращения')}><span data-active={!review}>1 · {w('Details','Məlumatlar','Данные')}</span><span data-active={review}>2 · {w('Review','Yoxla','Проверка')}</span></div>
+            {!review ? <><div className="if-form-row">
               <Field label="Active policy">
                 <select
                   required
@@ -683,11 +682,13 @@ export function Claims() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
-            </Field>
+            </Field></> : <dl className="if-ex-claim-review"><dt>{t('Active policy')}</dt><dd>{policyId}</dd><dt>{t('Amount')}</dt><dd>{money(Number(amount))}</dd><dt>{t('Description')}</dt><dd>{description}</dd></dl>}
+            {reviewError && <p role="alert" className="if-error">{w('Check the active policy, amount and description.','Aktiv müqaviləni, məbləği və təsviri yoxla.','Проверьте полис, сумму и описание.')}</p>}
             <ErrorMessage error={add.error} />
-            <div>
+            <div className="if-actions">
+              {review && <Button type="button" variant="outline" disabled={add.isPending} onClick={()=>setReview(false)}>{w("Back","Geri","Назад")}</Button>}
               <Button type="submit" disabled={add.isPending || !policyId}>
-                {add.isPending ? t("Submitting…") : t("Submit claim")}
+                {add.isPending ? t("Submitting…") : review ? t("Submit claim") : w("Review claim","Məlumatları yoxla","Проверить данные")}
               </Button>
             </div>
           </form>

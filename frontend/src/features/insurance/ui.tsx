@@ -1,4 +1,4 @@
-import { PhotoBanner } from './PhotoBanner'
+import { PanoramaV2 } from './PanoramaV2'
 import { useLocale, currentText } from '@/i18n/locale'
 import { toast } from 'sonner'
 import type { ReactNode } from 'react'
@@ -17,7 +17,7 @@ export function Heading({
   const { t } = useLocale()
   return (
     <>
-      {title === 'Dashboard' && <PhotoBanner />}
+      {title === 'Dashboard' && <PanoramaV2 />}
       <header className="if-heading">
       <div>
         <p className="if-eyebrow">{t("INSUREFLOW / OPERATIONS")}</p>

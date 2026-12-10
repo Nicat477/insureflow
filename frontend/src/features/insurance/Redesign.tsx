@@ -1,3 +1,5 @@
+// if-premium-experience-v1
+import { PremiumProducts } from './PremiumGallery'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Car, House, Plane, HeartPulse, FileText, MapPin, ShieldCheck, ChevronDown, Search } from 'lucide-react'
@@ -5,7 +7,7 @@ import { useLocale } from '@/i18n/locale'
 import { Button } from '@/components/ui/button'
 import { Status } from './ui'
 import { PropertyPhoto } from './Visuals'
-import { products, type Product, type Policy, type ClaimStatus } from './types'
+import { type Product, type Policy, type ClaimStatus } from './types'
 import type { Property, Application } from './integrationApi'
 
 const icons = { Motor: Car, Property: House, Travel: Plane, Health: HeartPulse }
@@ -31,13 +33,7 @@ const words = {
 function useWords() { const { language } = useLocale(); return (key: keyof typeof words) => words[key][language === 'az' ? 1 : language === 'ru' ? 2 : 0] }
 
 export function ProductTiles({ value, onSelect }: { value?: Product; onSelect?: (product: Product) => void }) {
-  const { t } = useLocale(); const w = useWords()
-  return <section className="if-v2-products" aria-label={w('products')}>
-    {products.map(product => { const Icon = icons[product]; return <div key={product} className="if-v2-product" data-product={product}>
-      <Icon size={30} aria-hidden="true"/><strong>{t(product)}</strong>
-      {onSelect ? <button type="button" aria-pressed={value === product} onClick={() => onSelect(product)}>{value === product ? t('Selected') : t('View')}</button> : <Link to="/calculator" hash={'product-' + product}>{w('explore')}</Link>}
-    </div> })}
-  </section>
+  return <PremiumProducts value={value} onSelect={onSelect}/>
 }
 export function policyProgress(start: string, end: string, now = Date.now()) {
   const from = Date.parse(start), to = Date.parse(end)
@@ -95,6 +91,6 @@ export function PropertyExplorer({ items, applications }: { items: Property[]; a
   return <div className="if-v2-map-layout"><div className="if-v2-map-list"><label className="if-v2-search"><Search size={18}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder={w('search')} aria-label={w('search')}/></label>{filtered.map(p => <button key={p.id} type="button" aria-pressed={current?.id === p.id} onClick={() => setSelected(p.id)}><MapPin size={19}/><span><strong>{p.unit}</strong><small>{p.id} · {money(p.value)}</small></span></button>)}{!filtered.length && <p>{w('noResults')}</p>}</div><div className="if-v2-map-content"><p className="if-muted">{w('schematic')}</p><div className="if-v2-map" aria-label={w('map')}><svg viewBox="0 0 600 350" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="350" fill="var(--muted)"/><path d="M0 240Q160 205 310 280T600 225V350H0Z" fill="var(--accent)"/><g fill="none" stroke="var(--card)" strokeWidth="15"><path d="M0 75L600 175M0 185L600 45M110 0L250 350M430 0L360 350M0 290L600 255"/></g><g fill="none" stroke="var(--border)" strokeWidth="2"><path d="M0 75L600 175M0 185L600 45M110 0L250 350M430 0L360 350M0 290L600 255"/></g></svg>{filtered.map((p, i) => <button type="button" className="if-v2-pin" key={p.id} style={{left: `${15 + (i % 5) * 17}%`, top: `${23 + (Math.floor(i / 5) % 3) * 23 + (i % 2) * 10}%`}} aria-label={p.unit} aria-pressed={p.id === current?.id} onClick={() => setSelected(p.id)}><MapPin size={19}/><span>{i+1}</span></button>)}</div>{current && <article className="if-v2-map-detail"><PropertyPhoto id={current.id}/><div><small>{w('selected')}</small><h3>{current.unit}</h3><Status value={current.status}/><p>{money(current.value)}</p>{current.status === 'Reserved' && !occupied && <Button asChild><Link to="/applications" hash={'property-' + current.id}>{t('Create application')}</Link></Button>}{occupied && <p className="if-muted">{t('Application already created')}</p>}</div></article>}</div></div>
 }
 export function PolicyLibrary({ items }: { items: Policy[] }) {
-  const { t } = useLocale(); const w = useWords(); const [documents, setDocuments] = useState(false)
-  return <section className="if-v2-documents"><div className="if-v6-view-switch" role="group" aria-label={t('Policies')}><Button variant={documents ? 'outline' : 'default'} aria-pressed={!documents} onClick={() => setDocuments(false)}>{t('Policies')}</Button><Button variant={documents ? 'default' : 'outline'} aria-pressed={documents} onClick={() => setDocuments(true)}><ShieldCheck size={16}/>{w('documents')}</Button></div>{documents && <p className="if-muted mb-3">{w('disclaimer')}</p>}<PolicyCards items={documents ? items.filter(p => p.status !== 'Pending') : items}/></section>
+  const { t } = useLocale(); const w = useWords(); const [documents, setDocuments] = useState(() => window.location.hash === '#documents'); const [search,setSearch]=useState('')
+  return <section className="if-v2-documents"><div className="if-v6-view-switch" role="group" aria-label={t('Policies')}><Button variant={documents ? 'outline' : 'default'} aria-pressed={!documents} onClick={() => setDocuments(false)}>{t('Policies')}</Button><Button variant={documents ? 'default' : 'outline'} aria-pressed={documents} onClick={() => setDocuments(true)}><ShieldCheck size={16}/>{w('documents')}</Button></div>{documents && <p className="if-muted mb-3">{w('disclaimer')}</p>}<label className="if-ex-records"><span>{t('Search policies')}</span><input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={t('Search policy, customer or product…')}/></label><PolicyCards items={items.filter(p=>(!documents||p.status!=='Pending')&&[p.id,p.customer,t(p.type)].join(' ').toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))}/></section>
 }

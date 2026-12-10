@@ -1,3 +1,5 @@
+// if-premium-experience-v1
+import { ExperienceQuickActions } from './WorkspaceExperience'
 import { useLocale } from '@/i18n/locale'
 import { Link } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
@@ -69,6 +71,7 @@ export default function InsuranceOverview() {
               </div>
             )})}
           </div>
+          <ExperienceQuickActions />
           <ProductTiles />
           <div className="if-grid">
             <Panel
@@ -104,19 +107,6 @@ export default function InsuranceOverview() {
               </Button>
             </Panel>
           </div>
-          <Panel title="Quick actions">
-            <div className="if-actions">
-              <Button asChild variant="outline">
-                <Link to="/customers">{t("Add customer")}</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link to="/claims">{t("Create claim")}</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link to="/applications">{t("New application")}</Link>
-              </Button>
-            </div>
-          </Panel>
           <Panel title="Recent claims">
             <Table
               headers={['Claim', 'Policy', 'Amount', 'Status']}
