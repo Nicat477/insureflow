@@ -1,0 +1,60 @@
+/* V2.1: viewport-contained mobile panel; desktop visuals unchanged. */
+.if-floating-copilot[data-open='true'] { z-index: 60; }
+@media (max-width: 767px), (max-width: 1024px) and (max-height: 550px) {
+  .if-floating-copilot[data-open='true'] .if-floating-launch { display: none; }
+  .if-floating-copilot[data-open='true'] .if-floating-panel {
+    position: fixed;
+    top: calc(var(--fc-vv-top, 0px) + max(8px, env(safe-area-inset-top, 0px)));
+    left: calc(var(--fc-vv-left, 0px) + max(8px, env(safe-area-inset-left, 0px)));
+    right: auto; bottom: auto;
+    width: calc(var(--fc-vv-width, 100vw) - max(8px, env(safe-area-inset-left, 0px)) - max(8px, env(safe-area-inset-right, 0px)));
+    height: calc(var(--fc-vv-height, 100dvh) - max(8px, env(safe-area-inset-top, 0px)) - max(8px, env(safe-area-inset-bottom, 0px)));
+    max-height: none; min-height: 0;
+    box-sizing: border-box; border-radius: 20px;
+    overflow: hidden; animation: none;
+  }
+  .if-floating-panel .if-copilot, .if-floating-panel .if-copilot-main {
+    flex: 1 1 0%; height: 100%; min-height: 0!important; min-width: 0; overflow: hidden;
+  }
+  .if-floating-panel .if-copilot-head { flex: 0 0 auto; min-height: 60px; padding: 9px 10px; gap: 4px; }
+  .if-floating-panel .if-fc-brand { gap: 7px; min-width: 0; }
+  .if-floating-panel .if-fc-brand > div { min-width: 0; }
+  .if-floating-panel .if-fc-brand strong { font-size: 14px; overflow-wrap: anywhere; }
+  .if-floating-panel .if-fc-brand small { font-size: 10px; overflow-wrap: anywhere; }
+  .if-floating-panel .if-fc-avatar { width: 34px; height: 34px; }
+  .if-floating-panel .if-fc-actions { gap: 0; flex: 0 0 auto; }
+  .if-floating-panel .if-fc-actions button { width: 36px; height: 40px; }
+  .if-floating-panel .if-copilot-log { flex: 1 1 0%; min-height: 0!important; max-height: none!important; overflow-y: auto; overflow-x: hidden; padding: 12px; overscroll-behavior: contain; }
+  .if-floating-panel .if-copilot-log > * { flex-shrink: 0; }
+  .if-floating-panel .if-copilot-history { flex: 1 1 0%; min-height: 0; overflow-y: auto; }
+  .if-floating-panel .if-copilot-chats { flex: 1 1 0%; min-height: 0; overflow-y: auto; }
+  .if-floating-panel .if-copilot-welcome h1 { font-size: 19px; }
+  .if-floating-panel .if-copilot-prompts button { min-height: 44px; }
+  .if-floating-panel .if-copilot-compose { flex: 0 0 auto; padding: 8px 10px; gap: 5px; }
+  .if-floating-panel .if-copilot-attachment { width: 100%; min-width: 0; max-height: 85px; overflow-y: auto; }
+  .if-floating-copilot .if-floating-panel .if-copilot-compose > form.if-fc-composer-v2 {
+    grid-template-columns: 40px minmax(0,1fr) 40px; grid-template-rows: minmax(34px,auto) 40px;
+    gap: 2px 5px; padding: 7px 9px!important; border-radius: 20px!important;
+  }
+  .if-floating-copilot .if-floating-panel .if-fc-composer-v2 textarea,
+  .if-floating-copilot .if-floating-panel .if-fc-composer-v2 textarea:is(:focus,:focus-visible,:active) {
+    grid-column: 1/-1; grid-row: 1; min-height: 34px!important; height: 36px!important; font-size: 16px!important; padding: 4px 5px 0!important;
+  }
+  .if-floating-copilot .if-floating-panel .if-fc-composer-v2 > button.if-copilot-attach,
+  .if-floating-copilot .if-floating-panel .if-fc-composer-v2 > button[type=submit] { grid-row: 2; }
+  .if-floating-copilot[data-compact='true'] .if-floating-panel .if-copilot-compose > form.if-fc-composer-v2 {
+    grid-template-rows: 40px; grid-template-columns: auto minmax(0,1fr) 40px; padding: 5px 7px!important;
+  }
+  .if-floating-copilot[data-compact='true'] .if-floating-panel .if-fc-composer-v2 textarea,
+  .if-floating-copilot[data-compact='true'] .if-floating-panel .if-fc-composer-v2 textarea:is(:focus,:focus-visible,:active) { grid-column: 2; grid-row: 1; height: 40px!important; min-height: 40px!important; padding: 7px 3px!important; }
+  .if-floating-copilot[data-compact='true'] .if-floating-panel .if-fc-composer-v2 > button.if-copilot-attach,
+  .if-floating-copilot[data-compact='true'] .if-floating-panel .if-fc-composer-v2 > button[type=submit] { grid-row: 1; }
+  .if-floating-copilot[data-compact='true'] .if-floating-panel .if-copilot-head { min-height: 48px; padding: 5px 8px; }
+  .if-floating-copilot[data-compact='true'] .if-floating-panel .if-fc-brand small { display: none; }
+  .if-floating-copilot[data-compact='true'] .if-floating-panel .if-copilot-compose { padding: 5px 8px; }
+}
+@media (max-width: 350px) {
+  .if-floating-panel .if-fc-avatar { width: 29px; height: 29px; }
+  .if-floating-panel .if-fc-avatar svg { width: 19px; height: 19px; }
+  .if-floating-panel .if-fc-actions button { width: 32px; }
+}
