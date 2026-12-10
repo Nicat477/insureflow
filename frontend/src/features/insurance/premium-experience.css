@@ -10,3 +10,46 @@
 @media(max-width:767px){header:has(.if-ex-header-tools) .if-workspace-title{display:none}header:has(.if-ex-header-tools) .if-ex-header-tools{margin-inline-end:auto}header:has(.if-ex-header-tools)>div{gap:6px;padding-inline:10px}header:has(.if-ex-header-tools) .if-profile-trigger{min-width:0;max-width:52px}header:has(.if-ex-header-tools) .if-profile-trigger-meta,header:has(.if-ex-header-tools) .if-profile-chevron{display:none}.if-ex-claim-review{grid-template-columns:1fr;gap:5px}}
 @media(min-width:1200px){.if-page .if-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}.if-page .if-metric:first-child,.if-page .if-metric:last-child{grid-column:span 2}}
 @media(prefers-reduced-motion:no-preference){html:not([data-if-a11y-motion]) .if-ex-product,html:not([data-if-a11y-motion]) .if-ex-property-card{transition:box-shadow .18s,border-color .18s}html:not([data-if-a11y-motion]) .if-ex-product:hover,html:not([data-if-a11y-motion]) .if-ex-property-card:hover{box-shadow:0 10px 28px #132f5628;border-color:var(--ring)}}
+
+/* InsureFlow Mobile Header Alignment V1 */
+@media (max-width: 767px) {
+  .if-ex-header-tools { align-items: center; gap: 6px; }
+  .if-ex-header-tools > button:is(.if-ex-search-trigger, .if-ex-bell) {
+    display: inline-grid;
+    place-items: center;
+    justify-content: center;
+    align-content: center;
+    gap: 0;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    flex: 0 0 44px;
+    border-radius: 12px;
+    line-height: 1;
+    color: var(--foreground);
+  }
+  .if-ex-header-tools > .if-ex-search-trigger > :is(span, kbd) { display: none; }
+  .if-ex-header-tools > button:is(.if-ex-search-trigger, .if-ex-bell) > svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex: none;
+  }
+  .if-ex-header-tools > .if-ex-bell > span { line-height: 1.2; }
+}
+@media (max-width: 400px) {
+  .if-ex-header-tools { gap: 4px; }
+  .if-ex-header-tools > button:is(.if-ex-search-trigger, .if-ex-bell) {
+    width: 40px; min-width: 40px; flex-basis: 40px;
+  }
+}
+@media (max-width: 350px) {
+  header:has(.if-ex-header-tools) > div { gap: 4px; padding-inline: 8px; }
+  .if-ex-header-tools > button:is(.if-ex-search-trigger, .if-ex-bell) {
+    width: 36px; min-width: 36px; flex-basis: 36px;
+  }
+}
