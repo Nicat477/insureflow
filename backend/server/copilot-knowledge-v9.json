@@ -1,0 +1,1242 @@
+[
+  {
+    "id": "v9-insured",
+    "title": {
+      "az": "Sığorta olunan",
+      "en": "Insured person or entity",
+      "ru": "Застрахованное лицо"
+    },
+    "text": {
+      "az": "Sığorta olunan müqavilədə riski və ya mənafeyi sığortalanan şəxsdir. Sığortalı ilə eyni şəxs olmaya bilər.",
+      "en": "The insured is the person or entity whose interest or risk is covered; the policyholder may be different.",
+      "ru": "Застрахованное лицо — лицо, чей интерес или риск покрывается; страхователь может быть другим лицом."
+    },
+    "terms": "sığorta olunan insured застрахованный",
+    "source": "general",
+    "meta": {
+      "category": "fundamentals",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-insurable-interest",
+    "title": {
+      "az": "Sığorta marağı",
+      "en": "Insurable interest",
+      "ru": "Страховой интерес"
+    },
+    "text": {
+      "az": "Sığorta marağı əmlakın qorunması və ya zərərin baş verməməsi ilə bağlı qanuni maliyyə və ya digər mənafe anlayışıdır. Hüquqi tələblər ölkəyə görə fərqlənir.",
+      "en": "Insurable interest is a legitimate financial or other stake in avoiding a loss. Legal requirements vary by jurisdiction.",
+      "ru": "Страховой интерес — законная имущественная или иная заинтересованность в отсутствии убытка. Правила зависят от страны."
+    },
+    "terms": "maraq interest интерес",
+    "source": "general",
+    "meta": {
+      "category": "fundamentals",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-peril",
+    "title": {
+      "az": "Sığorta riski mənbəyi",
+      "en": "Peril",
+      "ru": "Опасность как причина ущерба"
+    },
+    "text": {
+      "az": "Peril zərərə səbəb olan hadisə növüdür, məsələn, yanğın. Hər belə hadisə avtomatik təminata daxil deyil.",
+      "en": "A peril is a cause of loss, such as fire. Not every peril is automatically covered.",
+      "ru": "Опасность — причина ущерба, например пожар. Не все опасности входят в покрытие."
+    },
+    "terms": "peril təhlükə hazard səbəb причина",
+    "source": "general",
+    "meta": {
+      "category": "fundamentals",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-hazard",
+    "title": {
+      "az": "Riski artıran amil",
+      "en": "Hazard",
+      "ru": "Фактор риска"
+    },
+    "text": {
+      "az": "Hazard zərərin baş vermə ehtimalını və ya ağırlığını artıran şəraitdir. Məsələn, su sızması riski yaradan köhnə boru.",
+      "en": "A hazard is a condition increasing the likelihood or severity of loss, such as an aging water pipe.",
+      "ru": "Фактор риска — обстоятельство, повышающее вероятность или размер убытка, например изношенная труба."
+    },
+    "terms": "hazard amil faktor фактор",
+    "source": "general",
+    "meta": {
+      "category": "fundamentals",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-frequency",
+    "title": {
+      "az": "Hadisə tezliyi",
+      "en": "Claim frequency",
+      "ru": "Частота страховых случаев"
+    },
+    "text": {
+      "az": "Hadisə tezliyi seçilmiş dövrdə risk vahidinə düşən hadisələrin sayını ölçür. Nəticə müqayisə üçün eyni ekspozisiya vahidi ilə hesablanmalıdır.",
+      "en": "Claim frequency measures claims per exposure unit over a period. Comparisons require consistent exposure units.",
+      "ru": "Частота — число случаев на единицу экспозиции за период. Для сравнения единицы должны совпадать."
+    },
+    "terms": "frequency tezlik частота",
+    "source": "general",
+    "meta": {
+      "category": "actuarial",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-severity",
+    "title": {
+      "az": "Orta zərər məbləği",
+      "en": "Claim severity",
+      "ru": "Средний размер убытка"
+    },
+    "text": {
+      "az": "Sadə orta zərər göstəricisi zərərlərin ümumi məbləğinin hadisələrin sayına bölünməsidir. Ödənilmiş və yaranmış zərər anlayışlarını qarışdırmamaq lazımdır.",
+      "en": "Simple average claim severity is total claim cost divided by claim count. Paid and incurred amounts must not be mixed.",
+      "ru": "Средний размер — общая сумма убытков, делённая на число случаев. Выплаченные и понесённые убытки не следует смешивать."
+    },
+    "terms": "severity average loss orta zərər тяжесть",
+    "source": "general",
+    "meta": {
+      "category": "actuarial",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-exposure",
+    "title": {
+      "az": "Risk ekspozisiyası",
+      "en": "Exposure",
+      "ru": "Экспозиция риска"
+    },
+    "text": {
+      "az": "Ekspozisiya sığorta riskinin ölçü vahididir; məsələn, bir avtomobilin bir il sığortalanması bir avtomobil-il kimi ifadə oluna bilər.",
+      "en": "Exposure measures the amount of risk, for example one insured vehicle for one year is one vehicle-year.",
+      "ru": "Экспозиция измеряет объём риска: один застрахованный автомобиль за год — один автомобиле-год."
+    },
+    "terms": "exposure ekspozisiya экспозиция",
+    "source": "general",
+    "meta": {
+      "category": "actuarial",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-pure-premium",
+    "title": {
+      "az": "Risk haqqı",
+      "en": "Pure premium",
+      "ru": "Нетто-премия"
+    },
+    "text": {
+      "az": "Sadə risk haqqı hesablamasında gözlənilən hadisə tezliyi gözlənilən orta zərərə vurulur. Xərclər, marja və vergilər ayrıca nəzərə alınır.",
+      "en": "A simple pure premium is expected frequency times expected severity. Expenses, margins and taxes are separate.",
+      "ru": "Простая нетто-премия равна ожидаемой частоте, умноженной на средний убыток. Расходы, маржа и налоги учитываются отдельно."
+    },
+    "terms": "pure premium risk haqqı нетто тариф",
+    "source": "general",
+    "meta": {
+      "category": "actuarial",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-loss-ratio",
+    "title": {
+      "az": "Zərərlilik əmsalı",
+      "en": "Loss ratio",
+      "ru": "Коэффициент убыточности"
+    },
+    "text": {
+      "az": "Zərərlilik əmsalı müqayisə edilən dövr üçün yaranmış zərərlərin qazanılmış sığorta haqlarına nisbəti kimi hesablana bilər. Dəqiq mühasibat tərifi göstərilməlidir.",
+      "en": "A loss ratio can be calculated as incurred losses divided by earned premiums for a consistent period. State the accounting basis.",
+      "ru": "Коэффициент убыточности можно рассчитать как отношение понесённых убытков к заработанной премии за сопоставимый период. Укажите метод учёта."
+    },
+    "terms": "loss ratio zərərli zərər коэффициент убыточность",
+    "source": "general",
+    "meta": {
+      "category": "actuarial",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-expense-ratio",
+    "title": {
+      "az": "Xərc əmsalı",
+      "en": "Expense ratio",
+      "ru": "Коэффициент расходов"
+    },
+    "text": {
+      "az": "Xərc əmsalı sığorta fəaliyyətinə aid xərcləri seçilmiş sığorta haqqı bazasına nisbətən ölçür. Hesablama üsulu müqayisədə eyni olmalıdır.",
+      "en": "The expense ratio measures underwriting expenses relative to a chosen premium base. Use a consistent method for comparisons.",
+      "ru": "Коэффициент расходов показывает отношение страховых расходов к выбранной базе премий. Метод должен быть сопоставимым."
+    },
+    "terms": "expense ratio xərc расходы",
+    "source": "general",
+    "meta": {
+      "category": "actuarial",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-combined-ratio",
+    "title": {
+      "az": "Kombinə edilmiş əmsal",
+      "en": "Combined ratio",
+      "ru": "Комбинированный коэффициент"
+    },
+    "text": {
+      "az": "Kombinə edilmiş əmsal uyğun metodologiyada zərərlilik və xərc əmsallarının cəmidir. İnvestisiya gəlirləri bu göstəricinin birbaşa tərkibi deyil.",
+      "en": "The combined ratio adds loss and expense ratios on a compatible basis; investment returns are not a direct component.",
+      "ru": "Комбинированный коэффициент — сумма коэффициентов убытков и расходов на согласованной основе; инвестиционный доход напрямую не входит."
+    },
+    "terms": "combined ratio kombinə combined комбинированный",
+    "source": "general",
+    "meta": {
+      "category": "actuarial",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-earned-premium",
+    "title": {
+      "az": "Qazanılmış sığorta haqqı",
+      "en": "Earned premium",
+      "ru": "Заработанная премия"
+    },
+    "text": {
+      "az": "Qazanılmış haqq artıq keçmiş təminat dövrünə aid edilən sığorta haqqıdır. Ödənişin alınması ilə eyni vaxtda tam qazanılması şərt deyil.",
+      "en": "Earned premium is allocated to coverage already provided. Receipt of payment does not necessarily mean all premium is earned.",
+      "ru": "Заработанная премия относится к уже предоставленному покрытию. Получение денег не означает, что вся премия заработана."
+    },
+    "terms": "earned premium qazanılmış заработанная",
+    "source": "general",
+    "meta": {
+      "category": "accounting",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-written-premium",
+    "title": {
+      "az": "Yazılmış sığorta haqqı",
+      "en": "Written premium",
+      "ru": "Начисленная премия"
+    },
+    "text": {
+      "az": "Yazılmış sığorta haqqı dövr ərzində bağlanmış və dəyişdirilmiş müqavilələr üzrə qeydə alınan haqq göstəricisidir. Qazanılmış və nağd alınmış haqqdan fərqlənə bilər.",
+      "en": "Written premium records premiums for policies written or amended during a period. It can differ from earned or collected premium.",
+      "ru": "Начисленная премия учитывает премии по заключённым или изменённым договорам за период. Она может отличаться от заработанной и полученной."
+    },
+    "terms": "written premium yazılmış начисленная",
+    "source": "general",
+    "meta": {
+      "category": "accounting",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-ibnr",
+    "title": {
+      "az": "Bildirilməmiş zərər ehtiyatı",
+      "en": "IBNR reserve",
+      "ru": "Резерв произошедших незаявленных убытков"
+    },
+    "text": {
+      "az": "IBNR artıq baş vermiş, lakin hesabat tarixində sığortaçıya bildirilməmiş zərərlər üzrə qiymətləndirmədir. Metod məlumat və mühasibat qaydalarından asılıdır.",
+      "en": "IBNR estimates losses already incurred but not reported by the reporting date. Methods depend on data and accounting rules.",
+      "ru": "IBNR оценивает убытки, уже произошедшие, но не заявленные к отчётной дате. Метод зависит от данных и правил учёта."
+    },
+    "terms": "ibnr reserve ehtiyat рпну резерв",
+    "source": "general",
+    "meta": {
+      "category": "accounting",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-case-reserve",
+    "title": {
+      "az": "Bildirilmiş hadisə üzrə ehtiyat",
+      "en": "Case reserve",
+      "ru": "Резерв заявленного убытка"
+    },
+    "text": {
+      "az": "Case reserve məlum hadisə üzrə gələcək ödənişlərə dair qiymətləndirmədir. Yeni sənədlər və qiymətləndirmə ilə dəyişə bilər.",
+      "en": "A case reserve estimates future payments on a known claim and may change with new evidence.",
+      "ru": "Резерв заявленного убытка — оценка будущих выплат по известному случаю, которая может меняться при поступлении данных."
+    },
+    "terms": "case reserve hadisə ehtiyatı заявленный резерв",
+    "source": "general",
+    "meta": {
+      "category": "accounting",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-endorsement",
+    "title": {
+      "az": "Müqaviləyə əlavə",
+      "en": "Policy endorsement",
+      "ru": "Дополнение к полису"
+    },
+    "text": {
+      "az": "Endorsement sığorta müqaviləsinin şərtlərini dəyişdirən əlavə sənəddir. Dəyişikliklərin qüvvəyə minmə tarixini yoxlamaq vacibdir.",
+      "en": "An endorsement amends policy terms. Check when the amendment becomes effective.",
+      "ru": "Дополнение изменяет условия полиса. Важно проверить дату вступления изменений в силу."
+    },
+    "terms": "endorsement rider əlavə дополнение",
+    "source": "general",
+    "meta": {
+      "category": "policy",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-sublimit",
+    "title": {
+      "az": "Alt limit",
+      "en": "Sublimit",
+      "ru": "Сублимит"
+    },
+    "text": {
+      "az": "Alt limit ümumi limit daxilində müəyyən risk və ya xərc kateqoriyasına tətbiq edilən daha aşağı həddir.",
+      "en": "A sublimit is a smaller cap for a particular risk or expense within an overall limit.",
+      "ru": "Сублимит — меньший предел для отдельного риска или расхода внутри общего лимита."
+    },
+    "terms": "sublimit alt limit сублимит",
+    "source": "general",
+    "meta": {
+      "category": "policy",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-aggregate-limit",
+    "title": {
+      "az": "Dövr üzrə ümumi limit",
+      "en": "Aggregate limit",
+      "ru": "Совокупный лимит"
+    },
+    "text": {
+      "az": "Ümumi limit müqavilədə göstərilən dövr və hadisələr qrupu üzrə ödənişlərin toplam həddi ola bilər. Hər hadisə üçün ayrıca limitlə qarışdırılmamalıdır.",
+      "en": "An aggregate limit caps total payments for a defined period or group of claims. It differs from a per-occurrence limit.",
+      "ru": "Совокупный лимит ограничивает общую сумму выплат за период или группу случаев. Он отличается от лимита на один случай."
+    },
+    "terms": "aggregate limit toplam совокупный",
+    "source": "general",
+    "meta": {
+      "category": "policy",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-claims-made",
+    "title": {
+      "az": "Tələb əsasında təminat",
+      "en": "Claims-made coverage",
+      "ru": "Покрытие по заявленным требованиям"
+    },
+    "text": {
+      "az": "Claims-made məsuliyyət müqaviləsində tələbin bildirildiyi vaxt və digər şərtlər təminat üçün əhəmiyyətlidir. Retroaktiv tarix və bildiriş müddətinə baxılmalıdır.",
+      "en": "Claims-made liability coverage depends on the timing of the claim and other policy conditions. Check retroactive dates and reporting periods.",
+      "ru": "При покрытии claims-made важны сроки предъявления требования и другие условия. Проверяйте ретроактивную дату и период уведомления."
+    },
+    "terms": "claims made retroaktiv ретроактивный",
+    "source": "general",
+    "meta": {
+      "category": "policy",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-occurrence",
+    "title": {
+      "az": "Hadisə əsasında təminat",
+      "en": "Occurrence-based coverage",
+      "ru": "Покрытие по факту события"
+    },
+    "text": {
+      "az": "Hadisə əsasında məsuliyyət təminatında zərər hadisəsinin müqavilə müddətində baş verməsi əsas meyarlardan biridir. Digər şərtlər də tətbiq edilir.",
+      "en": "Occurrence-based liability coverage generally focuses on when the event occurred; other policy conditions still apply.",
+      "ru": "Покрытие по факту события обычно учитывает момент происшествия; действуют и другие условия полиса."
+    },
+    "terms": "occurrence hadisə vaxtı событие",
+    "source": "general",
+    "meta": {
+      "category": "policy",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-subrogation",
+    "title": {
+      "az": "Subroqasiya",
+      "en": "Subrogation",
+      "ru": "Суброгация"
+    },
+    "text": {
+      "az": "Subroqasiya müəyyən şərtlər daxilində sığortaçının ödəniş etdikdən sonra zərərə görə məsul tərəfə qarşı tələb hüququndan istifadə etməsidir. Hüquqi şərtlər ölkəyə görə dəyişir.",
+      "en": "Subrogation may allow an insurer that paid a loss to pursue a responsible third party. Legal requirements vary.",
+      "ru": "Суброгация может позволить страховщику после выплаты предъявить требование ответственному лицу. Правила зависят от законодательства."
+    },
+    "terms": "subroqasiya subrogation суброгация",
+    "source": "general",
+    "meta": {
+      "category": "claims",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-salvage",
+    "title": {
+      "az": "Qalıq dəyəri",
+      "en": "Salvage value",
+      "ru": "Остаточная стоимость"
+    },
+    "text": {
+      "az": "Zədələnmiş əmlakın qalan iqtisadi dəyəri zərərin qiymətləndirilməsində nəzərə alına bilər. Kimə aid olması müqavilə və hüquqi qaydalardan asılıdır.",
+      "en": "Remaining economic value of damaged property may affect loss assessment. Ownership depends on policy and applicable rules.",
+      "ru": "Остаточная экономическая стоимость повреждённого имущества может учитываться при оценке убытка. Право собственности зависит от условий и правил."
+    },
+    "terms": "salvage qalıq остаточная",
+    "source": "general",
+    "meta": {
+      "category": "claims",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-adjuster",
+    "title": {
+      "az": "Zərər qiymətləndiricisi",
+      "en": "Loss adjuster",
+      "ru": "Оценщик убытков"
+    },
+    "text": {
+      "az": "Zərər qiymətləndiricisi hadisənin faktlarını və zərərin həcmini araşdırır. Qiymətləndirmə özü avtomatik ödəniş zəmanəti deyil.",
+      "en": "A loss adjuster investigates facts and assesses damage. An assessment alone does not guarantee payment.",
+      "ru": "Оценщик исследует обстоятельства и размер ущерба. Оценка сама по себе не гарантирует выплату."
+    },
+    "terms": "adjuster assessor qiymətləndirici оценщик",
+    "source": "general",
+    "meta": {
+      "category": "claims",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-proof-loss",
+    "title": {
+      "az": "Zərərin təsdiqləyici sənədləri",
+      "en": "Proof of loss",
+      "ru": "Подтверждение убытка"
+    },
+    "text": {
+      "az": "Hadisənin tarixi, təsviri, zərəri göstərən sənədlər və tələb olunan sübutlar iddianın qiymətləndirilməsinə kömək edir. Dəqiq siyahı məhsula görə dəyişir.",
+      "en": "Dates, descriptions and relevant evidence help assess a claim. Required documents differ by product.",
+      "ru": "Дата, описание и подтверждающие документы помогают оценить убыток. Требуемый перечень зависит от продукта."
+    },
+    "terms": "proof loss sübut sənəd подтверждение",
+    "source": "general",
+    "meta": {
+      "category": "claims",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-total-loss",
+    "title": {
+      "az": "Tam zərər",
+      "en": "Total loss",
+      "ru": "Полная гибель имущества"
+    },
+    "text": {
+      "az": "Tam zərər anlayışı əmlakın bərpasının mümkün olmaması və ya müəyyən meyarlara görə iqtisadi cəhətdən səmərəsiz olması ilə bağlıdır. Meyarlar müqavilədən asılıdır.",
+      "en": "Total loss refers to property that cannot be restored or is uneconomic to repair under applicable criteria. Thresholds depend on the policy.",
+      "ru": "Полная гибель относится к невозможности или экономической нецелесообразности восстановления по установленным критериям. Порог зависит от договора."
+    },
+    "terms": "total loss tam zərər полная гибель",
+    "source": "general",
+    "meta": {
+      "category": "motor",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-replacement-cost",
+    "title": {
+      "az": "Əvəzləmə dəyəri",
+      "en": "Replacement cost",
+      "ru": "Восстановительная стоимость"
+    },
+    "text": {
+      "az": "Əvəzləmə dəyəri zədələnən əmlakı oxşar funksional əmlakla əvəz etmək və ya bərpa etmək üçün lazım olan məbləğdir. Ödəniş bazası müqavilədə müəyyən edilir.",
+      "en": "Replacement cost estimates the cost of replacing or restoring property of comparable function. The policy determines settlement basis.",
+      "ru": "Восстановительная стоимость оценивает затраты на замену или восстановление аналогичного имущества. База выплаты определяется договором."
+    },
+    "terms": "replacement cost əvəzləmə восстановительная",
+    "source": "general",
+    "meta": {
+      "category": "property",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-depreciation",
+    "title": {
+      "az": "Köhnəlmə",
+      "en": "Depreciation",
+      "ru": "Износ"
+    },
+    "text": {
+      "az": "Köhnəlmə əmlakın yaş, istifadə və vəziyyətə görə dəyər azalmasıdır. Bəzi ödəniş metodlarında nəzərə alınır.",
+      "en": "Depreciation is a decline in property value due to age, use or condition. Some settlement methods account for it.",
+      "ru": "Износ — уменьшение стоимости из-за возраста, использования или состояния. Он учитывается при некоторых методах выплаты."
+    },
+    "terms": "depreciation köhnəlmə amortizasiya износ",
+    "source": "general",
+    "meta": {
+      "category": "property",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-stock-insurance",
+    "title": {
+      "az": "Mal ehtiyatlarının sığortası",
+      "en": "Stock insurance",
+      "ru": "Страхование товарных запасов"
+    },
+    "text": {
+      "az": "Mal ehtiyatları üçün təminat anbardakı və ya satış yerindəki malların müəyyən risklərdən zərər görməsini əhatə edə bilər. Dəyər və saxlama şərtləri yoxlanmalıdır.",
+      "en": "Stock insurance may cover goods held at a warehouse or retail location against specified risks. Check valuation and storage conditions.",
+      "ru": "Страхование запасов может покрывать товары на складе или в магазине от оговорённых рисков. Проверяйте оценку и условия хранения."
+    },
+    "terms": "stock inventory anbar mal запас склад",
+    "source": "general",
+    "meta": {
+      "category": "property",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-equipment-breakdown",
+    "title": {
+      "az": "Avadanlığın sıradan çıxması",
+      "en": "Equipment breakdown insurance",
+      "ru": "Страхование поломки оборудования"
+    },
+    "text": {
+      "az": "Avadanlıq sığortası müəyyən qəfil mexaniki və ya elektrik nasazlıqlarına təminat verə bilər. Adi köhnəlmə avtomatik əhatə edilmir.",
+      "en": "Equipment breakdown cover may address specified sudden mechanical or electrical failures. Ordinary wear is not automatically covered.",
+      "ru": "Покрытие поломки оборудования может относиться к оговорённым внезапным механическим или электрическим отказам. Обычный износ не покрывается автоматически."
+    },
+    "terms": "equipment breakdown avadanlıq поломка оборудование",
+    "source": "general",
+    "meta": {
+      "category": "property",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-professional-liability",
+    "title": {
+      "az": "Peşə məsuliyyəti sığortası",
+      "en": "Professional indemnity insurance",
+      "ru": "Страхование профессиональной ответственности"
+    },
+    "text": {
+      "az": "Peşə məsuliyyəti məhsulu peşəkar xidmət zamanı səhv və ya səhlənkarlıqla bağlı üçüncü şəxslərin müəyyən tələblərini əhatə edə bilər.",
+      "en": "Professional indemnity may cover certain third-party claims arising from errors or negligence in professional services.",
+      "ru": "Профессиональная ответственность может покрывать отдельные требования третьих лиц из-за ошибок или небрежности при оказании услуг."
+    },
+    "terms": "professional indemnity errors omissions peşə профессиональная",
+    "source": "general",
+    "meta": {
+      "category": "liability",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-product-liability",
+    "title": {
+      "az": "Məhsul məsuliyyəti",
+      "en": "Product liability insurance",
+      "ru": "Страхование ответственности за продукцию"
+    },
+    "text": {
+      "az": "Məhsul məsuliyyəti sığortası məhsulun üçüncü şəxsə vurduğu zərərə görə müəyyən məsuliyyət tələblərinə təminat verə bilər.",
+      "en": "Product liability insurance may cover specified liability claims for harm caused by a product to third parties.",
+      "ru": "Страхование ответственности за продукцию может покрывать определённые требования третьих лиц из-за причинённого продуктом вреда."
+    },
+    "terms": "product liability məhsul продукция",
+    "source": "general",
+    "meta": {
+      "category": "liability",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-public-liability",
+    "title": {
+      "az": "İctimai məsuliyyət",
+      "en": "Public liability insurance",
+      "ru": "Страхование общей гражданской ответственности"
+    },
+    "text": {
+      "az": "İctimai məsuliyyət məhsulu biznes fəaliyyəti ilə bağlı üçüncü şəxslərin bədən xəsarəti və ya əmlak zərəri tələblərinə müəyyən təminat verə bilər.",
+      "en": "Public liability cover may address certain third-party injury or property damage claims arising from business operations.",
+      "ru": "Общая гражданская ответственность может покрывать отдельные требования третьих лиц по травмам или имущественному ущербу от деятельности бизнеса."
+    },
+    "terms": "public liability third party ictimai общая ответственность",
+    "source": "general",
+    "meta": {
+      "category": "liability",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-trip-cancellation",
+    "title": {
+      "az": "Səfərin ləğvi sığortası",
+      "en": "Trip cancellation cover",
+      "ru": "Страхование отмены поездки"
+    },
+    "text": {
+      "az": "Səfərin ləğvi təminatı müqavilədə göstərilən səbəblərlə baş tutmayan səfərin geri qaytarılmayan xərclərinin bir hissəsini ödəyə bilər.",
+      "en": "Trip cancellation cover may reimburse certain nonrefundable trip costs when cancellation results from covered reasons.",
+      "ru": "Покрытие отмены поездки может возместить отдельные невозвратные расходы при отмене по предусмотренным причинам."
+    },
+    "terms": "trip cancellation səfər ləğv отмена поездки",
+    "source": "general",
+    "meta": {
+      "category": "travel",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-baggage",
+    "title": {
+      "az": "Baqaj sığortası",
+      "en": "Baggage insurance",
+      "ru": "Страхование багажа"
+    },
+    "text": {
+      "az": "Baqaj təminatı səfərdə baqajın itməsi və ya zədələnməsinə dair müəyyən riskləri əhatə edə bilər. Qiymətli əşyalar üçün fərqli limitlər ola bilər.",
+      "en": "Baggage cover may address specified loss or damage during travel. Valuables may have separate limits.",
+      "ru": "Покрытие багажа может относиться к оговорённой утрате или повреждению в поездке. Для ценностей могут действовать отдельные лимиты."
+    },
+    "terms": "baggage luggage baqaj багаж",
+    "source": "general",
+    "meta": {
+      "category": "travel",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-assistance",
+    "title": {
+      "az": "Assistance xidməti",
+      "en": "Travel assistance",
+      "ru": "Ассистанс в поездке"
+    },
+    "text": {
+      "az": "Assistance səyahət zamanı yardımın koordinasiyası xidmətidir. Xidmətin təşkili və xərclərin sığorta ilə qarşılanması eyni anlayış deyil.",
+      "en": "Travel assistance coordinates support during a trip. Arranging help and paying costs under insurance are distinct.",
+      "ru": "Ассистанс координирует помощь в поездке. Организация помощи и оплата расходов по страховке — разные вещи."
+    },
+    "terms": "assistance assistans yardım ассистанс",
+    "source": "general",
+    "meta": {
+      "category": "travel",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-copayment",
+    "title": {
+      "az": "Müştərək ödəniş",
+      "en": "Copayment",
+      "ru": "Фиксированная доплата"
+    },
+    "text": {
+      "az": "Copayment tibbi xidmət üzrə müqavilədə göstərilən sabit müştəri ödənişi ola bilər. Faizlə hesablanan coinsurance ilə eyni deyil.",
+      "en": "A copayment may be a fixed customer charge for a covered healthcare service; it differs from percentage-based coinsurance.",
+      "ru": "Фиксированная доплата — установленная сумма пациента за услугу; отличается от процентного участия в расходах."
+    },
+    "terms": "copay copayment müştərək доплата",
+    "source": "general",
+    "meta": {
+      "category": "health",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-coinsurance",
+    "title": {
+      "az": "Faizlə xərc paylaşımı",
+      "en": "Coinsurance cost sharing",
+      "ru": "Процентное участие в расходах"
+    },
+    "text": {
+      "az": "Tibbi sığortada coinsurance müəyyən uyğun xərclərin müqavilədə göstərilən faiz üzrə bölüşdürülməsidir. Başqa sığorta kontekstlərində bu termin fərqli məna daşıya bilər.",
+      "en": "In health insurance, coinsurance is percentage sharing of eligible costs. The term may mean something different in other insurance contexts.",
+      "ru": "В медицинском страховании coinsurance означает распределение допустимых расходов в процентах. В других контекстах термин может означать другое."
+    },
+    "terms": "coinsurance faiz процент",
+    "source": "general",
+    "meta": {
+      "category": "health",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-preauthorization",
+    "title": {
+      "az": "Öncədən razılıq",
+      "en": "Prior authorization",
+      "ru": "Предварительное согласование"
+    },
+    "text": {
+      "az": "Bəzi tibbi xidmətlər üçün sığortaçıdan əvvəlcədən razılıq tələb oluna bilər. Razılıq bütün xərclərin mütləq ödənilməsi demək deyil.",
+      "en": "Certain health services may require prior approval. Approval does not guarantee payment of every expense.",
+      "ru": "Для отдельных медицинских услуг может требоваться предварительное согласование. Оно не гарантирует оплату всех расходов."
+    },
+    "terms": "prior authorization preauthorization razılıq согласование",
+    "source": "general",
+    "meta": {
+      "category": "health",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-term-life",
+    "title": {
+      "az": "Müddətli həyat sığortası",
+      "en": "Term life insurance",
+      "ru": "Срочное страхование жизни"
+    },
+    "text": {
+      "az": "Müddətli həyat sığortası müəyyən müddət ərzində müqavilədə göstərilən həyat riskinə təminat verir. Yığım komponenti avtomatik mövcud deyil.",
+      "en": "Term life insurance covers a specified life risk for a defined period. It does not automatically include savings.",
+      "ru": "Срочное страхование жизни покрывает оговорённый риск в течение срока. Накопительная составляющая не обязательна."
+    },
+    "terms": "term life müddətli срочное",
+    "source": "general",
+    "meta": {
+      "category": "life",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-annuity",
+    "title": {
+      "az": "Annuitet",
+      "en": "Annuity",
+      "ru": "Аннуитет"
+    },
+    "text": {
+      "az": "Annuitet müqavilə şərtlərinə uyğun dövri ödənişlərin həyata keçirildiyi maliyyə məhsulu ola bilər. Zəmanətlər, müddət və risklər ayrıca yoxlanmalıdır.",
+      "en": "An annuity may provide periodic payments under contract terms. Check guarantees, duration and risks separately.",
+      "ru": "Аннуитет может предусматривать периодические выплаты по договору. Отдельно проверяйте гарантии, срок и риски."
+    },
+    "terms": "annuity annuitet аннуитет",
+    "source": "general",
+    "meta": {
+      "category": "life",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-treaty",
+    "title": {
+      "az": "Müqaviləli təkrarsığorta",
+      "en": "Treaty reinsurance",
+      "ru": "Облигаторное перестрахование"
+    },
+    "text": {
+      "az": "Müqaviləli təkrarsığorta əvvəlcədən müəyyən edilmiş risk portfelinin şərtlərə uyğun ötürülməsinə imkan verir. Ayrı riskin ayrıca razılaşdırılmasından fərqlənir.",
+      "en": "Treaty reinsurance transfers a defined portfolio of risks under pre-agreed conditions, rather than negotiating each risk separately.",
+      "ru": "Облигаторное перестрахование передаёт определённый портфель на заранее согласованных условиях, а не через отдельные переговоры по каждому риску."
+    },
+    "terms": "treaty təkrarsığorta облигаторное",
+    "source": "general",
+    "meta": {
+      "category": "reinsurance",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-facultative",
+    "title": {
+      "az": "Fakültativ təkrarsığorta",
+      "en": "Facultative reinsurance",
+      "ru": "Факультативное перестрахование"
+    },
+    "text": {
+      "az": "Fakültativ təkrarsığortada konkret risk ayrıca təklif olunur və qəbul edilməsi ayrıca razılaşdırılır.",
+      "en": "Facultative reinsurance involves separately offering and accepting a particular risk.",
+      "ru": "Факультативное перестрахование предполагает отдельное предложение и согласование конкретного риска."
+    },
+    "terms": "facultative fakultativ факултативное факультативное",
+    "source": "general",
+    "meta": {
+      "category": "reinsurance",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-quota-share",
+    "title": {
+      "az": "Proporsional kvota təkrarsığortası",
+      "en": "Quota share reinsurance",
+      "ru": "Квотное перестрахование"
+    },
+    "text": {
+      "az": "Kvota təkrarsığortasında müqavilədə müəyyən edilən nisbətdə risk və sığorta haqqı paylaşılır. Xərclər və komissiyalar müqavilədən asılıdır.",
+      "en": "Quota share reinsurance shares risk and premium in an agreed proportion; expenses and commissions depend on the agreement.",
+      "ru": "Квотное перестрахование распределяет риск и премию в согласованной пропорции; расходы и комиссии зависят от договора."
+    },
+    "terms": "quota share kvota квотное",
+    "source": "general",
+    "meta": {
+      "category": "reinsurance",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-excess-loss",
+    "title": {
+      "az": "Zərər həddindən artıq təkrarsığorta",
+      "en": "Excess of loss reinsurance",
+      "ru": "Перестрахование эксцедента убытка"
+    },
+    "text": {
+      "az": "Bu təkrarsığorta növündə müəyyən həddi aşan uyğun zərər müqavilə limiti daxilində təkrarsığortaçıya ötürülə bilər.",
+      "en": "Excess of loss reinsurance may transfer eligible losses above an agreed retention up to a contract limit.",
+      "ru": "Перестрахование эксцедента убытка может покрывать допустимый убыток сверх собственного удержания до договорного лимита."
+    },
+    "terms": "excess loss xol эксцедент",
+    "source": "general",
+    "meta": {
+      "category": "reinsurance",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-retention",
+    "title": {
+      "az": "Özündə saxlanılan risk",
+      "en": "Retention",
+      "ru": "Собственное удержание"
+    },
+    "text": {
+      "az": "Retention sığortaçının təkrarsığortaya ötürməyib öz üzərində saxladığı risk hissəsidir. Ölçü müqavilə quruluşundan asılıdır.",
+      "en": "Retention is the portion of risk an insurer keeps rather than ceding to a reinsurer. Its measure depends on contract structure.",
+      "ru": "Собственное удержание — часть риска, оставляемая страховщиком у себя; размер зависит от структуры договора."
+    },
+    "terms": "retention retained удержание",
+    "source": "general",
+    "meta": {
+      "category": "reinsurance",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-catastrophe",
+    "title": {
+      "az": "Fəlakət riskinin yığılması",
+      "en": "Catastrophe accumulation",
+      "ru": "Кумуляция катастрофического риска"
+    },
+    "text": {
+      "az": "Eyni hadisə çoxsaylı müqavilələrə təsir edə bilər. Portfel üzrə coğrafi və risk konsentrasiyasını ölçmək bu yığılmanı anlamağa kömək edir.",
+      "en": "A single event can affect many policies. Geographic and risk concentration measures help assess accumulation.",
+      "ru": "Одно событие может затронуть множество полисов. Оценка географической и иной концентрации помогает понять кумуляцию."
+    },
+    "terms": "catastrophe accumulation konsentrasiya кумуляция",
+    "source": "general",
+    "meta": {
+      "category": "risk-management",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-stress-testing",
+    "title": {
+      "az": "Stress testi",
+      "en": "Insurance stress testing",
+      "ru": "Стресс-тестирование страховщика"
+    },
+    "text": {
+      "az": "Stress testi ağır, lakin seçilmiş ssenarilərdə portfelin və kapitalın necə dəyişə biləcəyini qiymətləndirir. Bu, gələcək hadisənin proqnozu deyil.",
+      "en": "Stress testing evaluates portfolio and capital behavior under selected adverse scenarios; it is not a prediction.",
+      "ru": "Стресс-тест оценивает поведение портфеля и капитала в выбранных неблагоприятных сценариях, а не предсказывает будущее."
+    },
+    "terms": "stress test ssenari стресс тест",
+    "source": "general",
+    "meta": {
+      "category": "risk-management",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-adverse-selection",
+    "title": {
+      "az": "Mənfi seçim",
+      "en": "Adverse selection",
+      "ru": "Неблагоприятный отбор"
+    },
+    "text": {
+      "az": "Mənfi seçim risk səviyyəsi fərqli olan şəxslərin sığortaya qoşulma ehtimalının fərqlənməsi ilə portfelin tərkibinə təsir edə bilər.",
+      "en": "Adverse selection can change a portfolio when people with different risk levels have different propensities to obtain insurance.",
+      "ru": "Неблагоприятный отбор меняет портфель, когда лица с разным риском имеют разную склонность приобретать страховку."
+    },
+    "terms": "adverse selection mənfi seçim неблагоприятный",
+    "source": "general",
+    "meta": {
+      "category": "risk-management",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-moral-hazard",
+    "title": {
+      "az": "Davranış riski",
+      "en": "Moral hazard",
+      "ru": "Моральный риск"
+    },
+    "text": {
+      "az": "Davranış riski təminat mövcud olduqda riskə münasibətin dəyişməsi ehtimalını ifadə edir. Bu anlayış konkret müştərinin dürüstlüyünə dair nəticə deyil.",
+      "en": "Moral hazard describes possible changes in risk-related behavior after coverage is obtained. It is not a conclusion about an individual's honesty.",
+      "ru": "Моральный риск описывает возможное изменение поведения после получения покрытия, а не вывод о честности конкретного клиента."
+    },
+    "terms": "moral hazard davranış моральный риск",
+    "source": "general",
+    "meta": {
+      "category": "risk-management",
+      "reviewedOn": "2026-12-10",
+      "kind": "educational-note"
+    }
+  },
+  {
+    "id": "v9-policy-check-date",
+    "title": {
+      "az": "İcbari avtomobil müqaviləsinin tarix üzrə yoxlanılması",
+      "en": "Checking compulsory motor policy status by date",
+      "ru": "Проверка статуса обязательного автополиса на дату"
+    },
+    "text": {
+      "az": "İSB-nin yoxlama xidməti avtomobilin qeydiyyat nişanı və ya müqavilə nömrəsi ilə hadisə tarixində müqavilənin qüvvədə olub-olmadığını yoxlamağa imkan verir. InsureFlow bu real yoxlamanı özü aparmır.",
+      "en": "The ISB checker accepts a vehicle plate or contract number and incident date to check policy status for that date. InsureFlow does not perform this live check.",
+      "ru": "Сервис ИСБ позволяет проверить статус договора на дату происшествия по номеру автомобиля или договора. InsureFlow не выполняет реальную проверку."
+    },
+    "terms": "isb yoxla status tarix check date проверка дата",
+    "source": "official",
+    "meta": {
+      "category": "az-official",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "isb-check",
+      "publisher": "İcbari Sığorta Bürosu",
+      "section": "Policy status checker",
+      "version": "web page; version not specified",
+      "sourceLanguage": "az"
+    },
+    "url": "https://isb.az/az/insurance/check"
+  },
+  {
+    "id": "v9-property-check-doc",
+    "title": {
+      "az": "Daşınmaz əmlak müqaviləsinin sənədlə yoxlanılması",
+      "en": "Checking a compulsory property policy",
+      "ru": "Проверка обязательного полиса недвижимости"
+    },
+    "text": {
+      "az": "İSB-nin izahına görə daşınmaz əmlak müqaviləsini əmlakı identifikasiya edən və müqavilədə göstərilən digər sənədin nömrəsi ilə də yoxlamaq mümkündür. Real məlumatı rəsmi xidmətdə yoxla.",
+      "en": "ISB explains that a compulsory property policy can also be checked using the number of another identifying document recorded in the contract. Use the official service for real records.",
+      "ru": "ИСБ поясняет, что договор недвижимости можно проверить и по номеру другого идентифицирующего документа, указанного в договоре. Реальные сведения проверяйте официально."
+    },
+    "terms": "isb əmlak müqavilə sənəd property check недвижимость проверка",
+    "source": "official",
+    "meta": {
+      "category": "az-official",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "isb-check",
+      "publisher": "İcbari Sığorta Bürosu",
+      "section": "Policy status checker",
+      "version": "web page; version not specified",
+      "sourceLanguage": "az"
+    },
+    "url": "https://isb.az/az/insurance/check"
+  },
+  {
+    "id": "v9-motor-third-party",
+    "title": {
+      "az": "İcbari avtomobil sığortasında üçüncü şəxs",
+      "en": "Third-party motor liability in Azerbaijan",
+      "ru": "Третьи лица в обязательном автостраховании Азербайджана"
+    },
+    "text": {
+      "az": "İSB bu məhsulu nəqliyyat vasitəsindən istifadə nəticəsində üçüncü şəxslərin sağlamlığına və əmlakına dəyən zərərə görə məsuliyyətlə əlaqələndirir. Öz avtomobilinin zərəri üçün ayrıca təminatı yoxlamaq lazımdır.",
+      "en": "ISB describes the product in terms of liability for injury or property damage to third parties arising from vehicle use. Check separate cover for damage to one's own vehicle.",
+      "ru": "ИСБ связывает этот продукт с ответственностью за вред здоровью или имуществу третьих лиц при использовании автомобиля. Покрытие собственного автомобиля проверяется отдельно."
+    },
+    "terms": "icbari avtomobil avsmmis third party осаго третьи лица",
+    "source": "official",
+    "meta": {
+      "category": "az-official",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "isb-motor",
+      "publisher": "İcbari Sığorta Bürosu",
+      "section": "Third-party motor liability",
+      "version": "web page; version not specified",
+      "sourceLanguage": "az"
+    },
+    "url": "https://isb.az/az/sigorta-novleri/avtoneqliyyat-vasitesi-sahiblerinin-mulki-mesuliyyetinin-icbari-sigortasi"
+  },
+  {
+    "id": "v9-property-purpose",
+    "title": {
+      "az": "İcbari daşınmaz əmlak sığortasının məqsədi",
+      "en": "Purpose of compulsory property insurance",
+      "ru": "Цель обязательного страхования недвижимости"
+    },
+    "text": {
+      "az": "İSB-nin məhsul izahı daşınmaz əmlakın yanğın və digər nəzərdə tutulmuş hadisələr nəticəsində zədələnməsi və itkisi ilə bağlı zərərin qarşılanmasına yönəlir. Dəqiq şərtlər aktual qaydalardan asılıdır.",
+      "en": "ISB describes the product as addressing property damage or loss from fire and other specified events. Current rules determine exact conditions.",
+      "ru": "ИСБ описывает продукт как возмещение ущерба недвижимости от пожара и иных предусмотренных событий. Точные условия определяются актуальными правилами."
+    },
+    "terms": "daşınmaz icbari yanğın property compulsory недвижимость пожар",
+    "source": "official",
+    "meta": {
+      "category": "az-official",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "isb-property",
+      "publisher": "İcbari Sığorta Bürosu",
+      "section": "Purpose of compulsory property insurance",
+      "version": "web page; version not specified",
+      "sourceLanguage": "az"
+    },
+    "url": "https://isb.az/index.php/az/sigorta-novleri/dasinmaz-emlakin-icbari-sigortasi"
+  },
+  {
+    "id": "v9-property-operation-liability",
+    "title": {
+      "az": "Daşınmaz əmlakın istismarı üzrə məsuliyyət",
+      "en": "Compulsory liability arising from property operation",
+      "ru": "Обязательная ответственность при эксплуатации недвижимости"
+    },
+    "text": {
+      "az": "İSB bu növü əmlakın istismarı ilə əlaqəli üçüncü şəxslərə vurulan zərərə görə məsuliyyət təminatı kimi izah edir. Əmlakın öz zərərinin sığortası ayrı məhsuldur.",
+      "en": "ISB describes this product as liability cover for harm to third parties connected with property operation. Cover for damage to the property itself is separate.",
+      "ru": "ИСБ описывает этот продукт как покрытие ответственности за вред третьим лицам при эксплуатации недвижимости. Покрытие самого имущества — отдельный продукт."
+    },
+    "terms": "istismar demmis liability operation эксплуатация",
+    "source": "official",
+    "meta": {
+      "category": "az-official",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "isb-operation",
+      "publisher": "İcbari Sığorta Bürosu",
+      "section": "Property operation liability",
+      "version": "web page; version not specified",
+      "sourceLanguage": "az"
+    },
+    "url": "https://isb.az/az/sigorta-novleri/dasinmaz-emlakin-istismari-ile-bagli-mulki-mesuliyyetin-icbari-sigortasi"
+  },
+  {
+    "id": "v9-incident-guidance",
+    "title": {
+      "az": "Sığorta hadisəsi zamanı rəsmi təlimat",
+      "en": "Official insurance incident guidance",
+      "ru": "Официальные инструкции при страховом случае"
+    },
+    "text": {
+      "az": "İSB hadisə zamanı davranış barədə təlimatları icbari sığorta növünə görə ayrı təqdim edir. Konkret hadisədə uyğun təlimatı və sığortaçının aktual tələblərini yoxlamaq lazımdır.",
+      "en": "ISB provides separate incident guidance for different compulsory products. Consult the relevant instructions and current insurer requirements.",
+      "ru": "ИСБ публикует отдельные инструкции для разных обязательных продуктов. Проверяйте подходящую инструкцию и актуальные требования страховщика."
+    },
+    "terms": "hadisə nə etməli incident guidance что делать",
+    "source": "official",
+    "meta": {
+      "category": "az-official",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "isb-incident",
+      "publisher": "İcbari Sığorta Bürosu",
+      "section": "Incident guidance",
+      "version": "web page; version not specified",
+      "sourceLanguage": "az"
+    },
+    "url": "https://isb.az/az/faydali-melumatlar/sigorta-hadisesi-bas-vererse-ne-etmeli"
+  },
+  {
+    "id": "v9-law-product",
+    "title": {
+      "az": "Sığorta sinfi və sığorta növü",
+      "en": "Insurance class and product in Azerbaijani law",
+      "ru": "Класс и вид страхования в праве Азербайджана"
+    },
+    "text": {
+      "az": "Sığorta fəaliyyəti haqqında Qanunun 16-cı maddəsi sığorta növünü bir və ya bir neçə sığorta sinfi əsasında təklif olunan məhsulla əlaqələndirir. Hüquqi tətbiq üçün aktual mətnə baxılmalıdır.",
+      "en": "Article 16 of the Law on Insurance Activity links an insurance product to one or more insurance classes. Consult the current legal text for application.",
+      "ru": "Статья 16 закона о страховой деятельности связывает страховой продукт с одним или несколькими классами. Для применения проверяйте актуальный текст."
+    },
+    "terms": "qanun maddə 16 sinif class статья класс",
+    "source": "official",
+    "meta": {
+      "category": "az-official",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "cbar-law",
+      "publisher": "Azərbaycan Respublikasının Mərkəzi Bankı",
+      "section": "Article 16; verify current consolidated text",
+      "version": "web page; version not specified",
+      "sourceLanguage": "az"
+    },
+    "url": "https://www.cbar.az/law-130/law-no-519-iiiq?language=az"
+  },
+  {
+    "id": "v9-law-permission",
+    "title": {
+      "az": "Sığorta növü üzrə icazə",
+      "en": "Permission for an insurance product",
+      "ru": "Разрешение на вид страхования"
+    },
+    "text": {
+      "az": "Qanunun 16.2-ci maddəsində müvafiq sığorta növü üzrə müqavilə bağlamaq üçün nəzarət orqanından icazə alınması nəzərdə tutulur. Konkret şirkətin cari icazəsini ayrıca yoxlamaq lazımdır.",
+      "en": "Article 16.2 addresses supervisory permission before concluding contracts for a product. Verify an insurer's current authorization separately.",
+      "ru": "Статья 16.2 предусматривает разрешение надзорного органа для заключения договоров соответствующего вида. Актуальное разрешение компании проверяется отдельно."
+    },
+    "terms": "icazə lisenziya permission authorization разрешение",
+    "source": "official",
+    "meta": {
+      "category": "az-official",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "cbar-law",
+      "publisher": "Azərbaycan Respublikasının Mərkəzi Bankı",
+      "section": "Article 16; verify current consolidated text",
+      "version": "web page; version not specified",
+      "sourceLanguage": "az"
+    },
+    "url": "https://www.cbar.az/law-130/law-no-519-iiiq?language=az"
+  },
+  {
+    "id": "v9-icp-framework",
+    "title": {
+      "az": "IAIS sığorta nəzarəti prinsipləri",
+      "en": "IAIS Insurance Core Principles",
+      "ru": "Основные принципы страхового надзора IAIS"
+    },
+    "text": {
+      "az": "IAIS-in ICP çərçivəsi sığorta nəzarəti üçün beynəlxalq prinsiplər, standartlar və izahlar təqdim edir. Azərbaycan qanunvericiliyinin birbaşa əvəzi deyil.",
+      "en": "IAIS ICPs provide an international framework of principles, standards and guidance for insurance supervision. They do not replace Azerbaijani law.",
+      "ru": "ICP IAIS — международная система принципов, стандартов и рекомендаций страхового надзора. Она не заменяет законодательство Азербайджана."
+    },
+    "terms": "iais icp supervision nəzarət надзор",
+    "source": "official",
+    "meta": {
+      "category": "international",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "iais-icp",
+      "publisher": "IAIS",
+      "section": "ICPs and ComFrame overview",
+      "version": "web page; version not specified",
+      "sourceLanguage": "en"
+    },
+    "url": "https://www.iais.org/activities-topics/standard-setting/icps-and-comframe/"
+  },
+  {
+    "id": "v9-icp-comframe",
+    "title": {
+      "az": "ComFrame çərçivəsi",
+      "en": "ComFrame",
+      "ru": "Рамочная система ComFrame"
+    },
+    "text": {
+      "az": "ComFrame beynəlxalq fəaliyyət göstərən sığorta qruplarının nəzarətinə aid IAIS çərçivəsidir. Konkret ölkənin hüquqi tələbləri ayrıca nəzərə alınmalıdır.",
+      "en": "ComFrame is the IAIS framework for supervision of internationally active insurance groups. National legal requirements remain separate.",
+      "ru": "ComFrame — система IAIS для надзора за международными страховыми группами. Национальные правовые требования рассматриваются отдельно."
+    },
+    "terms": "comframe iaig beynəlxalq qrup международные группы",
+    "source": "official",
+    "meta": {
+      "category": "international",
+      "reviewedOn": "2026-12-10",
+      "kind": "source-summary",
+      "sourceId": "iais-icp",
+      "publisher": "IAIS",
+      "section": "ICPs and ComFrame overview",
+      "version": "web page; version not specified",
+      "sourceLanguage": "en"
+    },
+    "url": "https://www.iais.org/activities-topics/standard-setting/icps-and-comframe/"
+  }
+]

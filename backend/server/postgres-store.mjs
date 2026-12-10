@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { makeAccountStore } from './account-store.mjs';
+import { makeCopilotStore } from './copilot-store.mjs';
+import { makeRagStore } from './copilot-rag.mjs';
 
 const table = 'insureflow_private.workspace_state';
 export function assertSnapshot(snapshot) {
@@ -81,6 +83,8 @@ export function makePostgresStore(pool) {
   }
   return {
     ...makeAccountStore(pool, assertSnapshot),
+    ...makeCopilotStore(pool),
+    ...makeRagStore(pool),
     transaction, initialize,
     async check() {
       const { rows } = await pool.query(`SELECT 1 FROM ${table} WHERE id = 1`);

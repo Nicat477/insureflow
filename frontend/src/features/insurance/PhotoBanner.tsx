@@ -10,14 +10,14 @@ const slides = [
   { image: 'banners/dashboard-workspace.jpg', title: 'Insurance, made simpler.', text: 'Quotes, policies, claims and payments from a single workspace.', label: 'New application', to: '/applications', hash: undefined, position: 'center' },
 ] as const
 const loginSlides = [
-  { image: 'banners/login-digital.jpg', position: 'center', az: ['Sığortanın rəqəmsal gələcəyi.', 'Müştərilər, müqavilələr və müraciətlər — vahid demo iş məkanında.'], en: ['A digital future for insurance.', 'Customers, policies and applications in one demo workspace.'], ru: ['Цифровое будущее страхования.', 'Клиенты, полисы и заявки в едином демо-пространстве.'] },
+  { image: 'banners/login-digital.jpg', position: 'center', az: ['Sığortanın rəqəmsal gələcəyi.', 'Müştərilər, müqavilələr və müraciətlər — vahid iş məkanında.'], en: ['A digital future for insurance.', 'Customers, policies and applications in one workspace.'], ru: ['Цифровое будущее страхования.', 'Клиенты, полисы и заявки в едином пространстве.'] },
   { image: 'banners/login-home.jpg', position: 'center', az: ['Əmlak sığortası daha sadə.', 'Sığorta təkliflərini hesabla və müraciət prosesini izlə.'], en: ['Property insurance made simple.', 'Estimate premiums and explore the application process.'], ru: ['Страхование имущества проще.', 'Рассчитывайте стоимость и изучайте процесс подачи заявки.'] },
   { image: 'banners/login-operations.jpg', position: 'center', az: ['Bütün əməliyyatlar bir məkanda.', 'Müqavilələr, hadisələr və demo ödənişlər əlçatan olsun.'], en: ['Every operation in one place.', 'Explore policies, claims and simulated payments.'], ru: ['Все операции в одном месте.', 'Изучайте полисы, страховые случаи и демо-платежи.'] },
 ] as const
 const controls = {
-  az: { label: 'Sığorta təqdimatı', previous: 'Əvvəlki slayd', next: 'Növbəti slayd', slide: 'Slayd', demo: 'RƏQƏMSAL SIĞORTA DEMOSU' },
-  en: { label: 'Insurance highlights', previous: 'Previous slide', next: 'Next slide', slide: 'Slide', demo: 'DIGITAL INSURANCE DEMO' },
-  ru: { label: 'Страховые продукты', previous: 'Предыдущий слайд', next: 'Следующий слайд', slide: 'Слайд', demo: 'ЦИФРОВОЕ СТРАХОВАНИЕ — ДЕМО' },
+  az: { label: 'Sığorta təqdimatı', previous: 'Əvvəlki slayd', next: 'Növbəti slayd', slide: 'Slayd', demo: 'RƏQƏMSAL SIĞORTA PLATFORMASI' },
+  en: { label: 'Insurance highlights', previous: 'Previous slide', next: 'Next slide', slide: 'Slide', demo: 'DIGITAL INSURANCE PLATFORM' },
+  ru: { label: 'Страховые продукты', previous: 'Предыдущий слайд', next: 'Следующий слайд', slide: 'Слайд', demo: 'ЦИФРОВАЯ СТРАХОВАЯ ПЛАТФОРМА' },
 } as const
 export function PhotoBanner({ variant = 'dashboard' }: { variant?: 'dashboard' | 'login' }) {
   const { t, language } = useLocale()

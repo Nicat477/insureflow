@@ -13,7 +13,7 @@ const words = {
   products: ['Insurance products', 'Sığorta məhsulları', 'Страховые продукты'],
   explore: ['Calculate premium', 'Sığorta haqqını hesabla', 'Рассчитать стоимость'],
   documents: ['Demo certificates', 'Demo şəhadətnamələr', 'Демо-сертификаты'],
-  document: ['Download demo PDF', 'Demo PDF yüklə', 'Скачать демо-PDF'],
+  document: ['Download sample PDF', 'Nümunə PDF yüklə', 'Скачать образец PDF'],
   disclaimer: ['FICTIONAL DEMO — NOT A VALID INSURANCE CERTIFICATE', 'DEMO — ETİBARLI SIĞORTA ŞƏHADƏTNAMƏSİ DEYİL', 'ДЕМО — НЕ ЯВЛЯЕТСЯ ДЕЙСТВИТЕЛЬНЫМ ПОЛИСОМ'],
   duration: ['Elapsed policy period', 'Müqavilənin keçən müddəti', 'Прошедший срок полиса'],
   details: ['Policy details', 'Müqavilə məlumatları', 'Данные полиса'],

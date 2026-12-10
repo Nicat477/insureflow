@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {contextualQuery,isFollowup} from './copilot-conversation.mjs';import {validateAnswerQuality} from './copilot-answer-quality.mjs';import {generate} from './copilot-rag.mjs';import {catalog} from './copilot-store.mjs';
+const d=catalog.find(e=>e.id==='deductible'),s=catalog.find(e=>e.id==='v9-subrogation');
+for(const [lang,q,a] of [['en','Give me a practical example','What is a deductible?'],['ru','Приведи конкретныи пример.','Что такое франшиза?'],['az','Mənə konkret misal göstər.','Franşiza nədir?']])test('generic example retains anchor '+lang,()=>{assert.ok(isFollowup(q));assert.equal(contextualQuery(q,[{role:'user',text:a}]),a);assert.equal(contextualQuery(q,[]),q);assert.equal(contextualQuery('What is IBNR?',[{role:'user',text:a}]),'What is IBNR?')});
+test('named example must not use an old topic',()=>assert.equal(contextualQuery('Give me a practical example of IBNR',[{role:'user',text:'What is a deductible?'}]),'Give me a practical example of IBNR'));
+test('reject truncated Russian output',()=>assert.throws(()=>validateAnswerQuality('При убытке ... (сокращение для краткости) [1]','Что такое франшиза?',[d],'ru'),/placeholder/));
+test('reject benefit response that only defines subrogation',()=>assert.throws(()=>validateAnswerQuality('Суброгация — право требования к ответственному лицу. [1]','В чём польза?',[s],'ru'),/Benefit/));
+test('benefit response explains net loss',()=>assert.match(validateAnswerQuality('Успешное взыскание может уменьшить чистый убыток. [1]','В чём польза?',[s],'ru'),/уменьшить/));
+test('benefit note has matching example across all languages',()=>{for(const l of ['az','en','ru'])assert.match(s.text[l],/400 AZN|AZN 400/)});
+test('retry invalid JSON then return complete answer',async()=>{let calls=0;const r=await generate('What is a deductible?','en',[d],async()=>({ok:true,json:async()=>({message:{content:++calls===1?'invalid':'{"answer":"A deductible is a part of a covered loss retained by the insured. [1]"}'}})}));assert.equal(calls,2);assert.match(r,/deductible/)});
+test('reject repeat of prior answer for example request',()=>assert.throws(()=>validateAnswerQuality('Payment is AZN 800. [1]','Give me an example',[d],'en',[{role:'assistant',text:'Payment is AZN 800. [1]'}]),/Repeated/));

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {contextualQuery,isSourceQuestion,validHistory} from './copilot-conversation.mjs';
+import {catalog,indexCatalog} from './copilot-store.mjs';
+import {makeRagStore} from './copilot-rag.mjs';
+const u=text=>({role:'user',text}), a=text=>({role:'assistant',text});
+test('exact Azerbaijani follow-up reported by user retains subject',()=>assert.equal(contextualQuery('Bunun növləri hansılardır?',[u('Franşiza nədir?'),a('Franşiza izahı')]),'Franşiza nədir?\nBunun növləri hansılardır?'));
+test('multiple follow-ups retain original topic rather than last pronoun',()=>assert.equal(contextualQuery('Mənə konkret misal göstər.',[u('Franşiza nədir?'),a('Cavab'),u('Bunun növləri hansılardır?'),a('Növlər')]).split('\n')[0],'Franşiza nədir?'));
+test('standalone questions do not inherit prior topic',()=>{for(const q of ['IBNR nədir?','Zərərlilik əmsalı necə hesablanır?','How is quota share reinsurance calculated?','Что такое перестрахование?'])assert.equal(contextualQuery(q,[u('Franşiza nədir?')]),q)});
+test('source intent in three languages',()=>{for(const q of ['Bu məlumatı hansı mənbədən əldə etdin?','Mənbələri göstər','Where did you get this information?','Какие источники?'])assert.ok(isSourceQuestion(q),q);assert.equal(isSourceQuestion('Franşiza nədir?'),false)});
+test('expanded educational evidence covers types and calculation without changing catalog count',()=>{assert.equal(catalog.length,indexCatalog.length);for(const lang of ['az','en','ru']){assert.match(catalog.find(e=>e.id==='deductible').text[lang],/800 AZN|AZN 800/);assert.match(catalog.find(e=>e.id==='v9-loss-ratio').text[lang],/60%/)}});
+test('RAG retrieval receives contextual query even when model is off',async()=>{const h=[u('Franşiza nədir?'),a('Cavab')];assert.ok(validHistory(h));let actual;const result=await makeRagStore({}, {env:{}}).answerCopilot('Bunun növləri hansılardır?','az',async q=>{actual=q;return [catalog.find(e=>e.id==='deductible')]},h);assert.match(actual,/Franşiza nədir/);assert.equal(result.entries[0].id,'deductible')});

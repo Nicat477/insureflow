@@ -49,10 +49,6 @@ export function AppSidebar() {
           <Settings className="size-6 shrink-0" />
           <span className="group-data-[collapsible=icon]:hidden">{t("Settings")}</span>
         </Link>
-        <div className="rounded-lg border p-3 text-xs group-data-[collapsible=icon]:hidden">
-          <strong>{t("Demo workspace")}</strong>
-          
-        </div>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

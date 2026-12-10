@@ -24,3 +24,5 @@ frontend/android/app/src/main/assets/capacitor.plugins.json
 /frontend/assets/logo.svg
 *.apk
 *.aab
+
+*.bak

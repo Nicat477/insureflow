@@ -20,6 +20,7 @@ import { Route as AuthenticatedIntegrationsRouteImport } from './routes/_authent
 import { Route as AuthenticatedFinanceRouteImport } from './routes/_authenticated/finance'
 import { Route as AuthenticatedEmlaxRouteImport } from './routes/_authenticated/emlax'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
+import { Route as AuthenticatedCopilotRouteImport } from './routes/_authenticated/copilot'
 import { Route as AuthenticatedClaimsRouteImport } from './routes/_authenticated/claims'
 import { Route as AuthenticatedCalculatorRouteImport } from './routes/_authenticated/calculator'
 import { Route as AuthenticatedBitrix24RouteImport } from './routes/_authenticated/bitrix24'
@@ -106,6 +107,11 @@ const AuthenticatedEmlaxRoute = AuthenticatedEmlaxRouteImport.update({
 const AuthenticatedCustomersRoute = AuthenticatedCustomersRouteImport.update({
   id: '/customers',
   path: '/customers',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCopilotRoute = AuthenticatedCopilotRouteImport.update({
+  id: '/copilot',
+  path: '/copilot',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedClaimsRoute = AuthenticatedClaimsRouteImport.update({
@@ -296,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/bitrix24': typeof AuthenticatedBitrix24Route
   '/calculator': typeof AuthenticatedCalculatorRoute
   '/claims': typeof AuthenticatedClaimsRoute
+  '/copilot': typeof AuthenticatedCopilotRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/emlax': typeof AuthenticatedEmlaxRoute
   '/finance': typeof AuthenticatedFinanceRoute
@@ -336,6 +343,7 @@ export interface FileRoutesByTo {
   '/bitrix24': typeof AuthenticatedBitrix24Route
   '/calculator': typeof AuthenticatedCalculatorRoute
   '/claims': typeof AuthenticatedClaimsRoute
+  '/copilot': typeof AuthenticatedCopilotRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/emlax': typeof AuthenticatedEmlaxRoute
   '/finance': typeof AuthenticatedFinanceRoute
@@ -382,6 +390,7 @@ export interface FileRoutesById {
   '/_authenticated/bitrix24': typeof AuthenticatedBitrix24Route
   '/_authenticated/calculator': typeof AuthenticatedCalculatorRoute
   '/_authenticated/claims': typeof AuthenticatedClaimsRoute
+  '/_authenticated/copilot': typeof AuthenticatedCopilotRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
   '/_authenticated/emlax': typeof AuthenticatedEmlaxRoute
   '/_authenticated/finance': typeof AuthenticatedFinanceRoute
@@ -427,6 +436,7 @@ export interface FileRouteTypes {
     | '/bitrix24'
     | '/calculator'
     | '/claims'
+    | '/copilot'
     | '/customers'
     | '/emlax'
     | '/finance'
@@ -467,6 +477,7 @@ export interface FileRouteTypes {
     | '/bitrix24'
     | '/calculator'
     | '/claims'
+    | '/copilot'
     | '/customers'
     | '/emlax'
     | '/finance'
@@ -512,6 +523,7 @@ export interface FileRouteTypes {
     | '/_authenticated/bitrix24'
     | '/_authenticated/calculator'
     | '/_authenticated/claims'
+    | '/_authenticated/copilot'
     | '/_authenticated/customers'
     | '/_authenticated/emlax'
     | '/_authenticated/finance'
@@ -629,6 +641,13 @@ declare module '@tanstack/react-router' {
       path: '/customers'
       fullPath: '/customers'
       preLoaderRoute: typeof AuthenticatedCustomersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/copilot': {
+      id: '/_authenticated/copilot'
+      path: '/copilot'
+      fullPath: '/copilot'
+      preLoaderRoute: typeof AuthenticatedCopilotRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/claims': {
@@ -888,6 +907,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedBitrix24Route: typeof AuthenticatedBitrix24Route
   AuthenticatedCalculatorRoute: typeof AuthenticatedCalculatorRoute
   AuthenticatedClaimsRoute: typeof AuthenticatedClaimsRoute
+  AuthenticatedCopilotRoute: typeof AuthenticatedCopilotRoute
   AuthenticatedCustomersRoute: typeof AuthenticatedCustomersRoute
   AuthenticatedEmlaxRoute: typeof AuthenticatedEmlaxRoute
   AuthenticatedFinanceRoute: typeof AuthenticatedFinanceRoute
@@ -912,6 +932,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBitrix24Route: AuthenticatedBitrix24Route,
   AuthenticatedCalculatorRoute: AuthenticatedCalculatorRoute,
   AuthenticatedClaimsRoute: AuthenticatedClaimsRoute,
+  AuthenticatedCopilotRoute: AuthenticatedCopilotRoute,
   AuthenticatedCustomersRoute: AuthenticatedCustomersRoute,
   AuthenticatedEmlaxRoute: AuthenticatedEmlaxRoute,
   AuthenticatedFinanceRoute: AuthenticatedFinanceRoute,

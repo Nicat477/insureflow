@@ -1,5 +1,6 @@
 import {
   LayoutDashboard,
+  MessageCircle,
   Users,
   ShieldCheck,
   FileText,
@@ -22,7 +23,15 @@ export const sidebarData: SidebarData = {
         { title: 'Claims', url: '/claims', icon: FileText },
         { title: 'Payments', url: '/payments', icon: Wallet },
         { title: 'Integrations', url: '/integrations', icon: Network },
+        { title: 'AI Copilot', url: '/copilot', icon: MessageCircle },
       ],
     },
   ],
 }
+
+// if-fc-hide-nav: the AI assistant now lives in the floating launcher.
+sidebarData.navGroups = sidebarData.navGroups.map(group=>({...group,items:group.items.flatMap<(typeof group.items)[number]>(item=>{
+  if(/copilot|ai assistant/i.test(item.title)||item.url==='/copilot')return [];
+  if(item.items){const items=item.items.filter(child=>child.url!=='/copilot'&&!/copilot|ai assistant/i.test(child.title));return items.length?[{...item,items}]:[];}
+  return [item];
+})})).filter(group=>group.items.length>0)

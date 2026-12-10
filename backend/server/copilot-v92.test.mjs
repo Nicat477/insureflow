@@ -1,0 +1,13 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {validateAnswerQuality} from './copilot-answer-quality.mjs';import {generate} from './copilot-rag.mjs';import {catalog} from './copilot-store.mjs';
+const deductible=catalog.find(e=>e.id==='deductible'),ibnr=catalog.find(e=>e.id==='v9-ibnr'),reinsurance=catalog.find(e=>e.id==='reinsurance');
+const question='Mənə konkret misal göstər.',history=[{role:'user',text:'Franşiza nədir?'}];
+const response=answer=>({ok:true,json:async()=>({message:{content:JSON.stringify({answer})}})});
+test('reject exact echo even with citation',()=>assert.throws(()=>validateAnswerQuality(question+' [1]',question,[deductible],'az',history),/Echoed/));
+test('reject missing citations, out-of-range citations and numeric omission',()=>{for(const answer of ['Misal yoxdur','Cavab [9]','Franşiza müqavilədən asılıdır. [1]'])assert.throws(()=>validateAnswerQuality(answer,question,[deductible],'az',history))});
+test('accept grounded numeric example',()=>assert.match(validateAnswerQuality('1 000 − 200 = 800 AZN. [1]',question,[deductible],'az',history),/800/));
+test('relation cannot omit previous subject',()=>assert.throws(()=>validateAnswerQuality('Təkrarsığorta risk ötürülməsidir. [1]','Bunun təkrarsığorta ilə əlaqəsi nədir?',[ibnr],'az',[],'IBNR nədir?'),/Previous topic/));
+test('relation evidence has trilingual worked example',()=>{for(const l of ['az','en','ru'])assert.match(ibnr.text[l],/70[ ,]000/);assert.match(validateAnswerQuality('IBNR üzrə təkrarsığorta bərpası ayrıca qiymətləndirilir. [1]','Bunun təkrarsığorta ilə əlaqəsi nədir?',[ibnr],'az',[],'IBNR nədir?'),/IBNR/)});
+test('bounded retry replaces echo with valid answer',async()=>{let calls=0;const result=await generate(question,'az',[deductible],async()=>response(++calls===1?question:'1 000 − 200 = 800 AZN. [1]'),history);assert.equal(calls,2);assert.match(result,/800/)});
+test('second invalid answer is rejected; no infinite retry',async()=>{let calls=0;await assert.rejects(generate(question,'az',[deductible],async()=>{calls++;return response(question)},history));assert.equal(calls,2)});
+test('reject malformed Azerbaijani fragment',()=>assert.throws(()=>validateAnswerQuality('Franşiza ödəni: [1]','Franşiza nədir?',[deductible],'az'),/malformed/));

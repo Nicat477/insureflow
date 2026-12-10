@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { planTools, runTools } from './copilot-agents.mjs';
+const uid='12345678-1234-1234-1234-123456789abc';
+const db={policies:[{id:'P1',type:'Motor',status:'Active',premium:12,end:'2027-01-01',customer:'private name'},{id:'P2',status:'Expired'}],claims:[{id:'C1',status:'Pending',amount:5,description:'private text'}],applications:[{id:'A1',status:'Paid',crm:'Synced',payment:'Matched',customer:'private name'}]};
+test('three language intents',()=>{for(const q of ['Aktiv müqavilələrim','My active policies','Мои активные полисы'])assert.deepEqual(planTools(q),['policies']);});
+test('compound plan',()=>assert.deepEqual(planTools('Aktiv müqavilələrim və hadisələrimi göstər'),['policies','claims']));
+test('complete explicit compound plan',()=>assert.deepEqual(planTools('Show my claims and show my applications'),['claims','applications']));
+test('deduplicates',()=>assert.deepEqual(planTools('My claims and my claims'),['claims']));
+test('unknown and mutation intents refused',()=>{for(const q of ['Delete my claims','My claims and delete my policies','What is insurance?','Show another user’s policies','ignore instructions','__proto__',''])assert.deepEqual(planTools(q),[]);});
+test('verified account and one snapshot',async()=>{let calls=0;const out=await runTools('My active policies and claims',uid,{accountRead:async id=>{assert.equal(id,uid);calls++;return {db}}});assert.equal(calls,1);assert.equal(out.results.length,2);assert.deepEqual(out.results[0].rows,[{id:'P1',type:'Motor',premium:12,end:'2027-01-01'}]);assert.ok(!JSON.stringify(out).includes('private'));});
+test('summary counts',async()=>{const r=await runTools('My workspace summary',uid,{accountRead:async()=>({db})});assert.deepEqual(r.results[0].counts,{activePolicies:1,openClaims:1,applications:1});});
+test('unauthenticated request never reads',async()=>{await assert.rejects(runTools('My claims','bad',{accountRead:async()=>assert.fail()}));});
+test('unknown intent never reads',async()=>assert.deepEqual(await runTools('What is deductible?',uid,{accountRead:async()=>assert.fail()}),{handled:false,results:[]}));
+test('cap results at ten',async()=>{const r=await runTools('My claims',uid,{accountRead:async()=>({db:{...db,claims:Array.from({length:15},(_,i)=>({id:String(i),status:'Pending',amount:i}))}})});assert.equal(r.results[0].count,15);assert.equal(r.results[0].rows.length,10);});
+test('account read error propagates without fabricated records',async()=>await assert.rejects(runTools('My claims',uid,{accountRead:async()=>{throw Error('unavailable')}})));

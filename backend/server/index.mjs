@@ -9,6 +9,13 @@ import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { connectPostgres, storageMode } from './postgres-store.mjs';
 import { authConfig, verifiedUser } from './account-auth.mjs';
+import { runTools } from './copilot-agents.mjs';
+import { documentsEnabled, readDocumentBody, analyzeDocument, answerPreparedDocument, DocumentError } from './copilot-documents.mjs';
+import { createDocumentMemory, validHistory } from './copilot-conversation.mjs';
+// InsureFlow conversation memory v1
+const documentMemory = createDocumentMemory();
+import { createCopilotGuard, isCopilotRoute, readCopilotBody } from './copilot-guard.mjs';
+const copilotGuard = createCopilotGuard();
 import { isWorkspaceRead, readWorkspaceEndpoint, workspaceCustomers } from './workspace-reads.mjs';
 const accounts = authConfig();
 // InsureFlow PostgreSQL storage v1
@@ -133,6 +140,59 @@ const server = http.createServer(async (req, res) => {
       if (!web.authorized(req, res)) return;
     }
     if (path !== '/api' && !path.startsWith('/api/')) { void web.serve(req, res, path); return; }
+  }
+  // InsureFlow Copilot V8: shared limits and privacy-preserving metrics.
+  if (isCopilotRoute(path)) {
+    if (!accounts || !userId || !storage) return send(res, 401, { message: 'Sign in to access Copilot.' });
+    return copilotGuard.run({path,userId,req,res,send}, async reply => {
+      // InsureFlow Copilot V7: local-only, verified-account demo documents, no DB persistence.
+      if (path === '/api/copilot/documents') {
+        if (!accounts || !userId || !storage) return reply(401, { message: 'Sign in to access Copilot.' });
+        if (!documentsEnabled(process.env, req.socket.remoteAddress)) return reply(403, { message: 'Local document analysis disabled.' });
+        if (req.method !== 'POST') return reply(405, { message: 'POST required.' });
+        if (req.headers.origin && !allowedOrigins.includes(req.headers.origin)) return reply(403, { message: 'Origin not allowed.' });
+        if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, { message: 'JSON required.' });
+        try { return reply(200, await analyzeDocument(await readDocumentBody(req), {onPrepared: (kind,prepared) => documentMemory.put(userId,kind,prepared)})); }
+        catch (e) { if (!res.destroyed) return reply(e instanceof DocumentError ? e.status : 503, { message: e instanceof DocumentError ? e.message : 'Local document analysis unavailable.' }); }
+      }
+      if (path === '/api/copilot/document-followup') {
+        if (!documentsEnabled(process.env, req.socket.remoteAddress)) return reply(403, { message: 'Local document analysis disabled.' });
+        if (req.headers.origin && !allowedOrigins.includes(req.headers.origin)) return reply(403, { message: 'Origin not allowed.' });
+        if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, { message: 'JSON required.' });
+        let data; try { data = await readCopilotBody(req); } catch { return reply(400, { message: 'Invalid JSON.' }); }
+        if (typeof data.contextId !== 'string' || !/^[0-9a-f-]{36}$/i.test(data.contextId) || typeof data.question !== 'string' || !data.question.trim() || data.question.length > 800 || !['az','en','ru'].includes(data.language) || !validHistory(data.history) || Object.keys(data).some(k => !['contextId','question','language','history'].includes(k))) return reply(400, { message: 'Invalid document question.' });
+        const remembered = documentMemory.get(userId,data.contextId);
+        if (!remembered) return reply(404, { message: 'document_context_expired' });
+        try { return reply(200, await answerPreparedDocument(remembered.kind,remembered.prepared,data.question,data.language,{history:data.history||[]})); }
+        catch (e) { if (!res.destroyed) return reply(e instanceof DocumentError ? e.status : 503, { message: e instanceof DocumentError ? e.message : 'Local document analysis unavailable.' }); }
+      }
+      // InsureFlow Copilot V5: read-only allowlisted tools, verified account only.
+      if (path === '/api/copilot/tools') {
+        if (!accounts || !userId || !storage) return reply(401, { message: 'Sign in to access Copilot.' });
+        if (req.method !== 'POST') return reply(405, { message: 'POST required.' });
+        if (req.headers.origin && !allowedOrigins.includes(req.headers.origin)) return reply(403, { message: 'Origin not allowed.' });
+        if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, { message: 'JSON required.' });
+        let data; try { data = await readCopilotBody(req); } catch { return reply(400, { message: 'Invalid JSON.' }); }
+        if (typeof data?.question !== 'string' || !data.question.trim() || data.question.length > 800 || Object.keys(data).some(k => k !== 'question')) return reply(400, { message: 'Invalid question.' });
+        try { return reply(200, await runTools(data.question, userId, storage)); }
+        catch { return reply(503, { message: 'Workspace lookup unavailable.' }); }
+      }
+      // InsureFlow Copilot: verified-account-only, no workspace writes or query logging.
+      if (path === '/api/copilot/search') {
+        if (!accounts || !userId || !storage) return reply(401, { message: 'Sign in to access Copilot.' });
+        if (req.method !== 'POST') return reply(405, { message: 'POST required.' });
+        if (req.headers.origin && !allowedOrigins.includes(req.headers.origin)) return reply(403, { message: 'Origin not allowed.' });
+        if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, { message: 'JSON required.' });
+        let data; try { data = await readCopilotBody(req); } catch { return reply(400, { message: 'Invalid JSON.' }); }
+        if (typeof data?.question !== 'string' || !data.question.trim() || data.question.length > 800 || Object.keys(data).some(k => !['question','language','history'].includes(k))) return reply(400, { message: 'Invalid question.' });
+        if (!validHistory(data.history)) return reply(400, { message: 'Invalid conversation history.' });
+        const language = data.language ?? 'az';
+        if (!['az','en','ru'].includes(language)) return reply(400, { message: 'Invalid language.' });
+        try { return reply(200, await storage.answerCopilot(data.question, language, q => storage.searchCopilot(q), data.history || [])); }
+        catch { return reply(503, { message: 'Knowledge database unavailable.' }); }
+      }
+      return reply(404, { message: 'Unknown Copilot route.' });
+    });
   }
   // The user ID comes exclusively from the existing verified bearer-token guard.
   // Read-only routes never use activeSnapshot or the global mutable db.

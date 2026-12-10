@@ -7,7 +7,7 @@ import type {
   Product,
   Customer,
 } from './types'
-export async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit, timeout = 12000): Promise<T> {
   const authorization = await accountAuthorization()
   const headers = new Headers(init?.headers)
   headers.set('Content-Type', 'application/json')
@@ -17,7 +17,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
     response = await fetch('/api' + path, {
       ...init,
       headers,
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(timeout),
     })
   } catch {
     throw new Error('Cannot reach InsureFlow. Check the backend and try again.')

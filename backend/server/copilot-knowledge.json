@@ -1,0 +1,644 @@
+[
+  {
+    "id": "insurance",
+    "title": {
+      "az": "Sığorta nədir?",
+      "en": "What is insurance?",
+      "ru": "Что такое страхование?"
+    },
+    "text": {
+      "az": "Sığorta müqavilədə göstərilən risklər baş verdikdə maliyyə itkilərinin qarşılanmasına kömək edən mexanizmdir. Təminat, istisnalar və limitlər müqavilədən asılıdır.",
+      "en": "Insurance helps cover financial losses from risks specified in a contract. Coverage, exclusions and limits depend on the policy.",
+      "ru": "Страхование помогает компенсировать финансовые потери от рисков, указанных в договоре. Покрытие, исключения и лимиты зависят от полиса."
+    },
+    "terms": "sığorta sigorta insurance страхование",
+    "source": "general"
+  },
+  {
+    "id": "premium",
+    "title": {
+      "az": "Sığorta haqqı",
+      "en": "Insurance premium",
+      "ru": "Страховая премия"
+    },
+    "text": {
+      "az": "Sığorta haqqı təminat üçün ödənilən məbləğdir. Bu, sığorta məbləği və ya hadisə zamanı ödənilən kompensasiya ilə eyni deyil.",
+      "en": "A premium is the amount paid for coverage. It is not the sum insured or claim compensation.",
+      "ru": "Премия — плата за страховое покрытие, а не страховая сумма или возмещение."
+    },
+    "terms": "premium haqqı haqqi qiymət price премия стоимость",
+    "source": "general"
+  },
+  {
+    "id": "coverage",
+    "title": {
+      "az": "Sığorta təminatı",
+      "en": "Insurance coverage",
+      "ru": "Страховое покрытие"
+    },
+    "text": {
+      "az": "Təminat müqavilənin hansı riskləri və hansı limitlər daxilində əhatə etdiyini bildirir. İstisnalar ayrıca nəzərə alınır.",
+      "en": "Coverage describes the risks and limits included in the policy. Exclusions must also be considered.",
+      "ru": "Покрытие определяет включённые риски и лимиты. Следует учитывать исключения."
+    },
+    "terms": "təminat teminat coverage limit məbləğ покрытие лимит",
+    "source": "general"
+  },
+  {
+    "id": "deductible",
+    "title": {
+      "az": "Franşiza",
+      "en": "Deductible",
+      "ru": "Франшиза"
+    },
+    "text": {
+      "az": "Franşiza müqavilədə müəyyən edilmiş qaydaya uyğun olaraq zərərin sığortalının üzərində qalan hissəsidir. Onun növü və tətbiqi şərtlərdən asılıdır.",
+      "en": "A deductible is the portion of a loss retained by the insured under the policy terms. Its application depends on the contract.",
+      "ru": "Франшиза — часть убытка, остающаяся на страхователе согласно условиям договора."
+    },
+    "terms": "franşiza fransiza deductible excess франшиза",
+    "source": "general"
+  },
+  {
+    "id": "exclusions",
+    "title": {
+      "az": "İstisnalar",
+      "en": "Exclusions",
+      "ru": "Исключения"
+    },
+    "text": {
+      "az": "İstisna müqavilənin əhatə etmədiyi hadisə və ya haldır. Konkret təminatı müəyyən etmək üçün müqavilənin şərtlərini oxumaq lazımdır.",
+      "en": "An exclusion is an event or circumstance not covered by the policy. Consult the actual policy terms for specific coverage.",
+      "ru": "Исключение — событие или обстоятельство, не покрываемое договором. Проверяйте конкретные условия полиса."
+    },
+    "terms": "istisna exclusions excluded не покрывается исключения",
+    "source": "general"
+  },
+  {
+    "id": "motor",
+    "title": {
+      "az": "Avtomobil sığortası",
+      "en": "Motor insurance",
+      "ru": "Автострахование"
+    },
+    "text": {
+      "az": "Avtomobil sığortası məhsulun şərtlərinə görə nəqliyyat vasitəsinə dəyən zərəri və ya üçüncü şəxslər qarşısında məsuliyyəti əhatə edə bilər. InsureFlow-da Motor kalkulyatoru yalnız demo qiymət verir.",
+      "en": "Motor insurance may cover vehicle damage or third-party liability depending on the product. InsureFlow Motor quotes are illustrative only.",
+      "ru": "Автострахование может покрывать ущерб автомобилю или ответственность перед третьими лицами. Расчёт Motor в InsureFlow демонстрационный."
+    },
+    "terms": "avtomobil maşın masin kasko casco motor vehicle car авто каско автомобиль",
+    "source": "general"
+  },
+  {
+    "id": "property",
+    "title": {
+      "az": "Əmlak sığortası",
+      "en": "Property insurance",
+      "ru": "Страхование имущества"
+    },
+    "text": {
+      "az": "Əmlak sığortası müqavilədə nəzərdə tutulan ev və ya digər əmlak riskləri üzrə maliyyə müdafiəsi verə bilər. Konkret risklər və ödəniş qaydası müqavilədən asılıdır.",
+      "en": "Property insurance can provide financial protection for specified risks to buildings or other property. Covered risks and compensation depend on the contract.",
+      "ru": "Страхование имущества может защищать от финансовых потерь при оговорённых рисках для здания или другого имущества."
+    },
+    "terms": "əmlak emlak ev mənzil menzil property home house имущество квартира дом",
+    "source": "general"
+  },
+  {
+    "id": "health",
+    "title": {
+      "az": "Sağlamlıq sığortası",
+      "en": "Health insurance",
+      "ru": "Медицинское страхование"
+    },
+    "text": {
+      "az": "Sağlamlıq sığortası müqavilədə nəzərdə tutulan tibbi xidmət xərclərinin qarşılanmasına kömək edə bilər. Xidmət şəbəkəsi, limitlər və istisnalar məhsula görə dəyişir.",
+      "en": "Health insurance may help cover eligible medical expenses. Provider networks, limits and exclusions vary by policy.",
+      "ru": "Медицинское страхование может покрывать предусмотренные договором медицинские расходы. Сеть, лимиты и исключения различаются."
+    },
+    "terms": "sağlamlıq saglamliq tibbi tibb health medical здоровье медицина медицинское",
+    "source": "general"
+  },
+  {
+    "id": "travel",
+    "title": {
+      "az": "Səyahət sığortası",
+      "en": "Travel insurance",
+      "ru": "Страхование путешествий"
+    },
+    "text": {
+      "az": "Səyahət sığortası səfər zamanı müqavilədə göstərilmiş riskləri əhatə edə bilər. Ölkə, müddət, fəaliyyətlər və istisnalar nəzərə alınmalıdır.",
+      "en": "Travel insurance may cover specified risks during a trip. Destination, duration, activities and exclusions matter.",
+      "ru": "Страхование путешествий может покрывать оговорённые риски во время поездки. Важны страна, срок, занятия и исключения."
+    },
+    "terms": "səyahət seyahet səfər travel trip путешествие поездка",
+    "source": "general"
+  },
+  {
+    "id": "life",
+    "title": {
+      "az": "Həyat sığortası",
+      "en": "Life insurance",
+      "ru": "Страхование жизни"
+    },
+    "text": {
+      "az": "Həyat sığortası müqavilədə müəyyən edilmiş həyatla bağlı risklər və ya hadisələr üzrə təminat verə bilər. Bu məhsul InsureFlow kalkulyatorunda hazırda mövcud deyil.",
+      "en": "Life insurance can cover specified life-related events or risks. It is not currently a product in the InsureFlow calculator.",
+      "ru": "Страхование жизни может покрывать предусмотренные договором риски или события, связанные с жизнью. В калькуляторе InsureFlow такого продукта пока нет."
+    },
+    "terms": "həyat heyat life жизнь жизни",
+    "source": "general"
+  },
+  {
+    "id": "liability",
+    "title": {
+      "az": "Məsuliyyət sığortası",
+      "en": "Liability insurance",
+      "ru": "Страхование ответственности"
+    },
+    "text": {
+      "az": "Məsuliyyət sığortası müqavilədə əhatə edilən hallarda üçüncü şəxsə vurulan zərərlə bağlı maliyyə məsuliyyətini qarşılamağa kömək edə bilər.",
+      "en": "Liability insurance may help cover financial liability for harm to third parties in covered circumstances.",
+      "ru": "Страхование ответственности может покрывать финансовую ответственность за ущерб третьим лицам в предусмотренных случаях."
+    },
+    "terms": "məsuliyyət mesuliyyet third party liability ответственность",
+    "source": "general"
+  },
+  {
+    "id": "claim",
+    "title": {
+      "az": "Sığorta hadisəsi və müraciət",
+      "en": "Insurance claim",
+      "ru": "Страховой случай и заявление"
+    },
+    "text": {
+      "az": "Hadisə müraciəti sığortaçıdan müqavilə üzrə zərərin qarşılanmasını istəməkdir. InsureFlow-da Claims bölməsində aktiv müqavilə seçilir, hadisə təsviri və məbləğ daxil edilir. Bu real sığorta müraciəti deyil.",
+      "en": "A claim requests compensation under a policy. In InsureFlow Claims, select an active policy and enter a description and amount. This is a demo, not a real claim.",
+      "ru": "Заявление запрашивает возмещение по полису. В разделе Claims выберите активный полис, укажите описание и сумму. Это демонстрация."
+    },
+    "terms": "hadisə hadise claim zərər zerer müraciət заявление случай убыток",
+    "source": "app"
+  },
+  {
+    "id": "policy",
+    "title": {
+      "az": "Sığorta müqaviləsi",
+      "en": "Insurance policy",
+      "ru": "Страховой полис"
+    },
+    "text": {
+      "az": "Müqavilə sığorta münasibətlərinin şərtlərini müəyyən edir. InsureFlow Policies bölməsində demo müqavilələrin növü, haqqı, tarixləri və statusu görünür.",
+      "en": "A policy sets the insurance terms. InsureFlow Policies shows demo product, premium, dates and status.",
+      "ru": "Полис определяет условия страхования. В InsureFlow Policies отображаются продукт, премия, даты и статус демо-полиса."
+    },
+    "terms": "müqavilə muqavile polis policy contract полис договор",
+    "source": "app"
+  },
+  {
+    "id": "calculator",
+    "title": {
+      "az": "Demo kalkulyator",
+      "en": "Demo calculator",
+      "ru": "Демо-калькулятор"
+    },
+    "text": {
+      "az": "InsureFlow Motor, Property, Travel və Health üzrə 100–1 000 000 AZN təminat və 1, 3, 6 və ya 12 ay müddət üçün nümunəvi qiymət hesablayır. Real tarif deyil.",
+      "en": "InsureFlow estimates illustrative Motor, Property, Travel and Health premiums for coverage of 100–1,000,000 AZN and 1, 3, 6 or 12 months. These are not market rates.",
+      "ru": "InsureFlow рассчитывает демонстрационную стоимость Motor, Property, Travel и Health при сумме 100–1 000 000 AZN и сроке 1, 3, 6 или 12 месяцев. Это не реальные тарифы."
+    },
+    "terms": "kalkulyator hesabla hesablama calculator quote calculate estimate калькулятор рассчитать расчёт",
+    "source": "app"
+  },
+  {
+    "id": "application",
+    "title": {
+      "az": "Əmlak müraciəti",
+      "en": "Property application",
+      "ru": "Заявка на имущество"
+    },
+    "text": {
+      "az": "Properties bölməsində demo rezervasiya seçilir. Applications bölməsində müraciət yaradılır, CRM sinxronizasiyası və demo ödəniş uyğunlaşdırması tamamlanır. Sonra müqavilə rəsmiləşdirilir.",
+      "en": "Select a demo reservation in Properties. Create an application, sync CRM and reconcile a simulated payment. Then issue a demo policy.",
+      "ru": "Выберите демо-бронирование в Properties. Создайте заявку, синхронизируйте CRM и сверьте демо-платёж. Затем оформите демо-полис."
+    },
+    "terms": "application müraciət muraciet rezervasiya reservation заявка бронирование",
+    "source": "app"
+  },
+  {
+    "id": "payment",
+    "title": {
+      "az": "Demo ödəniş uyğunlaşdırması",
+      "en": "Demo payment reconciliation",
+      "ru": "Сверка демо-платежей"
+    },
+    "text": {
+      "az": "Sistem müraciətin referansını, məbləğini və valyutasını yoxlayır. Səhv məbləğ və ya təkrar ödəniş yoxlama tələb edir. Real pul köçürülmür.",
+      "en": "The system checks application reference, amount and currency. Wrong amounts or duplicates require review. No real money is transferred.",
+      "ru": "Система проверяет ссылку на заявку, сумму и валюту. Неверная сумма или дубликат требуют проверки. Реальных переводов нет."
+    },
+    "terms": "ödəniş odenis payment reconciliation finance 1c 1с платеж платёж сверка",
+    "source": "app"
+  },
+  {
+    "id": "crm",
+    "title": {
+      "az": "CRM və Bitrix24",
+      "en": "CRM and Bitrix24",
+      "ru": "CRM и Bitrix24"
+    },
+    "text": {
+      "az": "InsureFlow demo Bitrix24 servisinə müraciət məlumatlarını sinxronizasiya edir. Uğursuz ssenaridə status Failed olur və təkrar cəhd mümkündür. Bu real Bitrix24 hesabı deyil.",
+      "en": "InsureFlow syncs application records to a Bitrix24 mock. A failed scenario can be retried. No real corporate Bitrix24 account is connected.",
+      "ru": "InsureFlow синхронизирует заявки с имитацией Bitrix24. При сбое можно повторить попытку. Реальная корпоративная система не подключена."
+    },
+    "terms": "crm bitrix24 bitrix sinxronizasiya sync integration интеграция синхронизация",
+    "source": "app"
+  },
+  {
+    "id": "emlax",
+    "title": {
+      "az": "Emlax inteqrasiyası",
+      "en": "Emlax integration",
+      "ru": "Интеграция Emlax"
+    },
+    "text": {
+      "az": "Emlax demo servisi əmlak rezervasiyalarını təqdim edir. Yalnız uyğun rezervasiya üçün müraciət yaradılır. Məkanlar və məlumatlar nümunəvidir.",
+      "en": "The Emlax mock supplies property reservations. Applications can be created for eligible reservations only. Locations and records are fictional.",
+      "ru": "Имитация Emlax предоставляет бронирования объектов. Заявки создаются только для подходящих броней. Данные вымышлены."
+    },
+    "terms": "emlax əmlak rezervasiya properties reservation эmlax бронь",
+    "source": "app"
+  },
+  {
+    "id": "privacy",
+    "title": {
+      "az": "Hesab izolyasiyası",
+      "en": "Account privacy",
+      "ru": "Изоляция аккаунтов"
+    },
+    "text": {
+      "az": "InsureFlow hesab məlumatlarını serverdə təsdiqlənmiş hesab üzrə ayırır. Copilot v1 mövcud API-dən istifadə edir və söhbətləri bu səhifənin yaddaşında saxlayır. Real şəxsi məlumat daxil etmə.",
+      "en": "InsureFlow separates workspace records using verified accounts. Copilot v1 uses existing APIs and keeps conversations in page memory. Do not enter real personal information.",
+      "ru": "InsureFlow разделяет данные по проверенным аккаунтам. Copilot v1 использует существующие API и хранит диалоги в памяти страницы. Не вводите реальные личные данные."
+    },
+    "terms": "məxfilik mexfilik təhlükəsizlik privacy security database auth hesab account безопасность конфиденциальность аккаунт",
+    "source": "app"
+  },
+  {
+    "id": "documents",
+    "title": {
+      "az": "Demo PDF sənədləri",
+      "en": "Demo PDF documents",
+      "ru": "Демо-документы PDF"
+    },
+    "text": {
+      "az": "Policies bölməsində uyğun demo müqavilələr üçün PDF yükləmək mümkündür. Bu sənəd hüquqi qüvvəyə malik sığorta şəhadətnaməsi deyil. Copilot v1 fayl analizi etmir.",
+      "en": "Eligible demo policies can be downloaded as PDFs in Policies. They are not valid insurance certificates. Copilot v1 does not analyze uploads.",
+      "ru": "Для подходящих демо-полисов можно скачать PDF в Policies. Это не действительный страховой документ. Copilot v1 не анализирует файлы."
+    },
+    "terms": "pdf sənəd sened document certificate şəhadətnamə документ сертификат",
+    "source": "app"
+  },
+  {
+    "id": "insurer",
+    "title": {
+      "az": "Sığortaçı",
+      "en": "Insurer",
+      "ru": "Страховщик"
+    },
+    "text": {
+      "az": "Sığortaçı müvafiq lisenziya əsasında sığorta təminatı verən hüquqi şəxsdir.",
+      "en": "An insurer is a legal entity licensed to provide insurance coverage.",
+      "ru": "Страховщик — юридическое лицо с лицензией на страхование."
+    },
+    "terms": "sigortaci sığortaçı insurer insurance company страховщик",
+    "source": "official",
+    "url": "https://www.cbar.az/law-130/law-no-519-iiiq"
+  },
+  {
+    "id": "policyholder",
+    "title": {
+      "az": "Sığortalı",
+      "en": "Policyholder",
+      "ru": "Страхователь"
+    },
+    "text": {
+      "az": "Sığortalı sığorta müqaviləsini bağlayan tərəfdir; sığorta olunan şəxs həmişə onunla eyni olmaya bilər.",
+      "en": "A policyholder enters the insurance contract; the insured person may be someone else.",
+      "ru": "Страхователь заключает договор; застрахованным может быть другое лицо."
+    },
+    "terms": "sigortali sığortalı policyholder страховател",
+    "source": "official",
+    "url": "https://isb.az/az/faydali-melumatlar/sigorta-lugeti"
+  },
+  {
+    "id": "beneficiary",
+    "title": {
+      "az": "Faydalanan şəxs",
+      "en": "Beneficiary",
+      "ru": "Выгодоприобретатель"
+    },
+    "text": {
+      "az": "Faydalanan şəxs müqavilə və qanunla nəzərdə tutulan hallarda ödəniş almaq hüququ olan şəxsdir.",
+      "en": "A beneficiary is entitled to payment in circumstances specified by contract or law.",
+      "ru": "Выгодоприобретатель имеет право на выплату в предусмотренных договором или законом случаях."
+    },
+    "terms": "faydalanan beneficiary выгодоприобретатель",
+    "source": "official",
+    "url": "https://isb.az/az/faydali-melumatlar/sigorta-lugeti"
+  },
+  {
+    "id": "compulsory",
+    "title": {
+      "az": "İcbari sığorta",
+      "en": "Compulsory insurance",
+      "ru": "Обязательное страхование"
+    },
+    "text": {
+      "az": "İcbari sığorta qanunla müəyyən edilmiş sığorta növlərinə aiddir. Tələblər və şərtlər müvafiq qanundan yoxlanmalıdır.",
+      "en": "Compulsory insurance applies to legally prescribed insurance types. Check the applicable law for requirements.",
+      "ru": "Обязательное страхование предусмотрено законом. Требования следует проверять по действующим нормам."
+    },
+    "terms": "icbari icbarı compulsory mandatory обязательное обязательный",
+    "source": "official",
+    "url": "https://e-qanun.az/framework/22228"
+  },
+  {
+    "id": "voluntary",
+    "title": {
+      "az": "Könüllü sığorta",
+      "en": "Voluntary insurance",
+      "ru": "Добровольное страхование"
+    },
+    "text": {
+      "az": "Könüllü sığorta tərəflərin razılaşdığı məhsul və müqavilə şərtləri əsasında seçilir.",
+      "en": "Voluntary insurance is selected under agreed product and contract terms.",
+      "ru": "Добровольное страхование выбирается на согласованных условиях договора."
+    },
+    "terms": "könüllü konullu voluntary optional добровольное",
+    "source": "official",
+    "url": "https://isb.az/az/faydali-melumatlar/sigorta-lugeti"
+  },
+  {
+    "id": "motor-liability",
+    "title": {
+      "az": "Avtomobilin icbari məsuliyyət sığortası",
+      "en": "Compulsory motor liability",
+      "ru": "Обязательная автогражданская ответственность"
+    },
+    "text": {
+      "az": "Bu sığorta avtomobilin istifadəsi nəticəsində üçüncü şəxslərə vurulan zərərlə bağlı məsuliyyəti qanuni şərtlər daxilində əhatə edir. Öz avtomobilinin təmiri üçün KASKO ilə eyni deyil.",
+      "en": "Motor liability covers qualifying third-party harm arising from vehicle use. It is not the same as own-car damage insurance.",
+      "ru": "Автогражданская ответственность покрывает предусмотренный законом ущерб третьим лицам, а не собственному автомобилю."
+    },
+    "terms": "avtomobil icbari məsuliyyət avto icbari mtpl motor liability осаго автогражданская",
+    "source": "official",
+    "url": "https://isb.az/az/sigorta-novleri/avtoneqliyyat-vasitesi-sahiblerinin-mulki-mesuliyyetinin-icbari-sigortasi"
+  },
+  {
+    "id": "property-compulsory",
+    "title": {
+      "az": "Daşınmaz əmlakın icbari sığortası",
+      "en": "Compulsory property insurance",
+      "ru": "Обязательное страхование недвижимости"
+    },
+    "text": {
+      "az": "Daşınmaz əmlakın icbari sığortasının məbləğ və şərtləri əmlakın növünə və yerləşməsinə görə fərqlənə bilər. Konkret tələbləri İSB-dən yoxla.",
+      "en": "Compulsory property insurance terms can vary by property type and location. Check the Bureau for applicable details.",
+      "ru": "Условия обязательного страхования недвижимости могут зависеть от типа и местоположения объекта. Уточняйте в Бюро."
+    },
+    "terms": "dasinmaz daşınmaz icbari emlak property compulsory недвижимость обязательное",
+    "source": "official",
+    "url": "https://isb.az/index.php/az/sigorta-novleri/dasinmaz-emlakin-icbari-sigortasi"
+  },
+  {
+    "id": "official-check",
+    "title": {
+      "az": "İcbari müqaviləni yoxlamaq",
+      "en": "Verify compulsory policy",
+      "ru": "Проверка обязательного полиса"
+    },
+    "text": {
+      "az": "İSB-nin rəsmi yoxlama səhifəsində dəstəklənən icbari müqavilələri yoxlamaq mümkündür. InsureFlow demo müqavilələri həmin sistemə bağlı deyil.",
+      "en": "The Bureau provides an official verification page for supported compulsory policies. InsureFlow demo records are not connected to it.",
+      "ru": "Бюро предоставляет проверку поддерживаемых обязательных полисов. Демо-записи InsureFlow с ним не связаны."
+    },
+    "terms": "icbari müqavilə yoxla yoxlama verify verification policy check проверить проверка полиса",
+    "source": "official",
+    "url": "https://isb.az/az/insurance/check"
+  },
+  {
+    "id": "official-calculator",
+    "title": {
+      "az": "Rəsmi icbari sığorta kalkulyatoru",
+      "en": "Official compulsory insurance calculator",
+      "ru": "Официальный калькулятор обязательного страхования"
+    },
+    "text": {
+      "az": "Real icbari sığorta haqqı üçün İSB-nin kalkulyatoruna bax. InsureFlow qiymətləri yalnız nümunə hesablamalardır.",
+      "en": "Use the Bureau calculator for compulsory insurance estimates. InsureFlow figures are illustrative only.",
+      "ru": "Для расчёта обязательного страхования используйте калькулятор Бюро. Цены InsureFlow демонстрационные."
+    },
+    "terms": "rəsmi resmi icbari kalkulyator official calculator официальный калькулятор",
+    "source": "official",
+    "url": "https://isb.az/index.php/az/insurance/calculator"
+  },
+  {
+    "id": "reinsurance",
+    "title": {
+      "az": "Təkrarsığorta",
+      "en": "Reinsurance",
+      "ru": "Перестрахование"
+    },
+    "text": {
+      "az": "Təkrarsığorta sığortaçının qəbul etdiyi riskin bir hissəsini başqa sığortaçıya və ya təkrarsığortaçıya ötürməsi mexanizmidir.",
+      "en": "Reinsurance transfers part of an insurer’s assumed risk to another insurer or reinsurer.",
+      "ru": "Перестрахование передаёт часть принятого риска другому страховщику или перестраховщику."
+    },
+    "terms": "təkrarsığorta tekrarsigorta reinsurance перестрахование",
+    "source": "official",
+    "url": "https://www.cbar.az/law-130/law-no-519-iiiq"
+  },
+  {
+    "id": "notification",
+    "title": {
+      "az": "Hadisə barədə bildiriş",
+      "en": "Claim notification",
+      "ru": "Уведомление о страховом случае"
+    },
+    "text": {
+      "az": "Hadisə olduqda sığortaçının bildiriş qaydasını və tələb olunan sənədləri yoxla. Vaxt tələbləri müqavilə və qanundan asılıdır.",
+      "en": "After an incident, check the insurer’s notification process and required documents. Deadlines depend on applicable terms and law.",
+      "ru": "После события уточните порядок уведомления и документы. Сроки зависят от договора и закона."
+    },
+    "terms": "bildiriş bildiris xəbər xeber notification report notify уведомление сообщить",
+    "source": "official",
+    "url": "https://www.cbar.az/page-73/questions-and-answers"
+  },
+  {
+    "id": "insurance-complaint",
+    "title": {
+      "az": "Sığorta şikayəti",
+      "en": "Insurance complaint",
+      "ru": "Страховая жалоба"
+    },
+    "text": {
+      "az": "Ödəniş və ya müqavilə ilə bağlı anlaşılmazlıq olduqda sığortaçıdan yazılı izah istəmək və Mərkəzi Bankın rəsmi məlumatlarına baxmaq faydalıdır.",
+      "en": "For a dispute about a policy or payment, ask the insurer for written clarification and consult Central Bank information.",
+      "ru": "При споре о полисе или выплате запросите письменное объяснение и информацию Центрального банка."
+    },
+    "terms": "şikayət sikayet narazılıq complaint dispute жалоба спор",
+    "source": "official",
+    "url": "https://www.cbar.az/page-73/questions-and-answers"
+  },
+  {
+    "id": "underwriting",
+    "title": {
+      "az": "Anderraytinq",
+      "en": "Underwriting",
+      "ru": "Андеррайтинг"
+    },
+    "text": {
+      "az": "Anderraytinq riskin qiymətləndirilməsi və sığorta şərtlərinin müəyyənləşdirilməsi prosesidir.",
+      "en": "Underwriting evaluates risk and helps determine insurance terms.",
+      "ru": "Андеррайтинг оценивает риск и помогает определить условия страхования."
+    },
+    "terms": "anderraytinq underwriting risk assessment андеррайтинг",
+    "source": "general"
+  },
+  {
+    "id": "actuary",
+    "title": {
+      "az": "Aktuari",
+      "en": "Actuary",
+      "ru": "Актуарий"
+    },
+    "text": {
+      "az": "Aktuari ehtimal və statistika üsulları ilə sığorta risklərini və gələcək öhdəlikləri qiymətləndirir.",
+      "en": "An actuary uses probability and statistics to evaluate insurance risks and future obligations.",
+      "ru": "Актуарий применяет вероятность и статистику для оценки рисков и будущих обязательств."
+    },
+    "terms": "aktuari aktuar actuary actuarial актуарий",
+    "source": "general"
+  },
+  {
+    "id": "risk",
+    "title": {
+      "az": "Sığorta riski",
+      "en": "Insurance risk",
+      "ru": "Страховой риск"
+    },
+    "text": {
+      "az": "Risk gələcəkdə baş verə biləcək qeyri-müəyyən hadisə ilə əlaqəli zərər ehtimalıdır.",
+      "en": "Risk is uncertainty about potential loss arising from a future event.",
+      "ru": "Риск — неопределённость относительно возможных потерь при будущем событии."
+    },
+    "terms": "risk risks ehtimal probability риск риски",
+    "source": "general"
+  },
+  {
+    "id": "waiting-period",
+    "title": {
+      "az": "Gözləmə müddəti",
+      "en": "Waiting period",
+      "ru": "Период ожидания"
+    },
+    "text": {
+      "az": "Bəzi müqavilələrdə müəyyən təminat yalnız gözləmə müddəti bitdikdən sonra qüvvəyə minir. Konkret müqaviləni yoxla.",
+      "en": "Some policies activate specific coverage only after a waiting period. Check the contract.",
+      "ru": "В некоторых полисах отдельное покрытие действует только после периода ожидания."
+    },
+    "terms": "gözləmə gozleme waiting period период ожидания",
+    "source": "general"
+  },
+  {
+    "id": "renewal",
+    "title": {
+      "az": "Müqavilənin yenilənməsi",
+      "en": "Policy renewal",
+      "ru": "Продление полиса"
+    },
+    "text": {
+      "az": "Yenilənmə zamanı müddət, qiymət, limit və istisnalar dəyişə bilər. Yeni şərtləri müqayisə etmək vacibdir.",
+      "en": "Renewal may change dates, premiums, limits or exclusions. Compare the new terms.",
+      "ru": "При продлении могут измениться сроки, премии, лимиты и исключения."
+    },
+    "terms": "yenilənmə yenilenme renewal renew продление продлить",
+    "source": "general"
+  },
+  {
+    "id": "underinsurance",
+    "title": {
+      "az": "Yetərsiz sığorta təminatı",
+      "en": "Underinsurance",
+      "ru": "Недостаточное страхование"
+    },
+    "text": {
+      "az": "Sığorta limiti potensial zərərdən aşağı olduqda maliyyə boşluğu yarana bilər. Ödəniş qaydası konkret müqavilədən asılıdır.",
+      "en": "A limit below potential loss can leave a coverage gap. The payout method depends on the policy.",
+      "ru": "Лимит ниже возможного убытка может оставить часть потерь непокрытой."
+    },
+    "terms": "yetərsiz yetersiz underinsurance insufficient coverage недострахование",
+    "source": "general"
+  },
+  {
+    "id": "network",
+    "title": {
+      "az": "Tibbi xidmət şəbəkəsi",
+      "en": "Healthcare provider network",
+      "ru": "Сеть медицинских учреждений"
+    },
+    "text": {
+      "az": "Tibbi sığorta məhsulunda xidmət göstərən müəssisələrin siyahısı və öncədən razılıq tələbləri ola bilər.",
+      "en": "Health policies may specify a provider network and prior authorization requirements.",
+      "ru": "Медицинский полис может определять сеть учреждений и требования предварительного согласования."
+    },
+    "terms": "klinika klinik hospital xəstəxana clinic network сеть клиника больница",
+    "source": "general"
+  },
+  {
+    "id": "business-interruption",
+    "title": {
+      "az": "Fəaliyyətin dayanması sığortası",
+      "en": "Business interruption insurance",
+      "ru": "Страхование перерыва в деятельности"
+    },
+    "text": {
+      "az": "Bu məhsul müqavilədə əhatə edilən hadisədən sonra biznes gəlirinin itkisi və müəyyən xərclərlə bağlı təminat verə bilər.",
+      "en": "Business interruption insurance may cover lost business income and specified costs after a covered event.",
+      "ru": "Страхование перерыва в деятельности может покрывать потерю дохода и отдельные расходы после покрываемого события."
+    },
+    "terms": "business interruption biznes dayanma fəaliyyət перерыв деятельности",
+    "source": "general"
+  },
+  {
+    "id": "cargo",
+    "title": {
+      "az": "Yük sığortası",
+      "en": "Cargo insurance",
+      "ru": "Страхование грузов"
+    },
+    "text": {
+      "az": "Yük sığortası daşınma zamanı müqavilədə müəyyən edilmiş zərər və itki risklərini əhatə edə bilər.",
+      "en": "Cargo insurance may cover specified risks of loss or damage during transport.",
+      "ru": "Страхование грузов может покрывать оговорённые риски потери или повреждения при перевозке."
+    },
+    "terms": "yük yuk cargo freight груз перевозка",
+    "source": "general"
+  },
+  {
+    "id": "cyber-insurance",
+    "title": {
+      "az": "Kiber sığorta",
+      "en": "Cyber insurance",
+      "ru": "Киберстрахование"
+    },
+    "text": {
+      "az": "Kiber sığorta müqavilədən asılı olaraq müəyyən məlumat təhlükəsizliyi hadisələrindən yaranan maliyyə zərərlərini əhatə edə bilər.",
+      "en": "Cyber insurance may cover specified financial losses arising from information security incidents.",
+      "ru": "Киберстрахование может покрывать оговорённые финансовые потери от инцидентов информационной безопасности."
+    },
+    "terms": "kiber cyber kibersigorta киберстрахование кибер",
+    "source": "general"
+  }
+]
