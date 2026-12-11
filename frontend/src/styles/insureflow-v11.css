@@ -513,3 +513,64 @@ html:not([data-if-a11y-contrast]) .if-v2-claim-stage[data-claim-status] .if-v2-c
 @media(min-width:600px) and (max-width:767px) {
   .if-v11-header .if-v11-brand strong { font-size:20px; }
 }
+
+/* V11.11 — mobile-only header: keep logo and six touch controls visible.
+   Keep the approved desktop layout, themes, bottom navigation and assets. */
+@media(max-width:767px) {
+  .if-v11-header>div {
+    display:flex!important; flex-wrap:nowrap; align-items:center;
+    justify-content:space-between; gap:clamp(4px, 1vw, 8px)!important;
+    min-width:0; width:100%; box-sizing:border-box;
+    padding-inline-start:max(6px, env(safe-area-inset-left, 0px))!important;
+    padding-inline-end:max(6px, env(safe-area-inset-right, 0px))!important;
+  }
+  .if-v11-header .if-workspace-title,
+  .if-v11-header .if-v11-nav,
+  .if-v11-header>div>[data-slot='separator'] {display:none!important;}
+  .if-v11-header .if-v11-brand {
+    display:flex!important; align-items:center; justify-content:center;
+    flex:0 0 auto; min-width:0; gap:6px; white-space:nowrap;
+  }
+  .if-v11-header .if-v11-brand img {width:36px;height:36px;object-fit:contain;flex:none;}
+  .if-v11-header .if-ex-header-tools {
+    margin-inline-end:0!important; margin-inline-start:0!important;
+    display:flex; flex:0 0 auto; gap:clamp(4px, 1vw, 8px)!important;
+  }
+  .if-v11-header>div>[data-slot='sidebar-trigger'],
+  .if-v11-header>div>button[data-slot='button'],
+  .if-v11-header .if-ex-header-tools>button:is(.if-ex-search-trigger,.if-ex-bell),
+  .if-v11-header .if-language-trigger,
+  .if-v11-header .if-profile-trigger {
+    box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+    flex:0 0 44px; width:44px; min-width:44px; max-width:44px;
+    height:44px; min-height:44px; max-height:44px;
+    padding:0!important; margin:0; scale:1; border-radius:10px!important;
+  }
+  .if-v11-header>div>[data-slot='sidebar-trigger'] {transform:none;}
+  .if-v11-header>div>[data-slot='sidebar-trigger']>svg,
+  .if-v11-header .if-ex-header-tools>button:is(.if-ex-search-trigger,.if-ex-bell)>svg {width:20px;height:20px;flex:none;}
+  .if-v11-header .if-language-trigger {gap:2px;font-size:.8125rem;line-height:1;white-space:nowrap;}
+  .if-v11-header .if-language-trigger>svg {width:12px;height:12px;flex:none;}
+  .if-v11-header .if-profile-trigger :is(.if-profile-trigger-meta,.if-profile-chevron) {display:none!important;}
+  .if-v11-header .if-profile-trigger .if-profile-avatar {width:28px;height:28px;flex:none;}
+  .if-v11-header .if-ex-search-trigger>:is(span,kbd) {display:none!important;}
+  .if-v11-header .if-ex-bell>span {right:-2px;top:-4px;min-width:16px;font-size:9px;padding:1px 2px;}
+  .if-v11-header :is(a,button):focus-visible {outline-offset:-2px;}
+}
+@media(max-width:359px) {
+  .if-v11-header>div {
+    gap:2px!important;
+    padding-inline-start:max(4px, env(safe-area-inset-left, 0px))!important;
+    padding-inline-end:max(4px, env(safe-area-inset-right, 0px))!important;
+  }
+  .if-v11-header .if-ex-header-tools {gap:2px!important;}
+  .if-v11-header .if-v11-brand img {width:32px;height:32px;}
+  .if-v11-header .if-language-trigger>svg {display:none;}
+}
+@media(max-width:599px) {
+  .if-v11-header .if-v11-brand strong {display:none;}
+}
+@media(min-width:600px) and (max-width:767px) {
+  .if-v11-header .if-v11-brand strong {display:block;}
+  .if-v11-header .if-language-trigger {width:56px;min-width:56px;max-width:56px;flex-basis:56px;}
+}
