@@ -1,4 +1,5 @@
 // if-premium-experience-v1
+import { productArt } from './RedesignTilesV11'
 import { PremiumProducts } from './PremiumGallery'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
@@ -16,7 +17,8 @@ const words = {
   explore: ['Calculate premium', 'Sığorta haqqını hesabla', 'Рассчитать стоимость'],
   documents: ['Demo certificates', 'Demo şəhadətnamələr', 'Демо-сертификаты'],
   document: ['Download sample PDF', 'Nümunə PDF yüklə', 'Скачать образец PDF'],
-  disclaimer: ['FICTIONAL DEMO — NOT A VALID INSURANCE CERTIFICATE', 'DEMO — ETİBARLI SIĞORTA ŞƏHADƏTNAMƏSİ DEYİL', 'ДЕМО — НЕ ЯВЛЯЕТСЯ ДЕЙСТВИТЕЛЬНЫМ ПОЛИСОМ'],
+  disclaimer: ['Sample certificate · Not valid for coverage', 'Nümunə şəhadətnamə · Sığorta təminatı vermir', 'Образец полиса · Не предоставляет страхового покрытия'],
+  pdfFooter: ['InsureFlow | Independent portfolio project', 'InsureFlow | Müstəqil portfel layihəsi', 'InsureFlow | Независимый портфолио-проект'],
   duration: ['Elapsed policy period', 'Müqavilənin keçən müddəti', 'Прошедший срок полиса'],
   details: ['Policy details', 'Müqavilə məlumatları', 'Данные полиса'],
   map: ['Demo map', 'Demo xəritə', 'Демо-карта'],
@@ -41,7 +43,7 @@ export function policyProgress(start: string, end: string, now = Date.now()) {
 }
 
 // Single-page client-side PDF. Canvas retains AZ/RU glyphs without loading external fonts.
-function downloadCertificate(policy: Policy, fields: [string, string][], disclaimer: string, heading: string) {
+function downloadCertificate(policy: Policy, fields: [string, string][], disclaimer: string, heading: string, footer: string) {
   const canvas = document.createElement('canvas'); canvas.width = 1240; canvas.height = 1754
   const ctx = canvas.getContext('2d'); if (!ctx) throw Error('Canvas unavailable')
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height)
@@ -51,7 +53,7 @@ function downloadCertificate(policy: Policy, fields: [string, string][], disclai
   ctx.fillStyle = '#202d49'; ctx.font = 'bold 42px sans-serif'; ctx.fillText(policy.id, 76, 340, 1088)
   let y = 430
   for (const [label, value] of fields) { ctx.fillStyle = '#53647c'; ctx.font = '28px sans-serif'; ctx.fillText(label, 76, y, 1088); ctx.fillStyle = '#202d49'; ctx.font = 'bold 35px sans-serif'; ctx.fillText(value, 76, y + 50, 1088); ctx.strokeStyle = '#dbe3ef'; ctx.beginPath(); ctx.moveTo(76, y + 75); ctx.lineTo(1164, y + 75); ctx.stroke(); y += 132 }
-  ctx.fillStyle = '#e8efff'; ctx.fillRect(76, 1455, 1088, 170); ctx.fillStyle = '#304b81'; ctx.font = 'bold 29px sans-serif'; ctx.fillText(disclaimer, 100, 1520, 1040); ctx.font = '26px sans-serif'; ctx.fillText('InsureFlow | Independent portfolio demonstration', 100, 1576, 1040)
+  ctx.fillStyle = '#e8efff'; ctx.fillRect(76, 1455, 1088, 170); ctx.fillStyle = '#304b81'; ctx.font = 'bold 29px sans-serif'; ctx.fillText(disclaimer, 100, 1520, 1040); ctx.font = '26px sans-serif'; ctx.fillText(footer, 100, 1576, 1040)
   const image = Uint8Array.from(atob(canvas.toDataURL('image/jpeg', .92).split(',')[1]), c => c.charCodeAt(0))
   const encode = (s: string) => new TextEncoder().encode(s)
   const parts: Uint8Array<ArrayBuffer>[] = []; let length = 0; const offsets = [0]
@@ -68,17 +70,18 @@ export function PolicyCards({ items }: { items: Policy[] }) {
   const fields = (p: Policy): [string, string][] => [[t('Customer'), p.customer], [t('Product'), t(p.type)], [t('Premium'), money(p.premium)], [w('start'), date(p.start)], [w('end'), date(p.end)], [t('Status'), t(p.status)]]
   return <div className="if-v2-policy-list">{!items.length && <p className="if-empty">{w('noResults')}</p>}{items.map(p => { const Icon = icons[p.type]; const progress = policyProgress(p.start, p.end); return <article className="if-v2-policy" key={p.id}>
     <div className="if-v2-policy-head"><span className="if-v2-policy-icon"><Icon size={25}/></span><div><strong>{t(p.type)}</strong><small>{p.id} · {p.customer}</small></div><Status value={p.status}/></div>
+    <div className="if-v11-policy-art" aria-hidden="true"><img src={productArt[p.type]} alt="" width={240} height={170} loading="lazy" decoding="async"/></div>
     <div className="if-v2-policy-summary"><strong>{money(p.premium)}</strong><span>{t('Premium')}</span></div>
     {progress !== null && <div className="if-v2-period"><div><span>{w('duration')}</span><strong>{progress}%</strong></div><progress max={100} value={progress} aria-label={w('duration')}/><div><span>{date(p.start)}</span><span>{date(p.end)}</span></div></div>}
     <details><summary>{w('details')} <ChevronDown size={16}/></summary><dl>{fields(p).map(([label, val]) => <div key={label}><dt>{label}</dt><dd>{val}</dd></div>)}</dl></details>
-    {p.status !== 'Pending' && <Button variant="outline" onClick={() => { try { downloadCertificate(p, fields(p), w('disclaimer'), w('documents')); setError(false) } catch { setError(true) } }}><FileText size={16}/>{w('document')}</Button>}
+    {p.status !== 'Pending' && <Button variant="outline" onClick={() => { try { downloadCertificate(p, fields(p), w('disclaimer'), w('documents'), w('pdfFooter')); setError(false) } catch { setError(true) } }}><FileText size={16}/>{w('document')}</Button>}
   </article> })}{error && <p role="alert" className="if-error">{w('pdfError')}</p>}</div>
 }
 export function ClaimStage({ status }: { status: ClaimStatus }) {
   const { t } = useLocale(); const w = useWords()
   // A state indicator, not invented historical transitions. Terminal outcomes branch.
   const stages = ['Pending', 'In review', status === 'Rejected' ? 'Rejected' : 'Approved']
-  return <div className="if-v2-claim-stage" aria-label={w('claimState')}>
+  return <div className="if-v2-claim-stage" data-claim-status={status} aria-label={w('claimState')}>
     <Status value={status}/><div className="if-v2-claim-track">{stages.map(s => <span key={s} data-current={s === status} aria-current={s === status ? 'step' : undefined}>{t(s)}</span>)}</div>
   </div>
 }

@@ -1,5 +1,10 @@
 // English keys are UI copy only; domain/API values remain unchanged.
 export const azMessages: Record<string, string> = {
+  "Demo estimate": "Nümunəvi hesablama",
+  "About InsureFlow": "InsureFlow haqqında",
+  "InsureFlow provides a unified workspace for managing insurance operations, customer records, policies, claims and integrated services in a simulated environment.": "InsureFlow sığorta əməliyyatlarını, müştəri qeydlərini, müqavilələri, hadisə müraciətlərini və inteqrasiya olunmuş xidmətləri simulyasiya mühitində idarə etmək üçün vahid iş sahəsi təqdim edir.",
+  "InsureFlow is an independent insurance technology project designed to simplify insurance operations through digital solutions, intelligent automation and simulated system integrations.": "InsureFlow rəqəmsal həllər, intellektual avtomatlaşdırma və simulyasiya olunan sistem inteqrasiyaları vasitəsilə sığorta əməliyyatlarını sadələşdirmək üçün hazırlanmış müstəqil texnoloji layihədir.",
+  "Demo environment: prices, policies, payments and integrations are simulated. Photos are illustrative. Not a licensed insurer or an official PAŞA Sığorta product. Do not enter real personal or financial information.": "Demo mühiti: qiymətlər, müqavilələr, ödənişlər və inteqrasiyalar simulyasiya olunur. Şəkillər nümunəvidir. Lisenziyalı sığortaçı və ya PAŞA Sığortanın rəsmi məhsulu deyil. Real şəxsi və maliyyə məlumatlarını daxil etməyin.",
   "Photo unavailable": "Şəkil mövcud deyil",
   "Illustrative photo": "Nümunəvi fotoşəkil",
   "Grid view": "Kart görünüşü",
@@ -302,6 +307,11 @@ export const azMessages: Record<string, string> = {
   "Language": "Dil"
 }
 export const ruMessages: Record<string, string> = {
+  "Demo estimate": "Демонстрационный расчёт",
+  "About InsureFlow": "Об InsureFlow",
+  "InsureFlow provides a unified workspace for managing insurance operations, customer records, policies, claims and integrated services in a simulated environment.": "InsureFlow предоставляет единую рабочую область для управления страховыми операциями, клиентскими записями, полисами, страховыми случаями и интегрированными сервисами в демонстрационной среде.",
+  "InsureFlow is an independent insurance technology project designed to simplify insurance operations through digital solutions, intelligent automation and simulated system integrations.": "InsureFlow — независимый технологический проект, созданный для упрощения страховых операций с помощью цифровых решений, интеллектуальной автоматизации и моделируемых системных интеграций.",
+  "Demo environment: prices, policies, payments and integrations are simulated. Photos are illustrative. Not a licensed insurer or an official PAŞA Sığorta product. Do not enter real personal or financial information.": "Демо-среда: цены, полисы, платежи и интеграции моделируются. Фотографии иллюстративные. Это не лицензированный страховщик и не официальный продукт PAŞA Sığorta. Не вводите реальные личные и финансовые данные.",
   "Photo unavailable": "Фото недоступно",
   "Illustrative photo": "Иллюстративное фото",
   "Grid view": "Карточки",

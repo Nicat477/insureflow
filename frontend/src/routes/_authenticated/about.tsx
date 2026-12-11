@@ -77,7 +77,7 @@ function AboutPage() {
           {steps.map((step, index) => <Link key={step.title} to={step.to}><span className="if-about-step-number">{index+1}</span>{t(step.title)}</Link>)}
         </div>
       </section>
-      <Panel title="Independent portfolio project"><p className="if-muted leading-relaxed">{t('InsureFlow is an independent insurance technology demonstration, not a licensed insurer or an official PAŞA Sığorta product. Prices, policies, payments and integrations are simulated. Do not enter real personal or financial information.')}</p></Panel>
+      <Panel title="About InsureFlow"><p className="if-muted leading-relaxed">{t('InsureFlow is an independent insurance technology project designed to simplify insurance operations through digital solutions, intelligent automation and simulated system integrations.')}</p><p className="if-v115-context-note">{t('Demo environment: prices, policies, payments and integrations are simulated. Photos are illustrative. Not a licensed insurer or an official PAŞA Sığorta product. Do not enter real personal or financial information.')}</p></Panel>
     </PageShell>
   )
 }

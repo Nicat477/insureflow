@@ -31,7 +31,7 @@ export default function InsuranceOverview() {
         }
       />
       <QueryState
-        loading={policies.isPending || claims.isPending || customers.isPending}
+        loading={!data && !c && !customers.data && (policies.isPending || claims.isPending || customers.isPending)}
         error={error}
         retry={() => {
           void policies.refetch()
@@ -39,27 +39,25 @@ export default function InsuranceOverview() {
           void customers.refetch()
         }}
       />
-      {data && c && customers.data && (
-        <>
+      <>
           <div className="if-metrics">
             {[
               [
                 'Active policies',
-                data.filter((p) => p.status === 'Active').length,
+                data ? data.filter((p) => p.status === 'Active').length : '—',
               ],
               [
                 'Open claims',
-                c.filter((x) => ['Pending', 'In review'].includes(x.status))
-                  .length,
+                c ? c.filter((x) => ['Pending', 'In review'].includes(x.status)).length : '—',
               ],
-              ['Customers', customers.data.length],
+              ['Customers', customers.data?.length ?? '—'],
               [
                 'Active premiums',
-                money(
+                data ? money(
                   data
                     .filter((p) => p.status === 'Active')
                     .reduce((n, p) => n + p.premium, 0),
-                ),
+                ) : '—',
               ],
             ].map(([label, value], index) => {
               const Icon = [ShieldCheck, FileText, Users, Wallet][index]
@@ -78,7 +76,7 @@ export default function InsuranceOverview() {
               title="Policy distribution"
               description="Current records by insurance product"
             >
-              <PolicyChart items={products.map(name => ({ name, count: data.filter(p => p.type === name).length }))} />
+              {data ? <PolicyChart items={products.map(name => ({ name, count: data.filter(p => p.type === name).length }))} /> : <QueryState loading={policies.isPending} error={policies.error} retry={() => void policies.refetch()} />}
             </Panel>
             <Panel
               title="System connections"
@@ -108,7 +106,7 @@ export default function InsuranceOverview() {
             </Panel>
           </div>
           <Panel title="Recent claims">
-            <Table
+            {c ? <Table
               headers={['Claim', 'Policy', 'Amount', 'Status']}
               rows={[...c]
                 .sort((a, b) => b.date.localeCompare(a.date))
@@ -122,13 +120,12 @@ export default function InsuranceOverview() {
                     <Status value={x.status} />,
                   ],
                 }))}
-            />
+            /> : <QueryState loading={claims.isPending} error={claims.error} retry={() => void claims.refetch()} />}
             <Button asChild variant="outline" className="mt-3">
               <Link to="/claims">{t("View all claims")}</Link>
             </Button>
           </Panel>
-        </>
-      )}
+      </>
     </>
   )
 }

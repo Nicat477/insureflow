@@ -29,7 +29,7 @@ function DemoSettings() {
         </Field>
       </Panel>
       <Panel title="About this workspace">
-        <p className="if-muted">{t("InsureFlow is an independent, fictional insurance portfolio demo. It does not connect to actual Emlax, Bitrix24 or 1C systems. Do not enter personal or financial information.")}</p>
+        <p className="if-muted">{t("InsureFlow provides a unified workspace for managing insurance operations, customer records, policies, claims and integrated services in a simulated environment.")}</p>
       </Panel>
     </PageShell>
   )

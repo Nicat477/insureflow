@@ -61,13 +61,11 @@ export function WorkspaceFooter() {
   }
   function goTop() {
     const main = document.getElementById('content')
-    const header = main?.previousElementSibling
-    if (header instanceof HTMLElement) header.scrollIntoView({ block: 'start', behavior: 'auto' })
-    else window.scrollTo({ top: 0, behavior: 'auto' })
-    const heading = main?.querySelector<HTMLElement>('h1')
-    if (heading) {
-      if (!heading.hasAttribute('tabindex')) { heading.tabIndex = -1; heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true }) }
-      heading.focus({ preventScroll: true })
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    const target = main?.getAttribute('data-v11-page') === 'dashboard' ? main : main?.querySelector<HTMLElement>('h1')
+    if (target) {
+      if (!target.hasAttribute('tabindex')) { target.tabIndex = -1; target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true }) }
+      target.focus({ preventScroll: true })
     }
   }
   return <footer className="if-workspace-footer if-corporate-footer-v4" aria-label={w.footer}>

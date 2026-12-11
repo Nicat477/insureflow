@@ -1,3 +1,5 @@
+import { workspaceQueryOptions } from './query-options'
+import { RedesignTilesV11 } from './RedesignTilesV11'
 import { PanoramaV2 } from './PanoramaV2'
 import { useLocale, currentText } from '@/i18n/locale'
 import { toast } from 'sonner'
@@ -17,7 +19,7 @@ export function Heading({
   const { t } = useLocale()
   return (
     <>
-      {title === 'Dashboard' && <PanoramaV2 />}
+      {title === 'Dashboard' && <PanoramaV2 afterHero={<RedesignTilesV11 />} />}
       <header className="if-heading">
       <div>
         <p className="if-eyebrow">{t("INSUREFLOW / OPERATIONS")}</p>
@@ -155,9 +157,7 @@ export function useData<T>(key: string, fn: () => Promise<T>) {
   return useQuery({
     queryKey: ['insurance', key],
     queryFn: fn,
-    retry: false,
-    staleTime: 30_000, // InsureFlow memory-only freshness
-    gcTime: 5 * 60_000,
+    ...workspaceQueryOptions,
   })
 }
 // Report business outcomes, not just an HTTP 200 response.
@@ -195,12 +195,14 @@ function notifyOutcome(result: unknown, variables: unknown, message: string) {
     default: success(message)
   }
 }
-export function useAction<T, V>(fn: (value: V) => Promise<T>, message = 'Operation completed successfully.') {
+export function useAction<T, V>(fn: (value: V) => Promise<T>, message = 'Operation completed successfully.', affectedKeys?: readonly string[]) {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: fn,
     onSuccess: (data, variables) => {
       notifyOutcome(data, variables, message)
+      // Quote estimates do not change workspace data. Writes refresh only affected records.
+      if (affectedKeys) return Promise.all(affectedKeys.map(key => qc.invalidateQueries({ queryKey: ['insurance', key], exact: true })))
       return qc.invalidateQueries({ queryKey: ['insurance'] })
     },
   })

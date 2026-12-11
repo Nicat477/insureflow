@@ -1,3 +1,4 @@
+import { OptimizedPhoto } from './OptimizedPhoto'
 import { useState } from 'react'
 import { useLocale } from '@/i18n/locale'
 import type { Product } from './types'
@@ -11,11 +12,10 @@ export function Photo({ file, fallback, alt = '', className = '' }: { file: stri
   return <PhotoContent key={file + ':' + (fallback || '')} file={file} fallback={fallback} alt={alt} className={className} />
 }
 function PhotoContent({ file, fallback, alt, className }: { file: string; fallback?: string; alt: string; className: string }) {
-  const [failed, setFailed] = useState(0)
+  const [failed, setFailed] = useState(false)
   const { t } = useLocale()
-  const current = failed === 0 ? file : failed === 1 && fallback !== file ? fallback : undefined
   return <div className={'if-v6-photo ' + className}>
-    {current ? <img key={current} src={base + current} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(n => n + 1)} /> : <span className="if-v6-photo-empty">{t('Photo unavailable')}</span>}
+    {!failed ? <OptimizedPhoto file={file} fallback={fallback} alt={alt} sizes={className.includes('property-photo') ? '(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 33vw' : '(max-width: 767px) 100vw, 50vw'} onUnavailable={() => setFailed(true)} /> : <span className="if-v6-photo-empty">{t('Photo unavailable')}</span>}
   </div>
 }
 export function ProductPhoto({ product }: { product: Product }) {

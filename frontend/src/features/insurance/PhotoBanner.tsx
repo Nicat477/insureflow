@@ -11,8 +11,8 @@ const slides = [
   { image: 'banners/dashboard-workspace.jpg', title: 'Insurance, made simpler.', text: 'Quotes, policies, claims and payments from a single workspace.', label: 'New application', to: '/applications', hash: undefined, position: 'center' },
 ] as const
 const loginSlides = [
-  // if-login-baku-first-v1
-  { image: 'baku-dashboard.jpg', position: 'center', az: ['Sığortanı bir məkandan idarə et.', 'InsureFlow ilə sığorta əməliyyatlarını daha rahat idarə et.'], en: ['Manage insurance in one place.', 'Manage your insurance operations more easily with InsureFlow.'], ru: ['Управляйте страхованием в одном месте.', 'Управляйте страховыми операциями проще с InsureFlow.'] },
+  // V11.10: first login photo uses a separate high-resolution local asset.
+  { image: 'login-baku.jpg', position: 'center', az: ['Sığortanı bir məkandan idarə et.', 'InsureFlow ilə sığorta əməliyyatlarını daha rahat idarə et.'], en: ['Manage insurance in one place.', 'Manage your insurance operations more easily with InsureFlow.'], ru: ['Управляйте страхованием в одном месте.', 'Управляйте страховыми операциями проще с InsureFlow.'] },
   { image: 'banners/login-digital.jpg', position: 'center', az: ['Sığortanın rəqəmsal gələcəyi.', 'Müştərilər, müqavilələr və müraciətlər — vahid iş məkanında.'], en: ['A digital future for insurance.', 'Customers, policies and applications in one workspace.'], ru: ['Цифровое будущее страхования.', 'Клиенты, полисы и заявки в едином пространстве.'] },
   { image: 'banners/login-home.jpg', position: 'center', az: ['Əmlak sığortası daha sadə.', 'Sığorta təkliflərini hesabla və müraciət prosesini izlə.'], en: ['Property insurance made simple.', 'Estimate premiums and explore the application process.'], ru: ['Страхование имущества проще.', 'Рассчитывайте стоимость и изучайте процесс подачи заявки.'] },
   { image: 'banners/login-operations.jpg', position: 'center', az: ['Bütün əməliyyatlar bir məkanda.', 'Müqavilələr, hadisələr və demo ödənişlər əlçatan olsun.'], en: ['Every operation in one place.', 'Explore policies, claims and simulated payments.'], ru: ['Все операции в одном месте.', 'Изучайте полисы, страховые случаи и демо-платежи.'] },
@@ -29,8 +29,8 @@ export function PhotoBanner({ variant = 'dashboard' }: { variant?: 'dashboard' |
   const visibleSlides = login ? loginSlides : slides
   const slideCount = visibleSlides.length
   const [index, setIndex] = useState(0)
-  const [hover, setHover] = useState(false)
   const [focused, setFocused] = useState(false)
+  const [bakuFallback, setBakuFallback] = useState(0)
   const [visible, setVisible] = useState(() => !document.hidden)
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
@@ -39,23 +39,33 @@ export function PhotoBanner({ variant = 'dashboard' }: { variant?: 'dashboard' |
     const visibility = () => setVisible(!document.hidden)
     media.addEventListener('change', change)
     document.addEventListener('visibilitychange', visibility)
+    change(); visibility()
     return () => { media.removeEventListener('change', change); document.removeEventListener('visibilitychange', visibility) }
   }, [])
   const accessibilityPaused = useAccessibilityMotion()
-  const running = visible && !reduced && !hover && !focused && !accessibilityPaused
+  const running = visible && !reduced && !focused && !accessibilityPaused
   useEffect(() => {
     if (!running) return
-    const timer = window.setInterval(() => setIndex(i => (i + 1) % slideCount), 6500)
-    return () => window.clearInterval(timer)
-  }, [running, slideCount])
+    const timer = window.setTimeout(() => setIndex(i => (i + 1) % slideCount), 5000)
+    return () => window.clearTimeout(timer)
+  }, [running, index, slideCount])
   const move = (i: number) => { setIndex((i + slideCount) % slideCount) }
   return <section className={`if-photo-banner if-photo-banner--${variant}`} aria-label={w.label} aria-roledescription="carousel" data-running={running}
-    onPointerEnter={e => { if (e.pointerType === 'mouse') setHover(true) }} onPointerLeave={() => setHover(false)}
+    onPointerDownCapture={() => setFocused(false)}
+    onKeyDownCapture={e => { if (e.target instanceof HTMLElement && e.target.matches(':focus-visible')) setFocused(true) }}
     onFocusCapture={e => setFocused(e.target.matches(':focus-visible'))} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false) }}>
     {visibleSlides.map((source, i) => {
       const active = index === i
       return <div className="if-photo-slide" key={source.image} data-active={active} aria-hidden={!active}>
-        <div className="if-photo-background" style={{backgroundImage: `url('/insurance-images/${source.image}')`, backgroundPosition: source.position}} />
+        {login && i === 0 ? <div className="if-photo-background if-login-baku-photo">
+          <img
+            key={bakuFallback}
+            src={bakuFallback === 0 ? '/v1110-art/login-baku-2400.jpg' : bakuFallback === 1 ? '/v119-art/premium-baku-skyline-1920.webp' : '/insurance-images/premium/baku-skyline.jpg'}
+            srcSet={bakuFallback === 0 ? '/v1110-art/login-baku-960.jpg 960w, /v1110-art/login-baku-2400.jpg 2400w' : bakuFallback === 1 ? '/v119-art/premium-baku-skyline-960.webp 960w, /v119-art/premium-baku-skyline-1920.webp 1920w' : undefined}
+            sizes="(max-width: 850px) 100vw, 50vw"
+            alt="" fetchPriority="high" decoding="async" onError={() => setBakuFallback(n => Math.min(n + 1, 2))}
+          />
+        </div> : <div className="if-photo-background" style={{backgroundImage: `url('/insurance-images/${source.image}')`, backgroundPosition: source.position}} />}
         <div className="if-photo-shade" />
         <div className="if-photo-content">
           <span className="if-photo-eyebrow">{w.demo}</span>

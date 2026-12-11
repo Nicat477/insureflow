@@ -35,6 +35,7 @@ export function Customers() {
   const add = useAction((v: { name: string; email: string }) =>
     api.createCustomer(v.name, v.email),
     'Customer saved.',
+    ['customers'],
   )
   return (
     <>
@@ -230,6 +231,7 @@ function Calculator() {
     (v: { type: Product; coverage: number; months: number }) =>
       api.quote(v.type, v.coverage, v.months),
     'Premium calculated successfully.',
+    [],
   )
   return (
     <>
@@ -303,7 +305,7 @@ function Calculator() {
       </Panel>
       <Panel title="Estimated premium">
         <ProductPhoto product={type} />
-        <p className="if-muted">{t("Illustrative pricing only, not an official insurance quote.")}</p>
+        <p className="if-v115-context-note">{t("Demo estimate")}</p>
         <p className="if-amount my-5" aria-live="polite">
           {quote.data ? money(quote.data.premium) : '—'}
         </p>
@@ -325,6 +327,7 @@ function Properties() {
       title="Property reservations"
       description="Read-only reservations from the simulated Emlax API."
     >
+      <PanoramaV2 property/>
       <QueryState
         loading={q.isPending}
         error={q.error}
@@ -335,8 +338,7 @@ function Properties() {
           {q.data.emlaxError && (
             <ErrorMessage error={new Error(q.data.emlaxError)} />
           )}
-          <PanoramaV2 property/>
-          <div className="if-v6-view-switch" role="group" aria-label={t('Property view')}>
+          <div id="property-reservations" className="if-v6-view-switch" role="group" aria-label={t('Property view')}>
             <Button type="button" variant={view === 'grid' ? 'default' : 'outline'} aria-pressed={view === 'grid'} onClick={() => setView('grid')}>{t('Grid view')}</Button>
             <Button type="button" variant={view === 'table' ? 'default' : 'outline'} aria-pressed={view === 'table'} onClick={() => setView('table')}>{t('Table view')}</Button>
             <Button type="button" variant={view === 'map' ? 'default' : 'outline'} aria-pressed={view === 'map'} onClick={() => setView('map')}>{language === 'az' ? 'Demo xəritə' : language === 'ru' ? 'Демо-карта' : 'Demo map'}</Button>
@@ -600,10 +602,11 @@ export function Claims() {
     [description, setDescription] = useState(''),
     [search, setSearch] = useState(''),
     [filter, setFilter] = useState('All')
-  const add = useAction(api.createClaim, 'Claim submitted successfully.'),
+  const add = useAction(api.createClaim, 'Claim submitted successfully.', ['claims']),
     update = useAction((v: { id: string; status: ClaimStatus }) =>
       api.updateClaim(v.id, v.status),
       'Claim status updated successfully.',
+      ['claims'],
     )
   return (
     <>

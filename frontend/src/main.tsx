@@ -20,6 +20,7 @@ import { routeTree } from './routeTree.gen'
 // Styles
 import './styles/index.css'
 import './styles/pwa-system-areas.css'
+import './styles/insureflow-v11.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

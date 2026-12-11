@@ -15,3 +15,11 @@
 @media(max-width:850px){.if-auth-hero.if-auth-photo-hero{height:auto;min-height:0;padding:0}.if-auth-photo-hero .if-photo-banner{min-height:285px;height:auto}.if-auth-photo-hero .if-photo-slide{padding:24px 58px 24px 22px}.if-auth-photo-hero .if-photo-content h2{font-size:clamp(28px,5vw,38px)}.if-auth-photo-brand,.if-auth-photo-note{display:none}.if-auth-photo-hero .if-photo-content p{font-size:14px;margin-bottom:0}}
 @media(max-width:767px){.if-photo-banner{border-radius:20px;min-height:330px}.if-photo-slide{padding:24px 52px 24px 20px}.if-photo-shade{background:linear-gradient(90deg,#091122de,#0c183082 75%,#0c183046)}.if-photo-content h2{font-size:clamp(29px,8vw,42px)}.if-photo-content p{font-size:14px;margin-bottom:20px}.if-photo-eyebrow{font-size:10px;margin-bottom:12px}.if-photo-dots{inset-inline-end:3px}.if-photo-dots button{min-width:40px;min-height:40px}.if-photo-cta{font-size:13px;padding:10px 16px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.if-photo-banner *{animation:none!important;transition:none!important}}
+
+/* V11.10 — login-only responsive photograph and smooth five-second carousel. */
+.if-login-baku-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:63% center}
+.if-photo-banner--login .if-photo-slide{transition:opacity .42s ease,visibility .42s}
+.if-photo-banner--login .if-photo-slide[data-active=true] .if-photo-background{animation-duration:5s}
+.if-auth-photo-hero .if-photo-banner--login .if-photo-shade{background:linear-gradient(100deg,rgba(9,17,34,.74),rgba(15,28,55,.37) 65%,rgba(8,15,29,.17))}
+@media(max-width:850px){.if-login-baku-photo img{object-position:63% center}.if-auth-photo-hero .if-photo-banner--login .if-photo-shade{background:linear-gradient(90deg,rgba(9,17,34,.81),rgba(15,28,55,.32))}}
+@media(prefers-reduced-motion:reduce){.if-photo-banner--login .if-photo-slide{transition:none!important}}
