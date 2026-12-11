@@ -1,6 +1,6 @@
 import { performance } from 'node:perf_hooks';
 const routes = new Map([['/api/copilot/search','search'],['/api/copilot/tools','tools'],['/api/copilot/documents','documents'],['/api/copilot/document-followup','document_followup']]);
-const engines = new Set(['lexical','hybrid','rag']);
+const engines = new Set(['lexical','hybrid','rag','cloud','dialogue']);
 const validUser = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isCopilotRoute = path => routes.has(path);
 export async function readCopilotBody(req) {

@@ -1,3 +1,5 @@
+import { isEchoAnswer } from './workspace-guide.mjs';
+// if-copilot-v102
 // Heuristics, not a factual entailment verifier. All facts still require retrieved evidence.
 const norm=s=>s.toLowerCase().replace(/ı/g,'i').replace(/ə/g,'e').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 export const exampleIntent=q=>/\b(?:misal|numune|reqem\w*|example|numbers|calculation)\b|пример|цифр/u.test(norm(q));
@@ -8,7 +10,7 @@ const contains=(answer,word)=>norm(answer).split(' ').some(w=>w===word||(word.le
 export class AnswerQualityError extends Error {}
 export function validateAnswerQuality(answer,question,entries,language,history=[],anchor=''){
  const plain=norm(answer.replace(/\[\d+\]/g,''));
- if(!plain||[question,...history.filter(m=>m.role==='user').map(m=>m.text)].some(q=>norm(q)===plain))throw new AnswerQualityError('Echoed user question');
+ if(!plain||isEchoAnswer(answer,question)||[question,...history.filter(m=>m.role==='user').map(m=>m.text)].some(q=>norm(q)===plain))throw new AnswerQualityError('Echoed user question');
  const citations=[...answer.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1]));
  if(!citations.length||citations.some(n=>n<1||n>entries.length))throw new AnswerQualityError('Missing or invalid evidence citation');
  if(/(?:^|[^\p{L}])(?:ödəni|demidir)\s*(?:[:.!?]|$)/iu.test(answer))throw new AnswerQualityError('Incomplete or malformed wording');

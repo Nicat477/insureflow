@@ -1,4 +1,9 @@
 import { AnswerQualityError, validateAnswerQuality } from './copilot-answer-quality.mjs';
+import { simpleDialogue, cloudAnswer, cloudEnabled, helpfulFallback } from './copilot-hybrid-v10.mjs';
+// if-copilot-hybrid-v10
+import { workspaceGuide, navigationIntent } from './workspace-guide.mjs';
+import { localConversation } from './copilot-hybrid-v10.mjs';
+// if-copilot-v101
 import { finalFormat, finalAnswer, contextualQuery, validHistory, isFollowup } from './copilot-conversation.mjs';
 import { createHash } from 'node:crypto';
 import { catalog, validQuery } from './copilot-store.mjs';
@@ -77,20 +82,34 @@ export function makeRagStore(pool,{fetcher=fetch,env=process.env}={}){
     },
     async answerCopilot(question,language,lexicalSearch,history=[]){
       if(!validQuery(question)||!validLanguage(language)||!validHistory(history))throw Error('Invalid request');
+      const guide=workspaceGuide(question,language,history);
+      if(guide)return {answer:guide.answer,engine:'dialogue',entries:[]};
+      const conversational=simpleDialogue(question,language);
+      if(conversational)return conversational;
       const query=contextualQuery(question,history);
       const lexical=await lexicalSearch(query);
       const fallback={entries:lexical,engine:'lexical'};
-      if(!localEnabled(env)||active)return fallback;
+      const navigation=navigationIntent(question,history)?.likely;
+      if(cloudEnabled(env)&&!active){
+        active=true;
+        try{const answer=await cloudAnswer(question,language,history,lexical,catalog,{env,fetcher,appOnly:!!navigation});if(answer)return answer;}finally{active=false}
+      }
+      // App operation questions must not be answered with a random insurance definition.
+      if(navigation){
+        if(localEnabled(env)&&!active){active=true;try{const answer=await localConversation(question,language,history,lexical,catalog,{env,fetcher,appOnly:!!navigation});if(answer)return answer;}finally{active=false}}
+        return {answer:{az:'Bu əməliyyatın dəqiq addımlarını təsdiqləyə bilmədim. Hansı bölmədə nə etmək istədiyinizi qeyd edin.',en:'I could not verify the exact steps for this operation. Please specify the section and action.',ru:'Не удалось подтвердить точные шаги. Уточните раздел и действие.'}[language],engine:'dialogue',entries:[]};
+      }
+      if(!localEnabled(env)||active)return helpfulFallback(question,language,lexical,env)||fallback;
       active=true;
       try{
         const [v]=await embed(['Instruct: Retrieve relevant insurance knowledge for the question\nQuery: '+query],fetcher);
         const s=await schema(pool);
         const {rows}=await pool.query(`SELECT topic_id AS id, 1-(embedding OPERATOR(${s}.<=>) $1::${s}.vector) AS similarity FROM ${table} WHERE language=$2 AND corpus=$3 ORDER BY embedding OPERATOR(${s}.<=>) $1::${s}.vector LIMIT 5`,[v,language,corpus]);
         const entries=mergeHits(lexical,rows);
-        if(!entries.length)return fallback;
+        if(!entries.length)return await localConversation(question,language,history,lexical,catalog,{env,fetcher})||fallback;
         const hybrid={entries,engine:'hybrid'};
         try{return {...hybrid,answer:await generate(question,language,entries,fetcher,history),engine:'rag'}}catch{return hybrid}
-      }catch{return fallback}finally{active=false}
+      }catch{return lexical.length?fallback:(await localConversation(question,language,history,lexical,catalog,{env,fetcher})||fallback)}finally{active=false}
     }
   };
 }

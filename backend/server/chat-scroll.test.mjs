@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {followLatest} from './chat-scroll.mjs';
+function fixture(){let next=0;const queue=new Map();const host={requestAnimationFrame(fn){queue.set(++next,fn);return next},cancelAnimationFrame(id){queue.delete(id)}};const tick=()=>{const entries=[...queue];queue.clear();for(const [,fn] of entries)fn()};const log={scrollTop:0,scrollHeight:120,getClientRects:()=>[{}]};return {log,host,tick,queue}}
+test('immediate scroll and two layout retries',()=>{const {log,host,tick}=fixture();followLatest(log,host);assert.equal(log.scrollTop,120);log.scrollHeight=200;tick();assert.equal(log.scrollTop,200);log.scrollHeight=300;tick();assert.equal(log.scrollTop,300)});
+test('cleanup cancels stale scroll',()=>{const {log,host,tick,queue}=fixture();const stop=followLatest(log,host);tick();stop();log.scrollTop=5;tick();assert.equal(log.scrollTop,5);assert.equal(queue.size,0)});
+test('hidden and missing log are harmless',()=>{const {log,host,tick}=fixture();log.getClientRects=()=>[];followLatest(log,host);tick();tick();assert.equal(log.scrollTop,0);followLatest(null,host)()});

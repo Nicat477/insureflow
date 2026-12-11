@@ -1,0 +1,4 @@
+/* Keep the log as the only scrolling surface; messages must never shrink. */
+.if-copilot .if-copilot-log { overflow-anchor: none; scroll-behavior: auto !important; }
+.if-copilot .if-copilot-log > .if-copilot-message,
+.if-copilot .if-copilot-log > .if-copilot-loading { flex-shrink: 0; }

@@ -1,7 +1,10 @@
 // Persist only general educational text; documents, account results and quote data
 // are deliberately kept in RAM. No raw files, context handles or auth credentials.
+// if-copilot-v101
+import type { GuideTarget } from './workspace-guide.mjs'
+const guideTargets: readonly string[]=['/','/payments','/applications','/properties','/calculator','/claims','/customers','/policies']
 export type SavedSource={title:string;text:string;source:string;url?:string;section?:string;reviewedOn?:string;publisher?:string}
-export type SavedMessage={id:string;role:'user'|'assistant';text:string;scope:'knowledge';origin?:string;sources?:SavedSource[]}
+export type SavedMessage={id:string;role:'user'|'assistant';text:string;scope:'knowledge';origin?:string;sources?:SavedSource[];target?:GuideTarget}
 export type SavedChat={id:string;title:string;messages:SavedMessage[];scope:'knowledge';answerLanguage?:'az'|'en'|'ru'}
 const string=(v:unknown,n:number):v is string=>typeof v==='string'&&v.length<=n
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)
@@ -13,9 +16,10 @@ function source(v:unknown):SavedSource|null{
  return s
 }
 function cleanMessage(v:unknown):SavedMessage|null{
- if(!object(v)||v.scope!=='knowledge'||!string(v.id,128)||!string(v.text,20000)||!['user','assistant'].includes(String(v.role))||v.documentKey||v.attachmentName||v.rows||v.target||v.quote)return null
+ if(!object(v)||v.scope!=='knowledge'||!string(v.id,128)||!string(v.text,20000)||!['user','assistant'].includes(String(v.role))||v.documentKey||v.attachmentName||v.rows||(v.target&&!(v.role==='assistant'&&v.origin==='Workspace guide'&&typeof v.target==='string'&&guideTargets.includes(v.target)))||v.quote)return null
  const m:SavedMessage={id:v.id,text:v.text,role:v.role as SavedMessage['role'],scope:'knowledge'}
  if(string(v.origin,300))m.origin=v.origin
+ if(v.role==='assistant'&&v.origin==='Workspace guide'&&typeof v.target==='string'&&guideTargets.includes(v.target))m.target=v.target as GuideTarget
  if(Array.isArray(v.sources))m.sources=v.sources.slice(0,8).map(source).filter((s):s is SavedSource=>s!==null)
  return m
 }
