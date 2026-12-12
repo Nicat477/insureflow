@@ -574,3 +574,76 @@ html:not([data-if-a11y-contrast]) .if-v2-claim-stage[data-claim-status] .if-v2-c
   .if-v11-header .if-v11-brand strong {display:block;}
   .if-v11-header .if-language-trigger {width:56px;min-width:56px;max-width:56px;flex-basis:56px;}
 }
+
+
+/* V11.13 — compact authenticated mobile header; preferences live in Settings.
+   V11.11 is the baseline. Desktop and pre-login controls are unchanged. */
+@media (max-width: 767px) {
+  /* PageShell's direct generic button is ThemeSwitch. SidebarTrigger has its
+     own data-slot; AccountMenu is a separate plain button with its own class. */
+  .if-v11-header>div>.if-language-trigger,
+  .if-v11-header>div>button[data-slot='button'] { display:none!important; }
+  .if-v11-header>div {
+    justify-content:flex-start;
+    gap:clamp(4px,1.2vw,9px)!important;
+    /* The existing PWA body already accounts for the device safe area. */
+    padding-inline:clamp(5px,1.7vw,12px)!important;
+  }
+  .if-v11-header .if-v11-brand {
+    flex:0 0 auto; min-width:0; max-width:calc(100% - 210px); justify-content:flex-start; gap:4px;
+  }
+  .if-v11-header .if-v11-brand img {width:32px;height:32px;flex:none;}
+  .if-v11-header .if-v11-brand strong {
+    display:block; min-width:0; font-size:clamp(12px,3.6vw,19px);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .if-v11-header .if-ex-header-tools {
+    flex:1 1 auto; min-width:0; justify-content:flex-end;
+    gap:clamp(4px,1.2vw,8px)!important;
+  }
+  .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger {
+    flex:1 1 0; width:auto; min-width:64px; max-width:156px;
+    padding:0 8px!important; justify-content:flex-start;
+    gap:5px; height:44px; min-height:44px; max-height:44px;
+  }
+  .if-v11-header .if-ex-search-trigger>span {
+    display:block!important; min-width:0; overflow:hidden;
+    text-overflow:ellipsis; white-space:nowrap; font-size:clamp(11px,3vw,13px);
+  }
+  .if-v11-header .if-ex-search-trigger>kbd {display:none!important;}
+  .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger>svg {
+    width:18px;height:18px;flex:none;
+  }
+  /* The first variant's light surface and eighth variant's dark surface. */
+  html:not([data-if-a11y-contrast]) .if-v11-header {
+    background:linear-gradient(110deg,#f5f8fd,#e7effb)!important;
+    --if-v113-control-bg:#f6f8fd;
+    --if-v113-control-hover:#e1eafb;
+    --if-v113-control-border:#d4dfee;
+    --if-v113-control-ink:#142944;
+    --if-v113-control-shadow:0 1px 3px #0c214510;
+  }
+  html.dark:not([data-if-a11y-contrast]) .if-v11-header {
+    background:linear-gradient(110deg,#151f30,#1e2c42)!important;
+    --if-v113-control-bg:#27384e;
+    --if-v113-control-hover:#344963;
+    --if-v113-control-border:#465a7366;
+    --if-v113-control-ink:#f1f6ff;
+    --if-v113-control-shadow:0 1px 4px #08132640;
+  }
+  html:not([data-if-a11y-contrast]) .if-v11-header::before {background:linear-gradient(110deg,#e7effb,#dce8fa);}
+  html.dark:not([data-if-a11y-contrast]) .if-v11-header::before {background:linear-gradient(110deg,#1b293d,#273c55);}
+}
+@media (max-width: 359px) {
+  .if-v11-header>div {gap:3px!important;padding-inline:4px!important;}
+  .if-v11-header .if-ex-header-tools {gap:3px!important;}
+  .if-v11-header .if-v11-brand img {width:28px;height:28px;}
+  .if-v11-header .if-v11-brand strong {font-size:12px;}
+  .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger {min-width:60px;padding:0 5px!important;gap:3px;}
+}
+@media (min-width: 440px) and (max-width: 767px) {
+  .if-v11-header .if-v11-brand img {width:36px;height:36px;}
+  .if-v11-header .if-v11-brand strong {font-size:18px;}
+}
+/* Native preference dropdowns remain usable on touch screens. */
+.if-v11-page[data-v11-page='settings'] .if-field select {min-height:44px;max-width:100%;}

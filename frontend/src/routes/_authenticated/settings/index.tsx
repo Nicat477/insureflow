@@ -4,7 +4,7 @@ import { PageShell } from '@/features/insurance/PageShell'
 import { Heading, Panel, Field } from '@/features/insurance/ui'
 import { useTheme } from '@/context/theme-provider'
 function DemoSettings() {
-  const { t } = useLocale()
+  const { t, language, setLanguage } = useLocale()
   const { theme, setTheme } = useTheme()
   return (
     <PageShell>
@@ -25,6 +25,24 @@ function DemoSettings() {
           >
             <option value="light">{t("Light")}</option>
             <option value="dark">{t("Dark")}</option>
+          </select>
+        </Field>
+      </Panel>
+      <Panel
+        title="Language"
+        description="Your language preference is saved in this browser."
+      >
+        <Field label="Language preference">
+          <select
+            value={language}
+            onChange={(e) => {
+              const next = e.target.value
+              if (next === 'az' || next === 'en' || next === 'ru') setLanguage(next)
+            }}
+          >
+            <option value="az" lang="az">Azərbaycan dili</option>
+            <option value="en" lang="en">English</option>
+            <option value="ru" lang="ru">Русский</option>
           </select>
         </Field>
       </Panel>
