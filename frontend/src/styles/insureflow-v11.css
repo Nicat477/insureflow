@@ -673,8 +673,8 @@ html:not([data-if-a11y-contrast]) .if-v2-claim-stage[data-claim-status] .if-v2-c
     gap:4px!important;margin:0!important;align-items:center;justify-content:flex-end;
   }
   .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger {
-    display:inline-flex!important;flex-direction:row;flex:1 1 0;min-width:44px;
-    width:0;max-width:180px;height:44px;min-height:44px;max-height:44px;
+    display:inline-flex!important;flex-direction:row;flex:0 1 auto;min-width:44px;
+    width:clamp(64px,24vw,108px);max-width:108px;height:44px;min-height:44px;max-height:44px;
     gap:5px;padding:0 7px!important;align-items:center;justify-content:flex-start;
   }
   .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger>span {
@@ -688,6 +688,6 @@ html:not([data-if-a11y-contrast]) .if-v2-claim-stage[data-claim-status] .if-v2-c
 }
 @media (max-width: 339px) {
   .if-v11-header>div {gap:3px!important;grid-template-columns:44px minmax(0,max-content) minmax(91px,1fr) 44px;}
-  .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger {padding:0 4px!important;gap:3px;justify-content:center;}
+  .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger {width:44px;max-width:44px;padding:0 4px!important;gap:3px;justify-content:center;}
   .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger>span {display:none!important;}
 }
