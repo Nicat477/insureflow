@@ -579,10 +579,9 @@ html:not([data-if-a11y-contrast]) .if-v2-claim-stage[data-claim-status] .if-v2-c
 /* V11.13 — compact authenticated mobile header; preferences live in Settings.
    V11.11 is the baseline. Desktop and pre-login controls are unchanged. */
 @media (max-width: 767px) {
-  /* PageShell's direct generic button is ThemeSwitch. SidebarTrigger has its
-     own data-slot; AccountMenu is a separate plain button with its own class. */
-  .if-v11-header>div>.if-language-trigger,
-  .if-v11-header>div>button[data-slot='button'] { display:none!important; }
+  /* V11.14: dedicated preference selectors, independent of Radix data-slot. */
+  .if-v11-header .if-language-trigger,
+  .if-v11-header .if-theme-switch-trigger { display:none!important; }
   .if-v11-header>div {
     justify-content:flex-start;
     gap:clamp(4px,1.2vw,9px)!important;
@@ -647,3 +646,48 @@ html:not([data-if-a11y-contrast]) .if-v2-claim-stage[data-claim-status] .if-v2-c
 }
 /* Native preference dropdowns remain usable on touch screens. */
 .if-v11-page[data-v11-page='settings'] .if-field select {min-height:44px;max-width:100%;}
+
+/* V11.14 — four-column compact workspace header. Only five visible controls:
+   menu, brand, search, notifications and account. Desktop and auth untouched. */
+@media (max-width: 767px) {
+  .if-v11-header .if-theme-switch-trigger,
+  .if-v11-header .if-language-trigger { display:none!important; }
+  .if-v11-header>div {
+    display:grid!important;
+    grid-template-columns:44px minmax(0,max-content) minmax(92px,1fr) 44px;
+    grid-template-rows:44px;
+    align-content:center; align-items:center; justify-content:stretch;
+    gap:4px!important;
+    padding-block:0!important;
+    padding-inline-start:max(5px,env(safe-area-inset-left,0px))!important;
+    padding-inline-end:max(5px,env(safe-area-inset-right,0px))!important;
+    height:68px!important; min-height:68px;
+  }
+  .if-v11-header>div>[data-slot='sidebar-trigger'] {grid-column:1;grid-row:1;}
+  .if-v11-header>div>.if-v11-brand {
+    grid-column:2;grid-row:1;max-width:none;min-width:0;gap:4px;justify-content:flex-start;
+  }
+  .if-v11-header>div>.if-v11-brand strong {display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+  .if-v11-header>div>.if-ex-header-tools {
+    grid-column:3;grid-row:1;display:flex!important;min-width:0;width:100%;
+    gap:4px!important;margin:0!important;align-items:center;justify-content:flex-end;
+  }
+  .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger {
+    display:inline-flex!important;flex-direction:row;flex:1 1 0;min-width:44px;
+    width:0;max-width:180px;height:44px;min-height:44px;max-height:44px;
+    gap:5px;padding:0 7px!important;align-items:center;justify-content:flex-start;
+  }
+  .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger>span {
+    display:block!important;flex:1 1 auto;min-width:0;text-align:start;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  }
+  .if-v11-header .if-ex-header-tools>button.if-ex-bell {
+    flex:0 0 44px;min-width:44px;max-width:44px;width:44px;
+  }
+  .if-v11-header>div>.if-profile-trigger {grid-column:4;grid-row:1;}
+}
+@media (max-width: 339px) {
+  .if-v11-header>div {gap:3px!important;grid-template-columns:44px minmax(0,max-content) minmax(91px,1fr) 44px;}
+  .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger {padding:0 4px!important;gap:3px;justify-content:center;}
+  .if-v11-header .if-ex-header-tools>button.if-ex-search-trigger>span {display:none!important;}
+}
