@@ -1,0 +1,9 @@
+/* Auth only: existing hero, branding, workspace header and theme tokens remain intact. */
+.if-account-card .if-auth-form-content { gap: 18px; }
+.if-account-card .if-auth-form-content h1 { letter-spacing: -.035em; }
+.if-account-card .if-auth-code input { text-align: center; font-variant-numeric: tabular-nums; letter-spacing: .24em; font-size: 20px; }
+.if-account-card .if-auth-link { min-height: 44px; padding: 4px 0; }
+.if-account-card .if-auth-input button { min-width: 44px; min-height: 44px; }
+.if-account-card button:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.if-account-card .if-auth-primary { white-space: normal; min-width: 0; height: auto; }
+@media(max-width: 380px) { .if-account-card .if-auth-form-content { gap: 14px; } .if-account-card .if-auth-code input { letter-spacing: .15em; } }

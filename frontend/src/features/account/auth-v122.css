@@ -1,0 +1,53 @@
+/* V12.2 Premium A — authentication only. No image replacements or workspace changes. */
+.if-auth-v122 .if-auth-mobile-top,.if-auth-v122 .if-auth-mobile-oauth,.if-auth-v122 .if-auth-a11y-slot{display:none}
+.if-auth-v122 .if-auth-desktop-oauth{display:grid;gap:18px}
+/* Hide outgoing copy immediately; allow only the photographs to crossfade. */
+.if-auth-v122 .if-photo-banner--login .if-photo-slide:not([data-active=true]) .if-photo-content{visibility:hidden;opacity:0;animation:none}
+.if-auth-v122 .if-photo-banner--login .if-photo-slide[data-active=true] .if-photo-content{visibility:visible}
+@media(max-width:850px){
+  .if-account-screen.if-auth-v122{display:flex;flex-direction:column;min-width:0;min-height:100svh}
+  .if-auth-v122 .if-auth-mobile-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:var(--background);border-bottom:1px solid var(--border);min-width:0}
+  .if-auth-v122 .if-auth-mobile-top .if-auth-brand{min-width:0;gap:8px;font-size:21px}
+  .if-auth-v122 .if-auth-mobile-top .if-auth-brand img{width:40px;height:40px;border-radius:11px}
+  .if-auth-v122 .if-auth-mobile-top .if-auth-wordmark{color:#304b81}
+  .if-auth-v122 .if-auth-mobile-top .if-brand-flow{color:#087e9e}
+  .dark .if-auth-v122 .if-auth-mobile-top .if-auth-wordmark{color:#e9eff8}
+  .dark .if-auth-v122 .if-auth-mobile-top .if-brand-flow{color:#22d3ee}
+  .if-auth-v122 .if-auth-controls{display:flex;align-items:center;gap:5px;flex:none}
+  .if-auth-v122 .if-auth-controls button{min-height:44px;min-width:44px}
+  .if-auth-v122 .if-auth-main>header{display:none}
+  .if-auth-v122 .if-auth-hero.if-auth-photo-hero{height:auto;min-height:0;position:relative;flex:none}
+  .if-auth-v122 .if-auth-photo-hero .if-photo-banner--login{height:196px;min-height:196px;border-radius:0;box-shadow:none}
+  .if-auth-v122 .if-auth-photo-hero .if-photo-slide{padding:14px 20px 47px;align-items:center}
+  .if-auth-v122 .if-photo-banner--login .if-photo-content{max-width:100%}
+  .if-auth-v122 .if-photo-banner--login .if-photo-eyebrow{font-size:10px;margin-bottom:8px;line-height:1.25;letter-spacing:.07em}
+  .if-auth-v122 .if-auth-photo-hero .if-photo-content h2{font-size:clamp(23px,6vw,32px);line-height:1.12;margin:0;max-width:20em;text-wrap:balance}
+  .if-auth-v122 .if-auth-photo-hero .if-photo-content p{display:none}
+  .if-auth-v122 .if-photo-banner--login .if-photo-dots{inset:auto;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:0}
+  .if-auth-v122 .if-photo-banner--login .if-photo-dots button{min-width:44px;min-height:44px}
+  .if-auth-v122 .if-auth-main{width:100%;padding:14px 16px 20px;gap:16px;flex:1;justify-content:flex-start}
+  .if-auth-v122 .if-account-card{padding:20px;border-radius:20px;min-width:0;box-sizing:border-box}
+  .if-auth-v122 .if-auth-form-content{gap:14px;min-width:0}
+  .if-auth-v122 .if-auth-form-content h1{font-size:clamp(25px,6vw,30px)}
+  .if-auth-v122 .if-auth-mobile-oauth{display:grid;gap:12px;min-width:0}
+  .if-auth-v122 .if-auth-desktop-oauth{display:none}
+  .if-auth-v122 .if-auth-google{white-space:normal;height:auto;min-height:48px}
+  .if-auth-v122 .if-account-card form{gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+  .if-auth-v122 .if-auth-input{min-width:0}
+  .if-auth-v122 .if-turnstile-host{justify-items:center}
+  .if-auth-v122 .if-auth-legal-footer{display:flex;align-items:center;gap:12px;text-align:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .if-auth-v122 .if-auth-a11y-slot{display:grid;place-items:center;width:46px;min-height:46px;flex:none}
+  .if-auth-v122 .if-auth-legal-footer>div:last-child{flex:1;min-width:0}
+  /* Let large-text accessibility preferences expand the banner rather than clip it. */
+  html[data-if-a11y-text] .if-auth-v122 .if-auth-photo-hero .if-photo-banner--login{height:auto;min-height:196px}
+  html[data-if-a11y-text] .if-auth-v122 .if-auth-mobile-top{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  /* 360 - 2*12 (outer) - 2*16 (card padding) - 2 (border) = 302 CSS px. */
+  .if-auth-v122 .if-auth-main{padding-inline:12px}
+  .if-auth-v122 .if-account-card{padding:16px}
+  .if-auth-v122 .if-auth-mobile-top{padding-inline:12px}
+  .if-auth-v122 .if-auth-mobile-top .if-auth-brand{font-size:19px}
+  .if-auth-v122 .if-auth-mobile-top .if-auth-brand img{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.if-auth-v122 .if-photo-banner--login *{animation:none!important;transition:none!important}}

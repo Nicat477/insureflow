@@ -53,6 +53,13 @@ export function TurnstileChallenge({ siteKey, onToken, busy }: { siteKey: string
     return () => { observer?.disconnect(); window.removeEventListener('resize', measure) }
   }, [])
   const [status, setStatus] = useState<'wait' | 'success' | 'error'>('wait')
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    setSlow(false)
+    if (status !== 'wait') return
+    const timer = window.setTimeout(() => setSlow(true), 15000)
+    return () => window.clearTimeout(timer)
+  }, [status, attempt, siteKey, language, resolvedTheme, compact])
   useEffect(() => {
     let active = true
     let api: API | undefined
@@ -66,18 +73,18 @@ export function TurnstileChallenge({ siteKey, onToken, busy }: { siteKey: string
       id = api.render(host.current, {
         sitekey: siteKey, theme: resolvedTheme, size: compact ? 'compact' : 'flexible',
         language: language === 'az' ? 'auto' : language,
-        retry: 'never', 'refresh-expired': 'never', 'refresh-timeout': 'never',
+        retry: 'auto', 'retry-interval': 8000, 'refresh-expired': 'auto', 'refresh-timeout': 'auto',
         'response-field': false,
         callback: (token: string) => { if (active) { onToken(token); setStatus('success') } },
         'error-callback': fail, 'expired-callback': fail, 'timeout-callback': fail, 'unsupported-callback': fail,
       })
     }).catch(fail)
-    return () => { active = false; onToken(null); if (api && id !== undefined) api.remove(id) }
+    return () => { active = false; onToken(null); if (api && id !== undefined) { try { api.remove(id) } catch { /* widget already removed */ } } }
   }, [siteKey, resolvedTheme, language, attempt, compact, onToken])
   return <div className="if-turnstile" role="group" aria-label={w.label}>
     <div ref={host} className="if-turnstile-host" />
     <p role="status" aria-live="polite">{w[status]}</p>
-    {status === 'error' && <button type="button" className="if-auth-link" disabled={busy} onClick={() => setAttempt(x => x + 1)}>{w.retry}</button>}
+    {(status === 'error' || slow) && <button type="button" className="if-auth-link" disabled={busy} onClick={() => setAttempt(x => x + 1)}>{w.retry}</button>}
     <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">{w.privacy}</a>
   </div>
 }

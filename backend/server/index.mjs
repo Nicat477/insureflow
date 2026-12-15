@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { hosting } from './hosting.mjs';
+import { handleFeedback } from './feedback-route.mjs';
 import { readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { engine, DomainError } from './integrations.mjs';
@@ -141,6 +142,8 @@ const server = http.createServer(async (req, res) => {
     }
     if (path !== '/api' && !path.startsWith('/api/')) { void web.serve(req, res, path); return; }
   }
+  // InsureFlow V12.3: feedback, verified account only, independent of workspace transactions.
+  if (path === '/api/feedback') return handleFeedback({req,res,send,storage,userId,allowedOrigins});
   // InsureFlow Copilot V8: shared limits and privacy-preserving metrics.
   if (isCopilotRoute(path)) {
     if (!accounts || !userId || !storage) return send(res, 401, { message: 'Sign in to access Copilot.' });

@@ -39,3 +39,10 @@ html[data-if-a11y-motion] .if-cinema-auto-photo{animation:none!important}
 @container(max-width:700px){.if-cinema-v3 .if-cinema-hero{padding-bottom:88px}}
 
 @media(prefers-reduced-motion:reduce){.if-cinema-v3 *{animation:none!important;transition:none!important}}
+
+.if-cinema-auto-toggle:not(:focus-visible) {
+  display: none;
+}
+.if-cinema-auto-toggle {
+  display: none !important;
+}

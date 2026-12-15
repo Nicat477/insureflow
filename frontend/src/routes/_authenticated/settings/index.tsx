@@ -1,3 +1,4 @@
+import { AccountSecurity } from '@/features/account/AccountSecurity'
 import { useLocale } from '@/i18n/locale'
 import { createFileRoute } from '@tanstack/react-router'
 import { PageShell } from '@/features/insurance/PageShell'
@@ -46,6 +47,7 @@ function DemoSettings() {
           </select>
         </Field>
       </Panel>
+      <AccountSecurity />
       <Panel title="About this workspace">
         <p className="if-muted">{t("InsureFlow provides a unified workspace for managing insurance operations, customer records, policies, claims and integrated services in a simulated environment.")}</p>
       </Panel>
