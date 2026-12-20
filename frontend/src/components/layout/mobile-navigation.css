@@ -122,3 +122,9 @@
     transform-origin: center;
   }
 }
+/* V12.4.2 — Mobile brand spacing */
+@media (max-width: 767px) {
+  .if-v11-header > div > .if-v11-brand {
+    translate: 4px 0;
+  }
+}
