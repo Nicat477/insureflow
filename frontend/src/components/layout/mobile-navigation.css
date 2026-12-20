@@ -115,3 +115,10 @@
     translate: 2px 0;
   }
 }
+/* V12.4.2 — Mobile logo refinement */
+@media (max-width: 767px) {
+  .if-v11-header .if-v11-brand img {
+    transform: scale(1.08);
+    transform-origin: center;
+  }
+}
