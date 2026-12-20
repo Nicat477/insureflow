@@ -108,3 +108,10 @@
 @media(max-width:767px){
   html[data-if-a11y-motion] .if-mobile-nav,html[data-if-a11y-motion] .if-mobile-nav[data-hidden=true],html[data-if-a11y-motion] body:has(.if-mobile-nav) .if-a11y-launch,html[data-if-a11y-motion] body:has(.if-mobile-nav) .if-floating-copilot{transition:none!important;}
 }
+
+/* V12.4.1: tiny inset for the existing mobile app launcher only. */
+@media (max-width: 767px) {
+  .if-v11-header > div > [data-slot="sidebar-trigger"] {
+    translate: 2px 0;
+  }
+}
