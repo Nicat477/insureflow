@@ -29,3 +29,54 @@
 @media(prefers-reduced-motion:reduce){.if-v127-detail-panel,.if-v127-table :is(button,summary){animation:none!important;transition:none!important}}
 
 .if-v127-row-check{display:flex;gap:9px;align-items:center;min-width:0}.if-v127-row-check input,.if-v127-table-controls input[type=checkbox]{flex:none;accent-color:var(--primary);width:16px;height:16px}
+
+/* V12.8 Mobile UI Fix — desktop detail drawer and all other dialogs unchanged. */
+.if-v128-detail-heading{display:contents}
+.if-v128-detail-heading .if-v128-detail-mobile-close{display:none}
+@media(max-width:767px){
+  /* Override the shared centred Radix dialog utilities only for record details. */
+  [data-slot="dialog-content"].if-v127-detail-panel{
+    position:fixed!important;inset:0!important;margin:0!important;
+    --tw-translate-x:0px;--tw-translate-y:0px;translate:none!important;transform:none!important;scale:none!important;
+    box-sizing:border-box;width:100%!important;min-width:0;max-width:100%!important;
+    height:100vh;height:100dvh;max-height:100dvh!important;min-height:0;
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;
+    border:0;border-radius:0;padding:0;background:var(--background);color:var(--foreground);
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;animation:none!important;z-index:10002;
+    padding-bottom:max(16px,env(safe-area-inset-bottom,0px));
+  }
+  [data-slot="dialog-overlay"]:has(+ [data-slot="dialog-content"].if-v127-detail-panel[data-state="open"]){z-index:10001}
+  .if-v127-detail-panel .if-v128-detail-heading{
+    display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:6px 12px;
+    position:sticky;top:0;z-index:1;flex:none;
+    padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));
+    background:var(--background);border-bottom:1px solid var(--border);
+  }
+  .if-v128-detail-heading [data-slot="dialog-title"]{grid-column:1;grid-row:1;overflow-wrap:anywhere;line-height:1.35}
+  .if-v128-detail-heading [data-slot="dialog-description"]{grid-column:1;grid-row:2;overflow-wrap:anywhere}
+  .if-v127-detail-panel .if-v128-detail-mobile-close{display:inline-flex;grid-column:2;grid-row:1/span 2;width:44px;height:44px;justify-self:end;align-self:center}
+  .if-v127-detail-panel dl{flex:none;min-width:0;margin:0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+  .if-v127-detail-panel dl>div{min-width:0;padding-block:14px}
+  .if-v127-detail-panel dd{min-width:0;overflow-wrap:anywhere}
+  .if-v127-detail-panel>button{flex:none;min-height:44px;margin:16px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+
+  /* Balanced vertical inset; retain horizontal scroll for long translated labels. */
+  .if-v11-page nav.if-tabs{
+    box-sizing:border-box;display:flex;align-items:center;flex-wrap:nowrap;
+    padding:9px 7px;gap:5px;min-height:62px;overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;
+  }
+  .if-v11-page nav.if-tabs::-webkit-scrollbar{display:none}
+  .if-v11-page nav.if-tabs>.if-tab{
+    box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    flex:1 0 auto;min-height:44px;padding:9px 10px;margin:0;line-height:1.25;white-space:nowrap;
+  }
+  /* Keep the guide precisely centred; group both actions below the section title. */
+  .if-v11-page .if-ex-quick>.if-ex-section-heading{
+    display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:8px;margin-bottom:14px;
+  }
+  .if-v11-page .if-ex-quick>.if-ex-section-heading>h2{justify-self:start;margin:0}
+  .if-v11-page .if-ex-quick>.if-ex-section-heading>:is(button,a).if-ex-secondary{
+    justify-self:center;margin:0;min-height:44px;max-width:100%;white-space:normal;
+  }
+}

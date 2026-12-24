@@ -128,3 +128,11 @@
     translate: 4px 0;
   }
 }
+
+/* V12.8: exactly one measured reserve while the bottom nav is visible. */
+@media(max-width:767px){
+  body:has(.if-mobile-nav) .if-mobile-workspace:has(> .if-workspace-footer.if-corporate-footer-v4){padding-bottom:0}
+  body:has(.if-mobile-nav[data-hidden="false"]) .if-mobile-workspace:has(> .if-workspace-footer.if-corporate-footer-v4){
+    padding-bottom:var(--if-v124-nav-height,calc(75px + env(safe-area-inset-bottom,0px)));
+  }
+}

@@ -78,7 +78,8 @@ export function MobileNavigation() {
         frame = 0
         const current = pendingTarget
         if (!current) return
-        const y = Math.max(0, Math.min(current.scrollTop, Math.max(0, current.scrollHeight - current.clientHeight)))
+        const maxScroll = Math.max(0, current.scrollHeight - current.clientHeight)
+        const y = Math.max(0, Math.min(current.scrollTop, maxScroll))
         if (lastTarget.current !== current) {
           lastTarget.current = current
           scroll.current = initialScrollState(y)
@@ -86,6 +87,12 @@ export function MobileNavigation() {
         }
         if (openMobile || moreOpen || nav.current?.querySelector(':focus-visible')) {
           reveal()
+          return
+        }
+        // Removing the hidden navigation's reserved space can clamp scrollTop at
+        // the page end. This is a layout adjustment, not an upward user gesture.
+        if (scroll.current.hidden && maxScroll > 12 && scroll.current.last > maxScroll && y >= maxScroll - 1) {
+          scroll.current = { ...initialScrollState(y), hidden: true }
           return
         }
         scroll.current = nextScrollState(scroll.current, y)

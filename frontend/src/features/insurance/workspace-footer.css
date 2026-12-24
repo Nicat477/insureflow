@@ -120,3 +120,12 @@
 /* V12.7.4: matching legal-link typography and readable support CTA icon. */
 .if-workspace-footer .if-footer-legal :is(a,button:not(.if-footer-top)){font-weight:400}
 body:has(.if-v11-header) .if-corporate-footer-v4 .if-footer-help .if-footer-help-action > svg{color:inherit}
+
+/* V12.8 mobile footer: bottom navigation clearance belongs to the workspace only. */
+@media(max-width:767px){
+  .if-mobile-workspace:has(> .if-workspace-footer.if-corporate-footer-v4){min-height:100dvh}
+  .if-workspace-footer.if-corporate-footer-v4{padding-block-end:0}
+  /* Keep the last footer control away from the two floating corner launchers. */
+  .if-corporate-footer-v4 .if-footer-legal{row-gap:10px}
+  .if-corporate-footer-v4 .if-footer-legal>.if-footer-top{flex:0 0 44px;width:44px;height:44px;margin-inline:calc((100% - 44px)/2)}
+}
