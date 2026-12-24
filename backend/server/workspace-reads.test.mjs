@@ -38,3 +38,22 @@ test('integration health requires no database snapshot; Emlax overview remains a
   const failed = await readWorkspaceEndpoint('/api/integrations', a, {accountRead: async () => s}, {properties: async () => { throw Error('down'); }});
   assert.equal(failed.emlaxError, 'Emlax mock is unavailable.');
 });
+
+ test('V12.9a payment history uses only the verified account snapshot and no mock/transaction', async () => {
+  const one = snapshot('A'), two = snapshot('B');
+  one.finance = [{id:'P1',reference:'A1',amountMinor:200,currency:'AZN',externalId:'hidden'}, {id:'P2',reference:'unknown',amountMinor:50,currency:'AZN'}];
+  two.finance = [{id:'P3',reference:'B1',amountMinor:400,currency:'AZN'}];
+  one.db.applications = [{id:'A1',payment:'Matched',customer:'private'}];
+  two.db.applications = [{id:'B1',payment:'Needs review'}];
+  const rows = new Map([[a,one],[b,two]]); let calls = 0;
+  const store = { accountRead: async id => { calls++; return rows.get(id); }, accountTransaction: async () => {throw Error('Unexpected transaction');} };
+  const external = new Proxy({}, {get(){throw Error('Unexpected mock request');}});
+  const route = '/api/integrations/payment-history';
+  assert.equal(isWorkspaceRead('GET',route),true);
+  assert.equal(isWorkspaceRead('POST',route),false);
+  const [x,y] = await Promise.all([readWorkspaceEndpoint(route,a,store,external),readWorkspaceEndpoint(route,b,store,external)]);
+  assert.deepEqual(x,[{id:'P1',reference:'A1',amountMinor:200,currency:'AZN',match:'Matched'}, {id:'P2',reference:'unknown',amountMinor:50,currency:'AZN',match:'Unmatched'}]);
+  assert.deepEqual(y,[{id:'P3',reference:'B1',amountMinor:400,currency:'AZN',match:'Needs review'}]);
+  assert.equal(calls,2);
+  assert.deepEqual(await readWorkspaceEndpoint(route,a,{accountRead:async()=>snapshot('empty')},external),[]);
+ });

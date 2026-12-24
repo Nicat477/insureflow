@@ -3,6 +3,20 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
 
 const types = { '.webmanifest': 'application/manifest+json', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.map': 'application/json' };
+// Select a supported encoding without treating q=0 as consent. Explicit values
+// take precedence over wildcard. Ties favor Brotli; identity remains the fallback.
+export function acceptedEncodings(header = '') {
+  const values = new Map();
+  for (const item of String(header).split(',')) {
+    const [name, ...params] = item.trim().toLowerCase().split(';');
+    if (!name) continue;
+    const q = params.map(p => p.trim()).find(p => p.startsWith('q='));
+    const quality = q === undefined ? 1 : Number(q.slice(2));
+    values.set(name.trim(), Number.isFinite(quality) && quality >= 0 && quality <= 1 ? quality : 0);
+  }
+  const score = name => values.get(name) ?? values.get('*') ?? 0;
+  return ['br', 'gzip'].filter(name => score(name) > 0).sort((a,b) => score(b) - score(a));
+}
 const digest = (s) => createHash('sha256').update(s).digest();
 export function hosting({ directory, password }) {
   if (!directory || !password || password.length < 12) throw new Error('Hosted demo requires STATIC_DIR and DEMO_PASSWORD (at least 12 characters).');
@@ -28,11 +42,21 @@ export function hosting({ directory, password }) {
         if (extname(decoded) || decoded.startsWith('/assets/')) { res.writeHead(404); res.end(); return; }
         file = resolve(root, 'index.html');
       }
-      const data = await readFile(file);
+      // Build-time compressed representations are negotiated only for immutable JS/CSS.
+      // A missing sidecar safely falls back to the original file.
+      const compressible = found && /^\/assets\/[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8,}\.(?:js|css)$/.test(decoded);
+      let encoding, data;
+      if (compressible) {
+        for (const candidate of acceptedEncodings(req.headers['accept-encoding'])) {
+          const sidecar = file + (candidate === 'br' ? '.br' : '.gz');
+          try { data = await readFile(sidecar); encoding = candidate; break; } catch { /* original remains available */ }
+        }
+      }
+      if (!data) data = await readFile(file);
       // V12.9: cache only content-hashed Vite bundles and versioned public art.
       // HTML, account/API data, mutable images and other files keep no-store.
       const immutable = found && (/^\/assets\/[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8,}\.(?:js|css|png|jpe?g|webp|svg|woff2?)$/.test(decoded) || /^\/v129-art\/(?:premium-baku-skyline|premium-living-room|banners-dashboard-motor|premium-lounge|travel)-(?:640|960|1280|1600|1920)\.webp$/.test(decoded));
-      res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': immutable ? 'private, max-age=31536000, immutable' : 'private, no-store', 'X-Content-Type-Options': 'nosniff' });
+      res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': immutable ? 'private, max-age=31536000, immutable' : 'private, no-store', 'X-Content-Type-Options': 'nosniff', ...(compressible ? { Vary: 'Accept-Encoding' } : {}), ...(encoding ? { 'Content-Encoding': encoding } : {}) });
       res.end(req.method === 'HEAD' ? undefined : data);
     } catch { res.writeHead(404); res.end(); }
   }

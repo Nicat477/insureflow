@@ -812,8 +812,7 @@ export function Claims() {
 }
 export function Payments() {
   const { t, money } = useLocale()
-  const q = useData('payments', integrations.payments),
-    a = useData('integrations', integrations.load)
+  const q = useData('paymentHistory', integrations.paymentHistory)
   return (
     <>
       <Heading
@@ -830,14 +829,11 @@ export function Payments() {
         description="Fictional transactions generated through insurance applications."
       >
         <QueryState
-          loading={q.isPending || a.isPending}
-          error={q.error || a.error}
-          retry={() => {
-            void q.refetch()
-            void a.refetch()
-          }}
+          loading={q.isPending}
+          error={q.error}
+          retry={() => void q.refetch()}
         />
-        {q.data && a.data && (
+        {q.data && (
           <Table
             headers={[
               'Payment',
@@ -853,12 +849,7 @@ export function Payments() {
                 p.reference,
                 money(p.amountMinor / 100),
                 p.currency,
-                <Status
-                  value={
-                    a.data?.applications.find((x) => x.id === p.reference)
-                      ?.payment ?? 'Unmatched'
-                  }
-                />,
+                <Status value={p.match} />,
               ],
             }))}
             empty="No payments yet. Generate a demo payment from an application."

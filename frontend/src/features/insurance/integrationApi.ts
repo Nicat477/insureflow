@@ -40,6 +40,7 @@ export interface Payment {
   amountMinor: number
   currency: string
 }
+export type PaymentHistoryRow = Payment & { match: Application['payment'] }
 export interface Deal {
   id: string
   applicationId: string
@@ -60,6 +61,7 @@ export const integrations = {
       '/integrations/status',
     ),
   payments: () => request<Payment[]>('/integrations/payments'),
+  paymentHistory: () => request<PaymentHistoryRow[]>('/integrations/payment-history'),
   deals: () => request<Deal[]>('/integrations/deals'),
   create: (id: string, key: string) =>
     request<Application>('/integrations/applications', {

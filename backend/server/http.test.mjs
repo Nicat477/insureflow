@@ -158,6 +158,10 @@ test(
       assert.equal((await req('/policies')).length, 7);
       assert.equal((await req('/integrations/deals')).length, 1);
       assert.equal((await req('/integrations/payments')).length, 1);
+      const history = await req('/integrations/payment-history');
+      assert.equal(history.length, 1);
+      assert.equal(history[0].reference, (await req('/integrations/payments'))[0].reference);
+      assert.equal(history[0].match, 'Matched');
       assert.ok((await req('/customers')).some((c) => c.id === customer.id));
       assert.ok(
         (await req('/claims')).some(

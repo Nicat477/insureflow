@@ -18,7 +18,7 @@ import { createDocumentMemory, validHistory, validKnowledgeHistory } from './cop
 const documentMemory = createDocumentMemory();
 import { createCopilotGuard, isCopilotRoute, readCopilotBody } from './copilot-guard.mjs';
 const copilotGuard = createCopilotGuard();
-import { isWorkspaceRead, readWorkspaceEndpoint, workspaceCustomers } from './workspace-reads.mjs';
+import { isWorkspaceRead, readWorkspaceEndpoint, workspaceCustomers, paymentHistory } from './workspace-reads.mjs';
 const accounts = authConfig();
 // InsureFlow PostgreSQL storage v1
 const mode = storageMode();
@@ -257,6 +257,9 @@ async function handle(req, res, path) {
           finance: health[2],
         });
       }
+      // Local demo without an account store retains its original finance mock.
+      if (req.method === 'GET' && path === '/api/integrations/payment-history')
+        return send(res, 200, paymentHistory(await external.payments(), db.applications || []));
       if (req.method === 'GET' && path === '/api/integrations/payments')
         return send(res, 200, await external.payments());
       if (req.method === 'GET' && path === '/api/integrations/deals')

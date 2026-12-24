@@ -235,7 +235,8 @@ export function AccountGate({children}:{children:ReactNode}) {
     if(path==='/'&&to&&to!=='/')void navigate({to,replace:true})
   },[view,path,navigate])
   if(view==='error')return <AccountLayout><div className="if-auth-feedback is-error" role="alert"><AlertCircle size={19}/>{t('failure')}</div><Button onClick={()=>{setFailed(false);setAttempt(x=>x+1)}}>{t('retry')}</Button></AccountLayout>
-  if(view==='loading')return <AccountLayout><div className="if-auth-loading" role="status"><LoaderCircle className="if-auth-spin" size={30}/>{t('waiting')}</div></AccountLayout>
+  // V12.9a: do not start login-carousel downloads while the session is still being resolved.
+  if(view==='loading')return <div className="if-auth-loading min-h-svh" role="status"><LoaderCircle className="if-auth-spin" size={30}/>{t('waiting')}</div>
   if(view==='guest')return <Suspense fallback={<div className="if-auth-loading min-h-svh" role="status"><LoaderCircle className="if-auth-spin" size={30}/>{t('waiting')}</div>}><GuestWorkspace onAuth={m=>{setAuthRequested(true);setMode(m);window.scrollTo(0,0)}}/></Suspense>
   if(client&&view==='auth')return <AccountForm key={session?.user.id??(sessionEnded?'session-ended':'anonymous')} client={client} mode={mode==='reset'&&!session?'login':mode} setMode={setMode} initialError={sessionEnded?'sessionEnded':initialError} initialEmail={initialEmail} recoveryUserId={recoveryUserId} onReset={()=>{setRecoveryUserId(null);setMode('login')}}/>
   if(view!=='workspace'||!client||!session)return null

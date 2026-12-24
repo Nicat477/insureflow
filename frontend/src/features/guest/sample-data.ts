@@ -1,5 +1,5 @@
 import type { Customer, Claim, Policy } from '@/features/insurance/types'
-import type { IntegrationData, Payment, Deal } from '@/features/insurance/integrationApi'
+import type { IntegrationData, Payment, PaymentHistoryRow, Deal } from '@/features/insurance/integrationApi'
 // Synthetic fixtures created for this preview. Never sourced from workspace records.
 const stamp = (offset: number) => new Date(Date.now() + offset * 86400000).toISOString()
 const customers: Customer[] = [
@@ -32,7 +32,8 @@ const integrations: IntegrationData = {
 }
 const payments: Payment[]=[{id:'GUEST-PAY-01',reference:'GUEST-APP-02',amountMinor:90000,currency:'AZN'}]
 const deals: Deal[]=[{id:'GUEST-CRM-02',applicationId:'GUEST-APP-02',customer:customers[0].name,unit:'Sample Residence / D-04',premiumMinor:90000}]
-const samples = {customers,policies,claims,integrations,payments,deals,health:{emlax:true,bitrix24:true,finance:true}}
+const paymentHistory: PaymentHistoryRow[] = payments.map(p => ({ ...p, match: integrations.applications.find(a => a.id === p.reference)?.payment ?? 'Unmatched' }))
+const samples = {customers,policies,claims,integrations,payments,paymentHistory,deals,health:{emlax:true,bitrix24:true,finance:true}}
 export function readSample<T>(key:string):T {
  // Unknown keys must fail closed, not fall back to a network request.
  if(!Object.prototype.hasOwnProperty.call(samples,key))throw new Error('Preview unavailable')
