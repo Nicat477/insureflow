@@ -1,12 +1,14 @@
+import { previewRead, previewAction, previewQueryKey } from '@/features/guest/preview-boundary'
+import { useGuestPreview, SampleDataLabel } from '@/features/guest/GuestPreviewProvider'
+import { readSample } from '@/features/guest/sample-data'
 import { workspaceQueryOptions } from './query-options'
 import { RedesignTilesV11 } from './RedesignTilesV11'
 import { PanoramaV2 } from './PanoramaV2'
-import { useLocale, currentText } from '@/i18n/locale'
+import { useLocale, currentText, currentError } from '@/i18n/locale'
 import { toast } from 'sonner'
 import type { ReactNode } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { Button } from '@/components/ui/button'
-import { RefreshCw } from 'lucide-react'
+import { EmptyState, QueryErrorState, WorkspaceSkeleton } from './FrontendStates'
 export function Heading({
   title,
   description,
@@ -17,13 +19,14 @@ export function Heading({
   action?: ReactNode
 }) {
   const { t } = useLocale()
+  const guest = useGuestPreview()
   return (
     <>
       {title === 'Dashboard' && <PanoramaV2 afterHero={<RedesignTilesV11 />} />}
       <header className="if-heading">
       <div>
         <p className="if-eyebrow">{t("INSUREFLOW / OPERATIONS")}</p>
-        <h1>{t(title)}</h1>
+        {guest && title === 'Dashboard' ? <h1 className="if-sample-data-heading"><span>{t(title)}</span><SampleDataLabel /></h1> : <h1>{t(title)}</h1>}
         <p>{t(description)}</p>
       </div>
       {action}
@@ -35,15 +38,18 @@ export function Panel({
   title,
   description,
   children,
+  sampleData = false,
 }: {
   title: string
   description?: string
   children: ReactNode
+  sampleData?: boolean
 }) {
   const { t } = useLocale()
+  const guest = useGuestPreview()
   return (
     <section className="if-panel">
-      <h2>{t(title)}</h2>
+      {guest && sampleData ? <h2 className="if-sample-data-heading"><span>{t(title)}</span><SampleDataLabel /></h2> : <h2>{t(title)}</h2>}
       {description && <p className="if-muted mb-4">{t(description)}</p>}
       {children}
     </section>
@@ -105,7 +111,7 @@ export function Table({
       </table>
     </div>
   ) : (
-    <p className="if-empty">{t(empty)}</p>
+    <EmptyState message={t(empty)}/>
   )
 }
 export function Field({
@@ -142,22 +148,16 @@ export function QueryState({
   error: unknown
   retry: () => void
 }) {
-  const { t } = useLocale()
-  return loading ? (
-    <div className="if-v6-skeleton" role="status" aria-label={t('Loading records…')}><span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" /><p className="sr-only">{t('Loading records…')}</p></div>
-  ) : error ? (
-    <div className="if-panel">
-      <ErrorMessage error={error} />
-      <Button variant="outline" onClick={retry}>
-        <RefreshCw />{t("Retry")}</Button>
-    </div>
-  ) : null
+  const { errorText } = useLocale()
+  return loading ? <WorkspaceSkeleton/> : error ? <QueryErrorState message={errorText(error instanceof Error?error.message:'Something went wrong. Please retry.')} retry={retry}/> : null
 }
 export function useData<T>(key: string, fn: () => Promise<T>) {
-  return useQuery({
-    queryKey: ['insurance', key],
-    queryFn: fn,
+  const guest = useGuestPreview()
+  return useQuery<T>({
+    queryKey: previewQueryKey(!!guest, key),
+    queryFn: previewRead(!!guest, fn, () => readSample<T>(key)),
     ...workspaceQueryOptions,
+    ...(guest ? { initialData: () => readSample<T>(key), staleTime: Infinity, gcTime: 0, networkMode: 'always' as const } : {}),
   })
 }
 // Report business outcomes, not just an HTTP 200 response.
@@ -195,15 +195,24 @@ function notifyOutcome(result: unknown, variables: unknown, message: string) {
     default: success(message)
   }
 }
-export function useAction<T, V>(fn: (value: V) => Promise<T>, message = 'Operation completed successfully.', affectedKeys?: readonly string[]) {
+export function useAction<T, V>(fn: (value: V) => Promise<T>, message = 'Operation completed successfully.', affectedKeys?: readonly string[], guestFn?: (value: V) => Promise<T>) {
   const qc = useQueryClient()
-  return useMutation({
-    mutationFn: fn,
+  const guest = useGuestPreview()
+  const mutation = useMutation<T, Error, V>({
+    mutationFn: previewAction(!!guest, fn, guestFn),
+    ...(guest ? { networkMode: 'always' as const } : {}),
+    onError: (error:Error) => { toast.error(currentError(error.message)) },
     onSuccess: (data, variables) => {
       notifyOutcome(data, variables, message)
+      if (guest) return
       // Quote estimates do not change workspace data. Writes refresh only affected records.
       if (affectedKeys) return Promise.all(affectedKeys.map(key => qc.invalidateQueries({ queryKey: ['insurance', key], exact: true })))
       return qc.invalidateQueries({ queryKey: ['insurance'] })
     },
   })
+  if (!guest || guestFn) return mutation
+  // No real mutation, success callback, cache invalidation or private API in preview.
+  const mutate: typeof mutation.mutate = () => guest.requestAuth()
+  const mutateAsync: typeof mutation.mutateAsync = async () => { guest.requestAuth(); throw new Error('Authentication required') }
+  return { ...mutation, mutate, mutateAsync }
 }

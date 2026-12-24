@@ -7,6 +7,9 @@ export function Toaster({ ...props }: ToasterProps) {
   return (
     <Sonner
       theme={theme as ToasterProps['theme']}
+      richColors
+      closeButton
+      visibleToasts={3}
       className='toaster group [&_div[data-content]]:w-full'
       style={
         {

@@ -11,9 +11,10 @@ import { FloatingCopilot } from '@/features/copilot/FloatingCopilot'
 
 type AuthenticatedLayoutProps = {
   children?: React.ReactNode
+  guestAssistant?: React.ReactNode
 }
 
-export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
+export function AuthenticatedLayout({ children, guestAssistant }: AuthenticatedLayoutProps) {
   const defaultOpen = getCookie('sidebar_state') !== 'false'
   return (
     <SearchProvider>
@@ -38,7 +39,7 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
             {children ?? <Outlet />}
           </SidebarInset>
           <MobileNavigation />
-          <FloatingCopilot />
+          {guestAssistant ?? <FloatingCopilot />}
         </SidebarProvider>
       </LayoutProvider>
     </SearchProvider>

@@ -17,7 +17,11 @@ export function SearchProvider({ children }: SearchProviderProps) {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+      if (e.defaultPrevented || e.isComposing || e.repeat) return
+      const target=e.target instanceof HTMLElement?e.target:null
+      const editing=target?.closest('input,textarea,select,button,[contenteditable]:not([contenteditable="false"]),[role=dialog],dialog')
+      if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&!editing&&!document.querySelector('dialog[open],[role=dialog]')){e.preventDefault();setOpen(true);return}
+      if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey) {
         e.preventDefault()
         setOpen((open) => !open)
       }

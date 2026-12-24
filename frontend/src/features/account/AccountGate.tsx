@@ -1,5 +1,8 @@
+import { useRouterState, useNavigate } from '@tanstack/react-router'
+import { gateView, saveGuestReturn, consumeGuestReturn, clearGuestReturn } from '@/features/guest/guest-policy'
+import { CookieSettingsButton } from '@/features/privacy/CookieConsent'
 import { PhotoBanner } from '@/features/insurance/PhotoBanner'
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 
 import { useQueryClient } from '@tanstack/react-query'
@@ -26,6 +29,8 @@ import { RESEND_SECONDS, OTP_ATTEMPT_LIMIT, validOtp, validPassword, isDuplicate
 import './account.css'
 import './auth-v121.css'
 import './auth-v122.css'
+// Defer the shared workspace until the existing session gate permits it.
+const GuestWorkspace = lazy(() => import('@/features/guest/GuestWorkspace').then(m => ({ default: m.GuestWorkspace })))
 type Mode = 'login' | 'register' | 'forgot' | 'reset'
 const AccountContext = createContext<{client: SupabaseClient | null; session: Session | null; startRecovery?: () => Promise<void>}>({client:null,session:null})
 // if-auth-polish-v2
@@ -67,6 +72,7 @@ function errorKey(error:unknown):Word { const e=error as {code?:string;status?:n
 function Brand(){return <div className="if-auth-brand"><img src="/pwa/icon-192.png?v=shield-flow-20261207" alt="" width="56" height="56"/><span className="if-auth-wordmark">Insure<span className="if-brand-flow">Flow</span></span></div>}
 function AccountLayout({children}:{children:ReactNode}) {
   const t=useWords()
+  const {language}=useLocale()
   const controls=<div className="if-auth-controls"><LanguageSwitcher/><ThemeSwitch/></div>
   return <div className="if-account-screen if-auth-v122">
     <header className="if-auth-mobile-top"><Brand/>{controls}</header>
@@ -74,7 +80,7 @@ function AccountLayout({children}:{children:ReactNode}) {
     <section className="if-auth-main">
       <header><Brand/>{controls}</header>
       <main className="if-account-card">{children}</main>
-      <footer className="if-auth-legal-footer"><div className="if-auth-a11y-slot" data-if-auth-a11y-slot=""/><div>{t('note')} <span> · </span><a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{textDecoration:'underline'}}>Privacy Policy</a><span> · </span><a href="/terms.html" target="_blank" rel="noopener noreferrer" style={{textDecoration:'underline'}}>Terms of Service</a></div></footer>
+      <footer className="if-auth-legal-footer"><div className="if-auth-a11y-slot" data-if-auth-a11y-slot=""/><div>{t('note')} <span> · </span><a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{textDecoration:'underline'}}>Privacy Policy</a><span> · </span><a href="/terms.html" target="_blank" rel="noopener noreferrer" style={{textDecoration:'underline'}}>Terms of Service</a><span> · </span><CookieSettingsButton/><span> · </span><a href="/" onClick={()=>{try{clearGuestReturn(window.sessionStorage)}catch{/* storage disabled */}}}>{language==='az'?'Sayta qayıt':language==='ru'?'На сайт':'Back to website'}</a></div></footer>
     </section>
   </div>
 }
@@ -143,7 +149,7 @@ function AccountForm({client,mode,setMode,onReset,initialError,recoveryUserId,in
       else toast.success(t('loginDone'))
     })
   }
-  async function googleSignIn(){if(lock.current)return;lock.current=true;setBusy(true);setError(null);setNotice(null);try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo,scopes:'openid email profile',queryParams:{prompt:'select_account'}}});if(error)throw error}catch{setError('oauthError')}finally{lock.current=false;setBusy(false)}}
+  async function googleSignIn(){if(lock.current)return;lock.current=true;setBusy(true);setError(null);setNotice(null);try{try{saveGuestReturn(window.sessionStorage,window.location.pathname)}catch{/* storage disabled */}const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo,scopes:'openid email profile',queryParams:{prompt:'select_account'}}});if(error)throw error}catch{try{clearGuestReturn(window.sessionStorage)}catch{/* storage disabled */}setError('oauthError')}finally{lock.current=false;setBusy(false)}}
   const googleButton=<div className="if-auth-oauth"><Button variant="outline" type="button" className="if-auth-google" disabled={busy} onClick={()=>void googleSignIn()}><GoogleMark className="size-5 shrink-0" />{t('google')}</Button></div>
   async function resend(){if(cooldown>0)return;await run(async()=>{
     const captchaToken=takeCaptcha();const address=email.trim()
@@ -194,6 +200,9 @@ export function useAccountSession() { return useContext(AccountContext) }
 export function useCopilotAccountId() { return useContext(AccountContext).session?.user.id ?? null }
 
 export function AccountGate({children}:{children:ReactNode}) {
+  const path=useRouterState({select:(s:{location:{pathname:string}})=>s.location.pathname})
+  const navigate=useNavigate()
+  const [authRequested,setAuthRequested]=useState(false)
   const t=useWords();const qc=useQueryClient();const [sessionEnded,setSessionEnded]=useState(false);const [initialError]=useState<Word|undefined>(()=>{const p=new URLSearchParams(window.location.hash.slice(1));return p.has('error')||new URLSearchParams(window.location.search).has('error')?'badLink':undefined});const [client,setClient]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0),[mode,setMode]=useState<Mode>('login');const [recoveryUserId,setRecoveryUserId]=useState<string|null>(null);const [initialEmail,setInitialEmail]=useState('');
   useEffect(()=>subscribeSessionExpired(()=>{
     void qc.cancelQueries();qc.clear();setSessionEnded(true);setRecoveryUserId(null);setInitialEmail('');setMode('login');setSession(null);setReady(true)
@@ -211,15 +220,26 @@ export function AccountGate({children}:{children:ReactNode}) {
         if(event==='PASSWORD_RECOVERY'&&id)writeMarker(id)
         if(id&&(event==='PASSWORD_RECOVERY'||readMarker()===id)){setRecoveryUserId(id);setMode('reset')}
         if(event==='SIGNED_OUT'){writeMarker(null);setRecoveryUserId(null);setMode('login')}
-        if(next&&event==='SIGNED_IN')setSessionEnded(false)
+        if(next&&event==='SIGNED_IN'){setSessionEnded(false);setAuthRequested(false)}
         setSession(next);setReady(true)
       });unsubscribe=()=>data.subscription.unsubscribe();
     }).catch(()=>{if(active)setFailed(true)});return()=>{active=false;unsubscribe?.()}
   },[qc,attempt]);
-  if(failed)return <AccountLayout><div className="if-auth-feedback is-error" role="alert"><AlertCircle size={19}/>{t('failure')}</div><Button onClick={()=>{setFailed(false);setAttempt(x=>x+1)}}>{t('retry')}</Button></AccountLayout>
-  if(!ready)return <AccountLayout><div className="if-auth-loading" role="status"><LoaderCircle className="if-auth-spin" size={30}/>{t('waiting')}</div></AccountLayout>
-  if(client&&(!session||(mode==='reset'&&session.user.id===recoveryUserId)))return <AccountForm key={session?.user.id??(sessionEnded?'session-ended':'anonymous')} client={client} mode={mode==='reset'&&!session?'login':mode} setMode={setMode} initialError={sessionEnded?'sessionEnded':initialError} initialEmail={initialEmail} recoveryUserId={recoveryUserId} onReset={()=>{setRecoveryUserId(null);setMode('login')}}/>
-  return <AccountContext.Provider value={{client,session,startRecovery: async()=>{if(!client||!session?.user.email)throw new Error('No active account');const email=session.user.email;const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;setInitialEmail(email);setMode('forgot')}}}>{children}</AccountContext.Provider>
+  const view=gateView({ready,failed,configured:!!client,hasSession:!!session,recovering:mode==='reset'&&!!session&&session.user.id===recoveryUserId,sessionEnded,authRequested,authError:!!initialError,path,mode})
+  useEffect(()=>{
+    if(view!=='workspace')return
+    // On Google OAuth, the existing callback returns to /. Keep only an allowlisted page.
+    // Normal email/OTP sign-in stays on the current page; never replay sample actions or IDs.
+    let to: ReturnType<typeof consumeGuestReturn>=null
+    try{to=consumeGuestReturn(window.sessionStorage)}catch{/* storage disabled */}
+    if(path==='/'&&to&&to!=='/')void navigate({to,replace:true})
+  },[view,path,navigate])
+  if(view==='error')return <AccountLayout><div className="if-auth-feedback is-error" role="alert"><AlertCircle size={19}/>{t('failure')}</div><Button onClick={()=>{setFailed(false);setAttempt(x=>x+1)}}>{t('retry')}</Button></AccountLayout>
+  if(view==='loading')return <AccountLayout><div className="if-auth-loading" role="status"><LoaderCircle className="if-auth-spin" size={30}/>{t('waiting')}</div></AccountLayout>
+  if(view==='guest')return <Suspense fallback={<div className="if-auth-loading min-h-svh" role="status"><LoaderCircle className="if-auth-spin" size={30}/>{t('waiting')}</div>}><GuestWorkspace onAuth={m=>{setAuthRequested(true);setMode(m);window.scrollTo(0,0)}}/></Suspense>
+  if(client&&view==='auth')return <AccountForm key={session?.user.id??(sessionEnded?'session-ended':'anonymous')} client={client} mode={mode==='reset'&&!session?'login':mode} setMode={setMode} initialError={sessionEnded?'sessionEnded':initialError} initialEmail={initialEmail} recoveryUserId={recoveryUserId} onReset={()=>{setRecoveryUserId(null);setMode('login')}}/>
+  if(view!=='workspace'||!client||!session)return null
+  return <AccountContext.Provider value={{client,session,startRecovery: async()=>{if(!client||!session?.user.email)throw new Error('No active account');const email=session.user.email;const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;setInitialEmail(email);setAuthRequested(true);setMode('forgot')}}}>{children}</AccountContext.Provider>
 }
 // InsureFlow profile menu v2
 function GoogleMark({ className = 'if-profile-google' }: { className?: string }) {
@@ -289,6 +309,7 @@ export function AccountMenu() {
     try {
       const { error } = await client.auth.signOut({ scope: 'local' })
       if (error) throw error
+      window.location.assign('/')
     } catch {
       toast.error(t('failure'))
     } finally {

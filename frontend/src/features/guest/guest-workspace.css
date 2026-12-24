@@ -1,0 +1,12 @@
+/* V12.5.3: quiet inline sample data disclosure; existing dialog preserved. */
+/* V12.5.2: one subtle disclosure, shared UI untouched. */
+.if-guest-auth-dialog{z-index:10001;max-width:min(420px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;gap:12px;padding:24px;background:var(--card);color:var(--foreground)}
+[data-slot="dialog-overlay"]:has(+ .if-guest-auth-dialog){z-index:10000}
+.if-guest-auth-icon{width:62px;height:62px;display:grid;place-items:center;margin:0 auto;background:color-mix(in srgb,var(--primary) 12%,var(--card));color:var(--primary);border-radius:18px}
+@media(max-width:390px){.if-guest-auth-dialog{padding:18px}}
+@media(prefers-reduced-motion:reduce){.if-guest-auth-dialog{animation:none!important;transition:none!important}}
+/* No new card, banner or space outside the existing headings. */
+.if-sample-data-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:12px;row-gap:4px;min-width:0}
+.if-sample-data-heading>span:first-child{min-width:0;overflow-wrap:anywhere}
+.if-sample-data-label{font-size:.75rem;font-weight:400;line-height:1.4;letter-spacing:normal;color:var(--muted-foreground);flex:0 0 auto;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:390px){.if-sample-data-heading{column-gap:8px}.if-sample-data-label{font-size:.75rem}}

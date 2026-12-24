@@ -3,10 +3,12 @@ import { productArt } from './RedesignTilesV11'
 import { PremiumProducts } from './PremiumGallery'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Car, House, Plane, HeartPulse, FileText, MapPin, ShieldCheck, ChevronDown, Search } from 'lucide-react'
+import { Car, House, Plane, HeartPulse, FileText, MapPin, ShieldCheck, Search } from 'lucide-react'
 import { useLocale } from '@/i18n/locale'
 import { Button } from '@/components/ui/button'
 import { Status } from './ui'
+import { EmptyState } from './FrontendStates'
+import { RecordDetails } from './RecordDetails'
 import { PropertyPhoto } from './Visuals'
 import { type Product, type Policy, type ClaimStatus } from './types'
 import type { Property, Application } from './integrationApi'
@@ -68,12 +70,12 @@ function downloadCertificate(policy: Policy, fields: [string, string][], disclai
 export function PolicyCards({ items }: { items: Policy[] }) {
   const { t, date, money } = useLocale(); const w = useWords(); const [error, setError] = useState(false)
   const fields = (p: Policy): [string, string][] => [[t('Customer'), p.customer], [t('Product'), t(p.type)], [t('Premium'), money(p.premium)], [w('start'), date(p.start)], [w('end'), date(p.end)], [t('Status'), t(p.status)]]
-  return <div className="if-v2-policy-list">{!items.length && <p className="if-empty">{w('noResults')}</p>}{items.map(p => { const Icon = icons[p.type]; const progress = policyProgress(p.start, p.end); return <article className="if-v2-policy" key={p.id}>
+  return <div className="if-v2-policy-list">{!items.length && <EmptyState message={w('noResults')}/>}{items.map(p => { const Icon = icons[p.type]; const progress = policyProgress(p.start, p.end); return <article className="if-v2-policy" key={p.id}>
     <div className="if-v2-policy-head"><span className="if-v2-policy-icon"><Icon size={25}/></span><div><strong>{t(p.type)}</strong><small>{p.id} · {p.customer}</small></div><Status value={p.status}/></div>
     <div className="if-v11-policy-art" aria-hidden="true"><img src={productArt[p.type]} alt="" width={240} height={170} loading="lazy" decoding="async"/></div>
     <div className="if-v2-policy-summary"><strong>{money(p.premium)}</strong><span>{t('Premium')}</span></div>
     {progress !== null && <div className="if-v2-period"><div><span>{w('duration')}</span><strong>{progress}%</strong></div><progress max={100} value={progress} aria-label={w('duration')}/><div><span>{date(p.start)}</span><span>{date(p.end)}</span></div></div>}
-    <details><summary>{w('details')} <ChevronDown size={16}/></summary><dl>{fields(p).map(([label, val]) => <div key={label}><dt>{label}</dt><dd>{val}</dd></div>)}</dl></details>
+    <RecordDetails id={p.id} fields={fields(p)}/>
     {p.status !== 'Pending' && <Button variant="outline" onClick={() => { try { downloadCertificate(p, fields(p), w('disclaimer'), w('documents'), w('pdfFooter')); setError(false) } catch { setError(true) } }}><FileText size={16}/>{w('document')}</Button>}
   </article> })}{error && <p role="alert" className="if-error">{w('pdfError')}</p>}</div>
 }

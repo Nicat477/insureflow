@@ -65,7 +65,7 @@ export default function InsuranceOverview() {
               <div className="if-metric" key={label}>
                 <Icon size={22} className="mb-2 text-primary" aria-hidden="true"/>
                 <span>{t(String(label))}</span>
-                <strong>{value}</strong>
+                <strong className="if-v127-metric-value">{value}</strong>
               </div>
             )})}
           </div>
@@ -73,13 +73,13 @@ export default function InsuranceOverview() {
           <ProductTiles />
           <div className="if-grid">
             <Panel
-              title="Policy distribution"
+              sampleData title="Policy distribution"
               description="Current records by insurance product"
             >
               {data ? <PolicyChart items={products.map(name => ({ name, count: data.filter(p => p.type === name).length }))} /> : <QueryState loading={policies.isPending} error={policies.error} retry={() => void policies.refetch()} />}
             </Panel>
             <Panel
-              title="System connections"
+              sampleData title="System connections"
               description="Local mock services, not real corporate systems"
             >
               {[
@@ -105,7 +105,7 @@ export default function InsuranceOverview() {
               </Button>
             </Panel>
           </div>
-          <Panel title="Recent claims">
+          <Panel sampleData title="Recent claims">
             {c ? <Table
               headers={['Claim', 'Policy', 'Amount', 'Status']}
               rows={[...c]

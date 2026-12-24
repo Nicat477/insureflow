@@ -23,7 +23,7 @@ export function ProductPhoto({ product }: { product: Product }) {
   return <Photo file={products[product]} alt={t(product)} className={'if-v6-product-photo ' + (product === 'Health' ? 'if-v6-health' : '')} />
 }
 export function PropertyPhoto({ id }: { id: string }) {
-  return <Photo file={propertyFiles[id] || 'property.jpg'} fallback="property.jpg" className="if-v6-property-photo" />
+  return <Photo file={propertyFiles[id.replace(/^GUEST-/, '')] || 'property.jpg'} fallback="property.jpg" className="if-v6-property-photo" />
 }
 export function IntegrationBrand({ name }: { name: string }) {
   const [failed, setFailed] = useState(false)

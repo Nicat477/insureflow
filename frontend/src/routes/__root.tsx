@@ -1,3 +1,4 @@
+import { CookieConsent } from '@/features/privacy/CookieConsent'
 import { AccountGate } from '@/features/account/AccountGate'
 import { type QueryClient } from '@tanstack/react-query'
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
@@ -15,6 +16,7 @@ export const Route = createRootRouteWithContext<{
         <NavigationProgress />
         <AccountGate><Outlet /></AccountGate>
         <Toaster duration={5000} />
+        <CookieConsent />
       </>
     )
   },

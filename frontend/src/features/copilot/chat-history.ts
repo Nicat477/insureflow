@@ -1,3 +1,4 @@
+import { allowsFunctional } from '@/features/privacy/consent-store'
 // Persist only general educational text; documents, account results and quote data
 // are deliberately kept in RAM. No raw files, context handles or auth credentials.
 // if-copilot-v101
@@ -40,10 +41,10 @@ export function sanitizeHistory(v:unknown):SavedChat[]{
 }
 const key=(accountId:string)=>`insureflow:copilot:history:v1:${accountId}`
 export function loadHistory(accountId:string|null):SavedChat[]{
- if(!accountId)return []
+ if(!accountId||!allowsFunctional())return []
  try{const raw=localStorage.getItem(key(accountId));return raw&&raw.length<=2_000_000?sanitizeHistory(JSON.parse(raw)):[]}catch{return []}
 }
 export function saveHistory(accountId:string|null,chats:unknown):boolean{
- if(!accountId)return false
+ if(!accountId||!allowsFunctional())return false
  try{const data=sanitizeHistory(chats);let raw=JSON.stringify(data);while(raw.length>1_500_000&&data.length){data.pop();raw=JSON.stringify(data)};if(data.length)localStorage.setItem(key(accountId),raw);else localStorage.removeItem(key(accountId));return true}catch{return false}
 }

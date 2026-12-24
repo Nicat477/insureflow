@@ -1,3 +1,6 @@
+import { AdvancedTable, type AdvancedRow } from './AdvancedTable'
+import { useGuestPreview } from '@/features/guest/GuestPreviewProvider'
+import { estimatePremium } from '@/features/guest/guest-policy'
 import { PanoramaV2 } from './PanoramaV2'
 // if-premium-experience-v1
 import { PremiumPropertyGrid } from './PremiumGallery'
@@ -26,12 +29,15 @@ import {
 } from './ui'
 
 export function Customers() {
+  const guest = useGuestPreview()
   const { t } = useLocale()
   const q = useData('customers', api.customers),
     [search, setSearch] = useState(''),
     [name, setName] = useState(''),
     [email, setEmail] = useState(''),
-    [open, setOpen] = useState(false)
+    [open, setOpen] = useState(false),
+    [validationError,setValidationError]=useState(false)
+  const {language}=useLocale()
   const add = useAction((v: { name: string; email: string }) =>
     api.createCustomer(v.name, v.email),
     'Customer saved.',
@@ -43,7 +49,7 @@ export function Customers() {
         title="Customers"
         description="View customer records and add fictional demo contacts."
         action={
-          <Button onClick={() => setOpen(!open)}>
+          <Button onClick={() => guest ? guest.requestAuth() : setOpen(!open)}>
             {open ? t("Close form") : t("+ Add customer")}
           </Button>
         }
@@ -54,8 +60,11 @@ export function Customers() {
             className="if-form"
             onSubmit={(e) => {
               e.preventDefault()
+              if(add.isPending)return
+              if(name.trim().length<2){setValidationError(true);return}
+              setValidationError(false)
               add.mutate(
-                { name, email },
+                { name:name.trim(), email:email.trim() },
                 {
                   onSuccess: () => {
                     setName('')
@@ -73,18 +82,23 @@ export function Customers() {
                   minLength={2}
                   maxLength={80}
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  autoComplete="name"
+                  aria-invalid={validationError||undefined}
+                  aria-describedby={validationError?'if-v127-name-error':undefined}
+                  onChange={(e) => {setName(e.target.value);setValidationError(false)}}
                 />
               </Field>
               <Field label="Email (optional)">
                 <input
                   type="email"
+                  autoComplete="email"
                   maxLength={120}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </Field>
             </div>
+            {validationError&&<p id="if-v127-name-error" role="alert" className="if-error">{language==='az'?'Ad ən azı 2 simvol olmalıdır.':language==='ru'?'Имя должно содержать не менее 2 символов.':'Enter at least 2 characters for the name.'}</p>}
             <ErrorMessage error={add.error} />
             <div>
               <Button disabled={add.isPending} type="submit">
@@ -97,7 +111,7 @@ export function Customers() {
       {add.isSuccess && (
         <p role="status" className="if-notice">{t("Customer saved.")}</p>
       )}
-      <Panel title="Customer directory">
+      <Panel sampleData title="Customer directory">
         <div className="if-toolbar">
           <input
             className="if-search"
@@ -113,7 +127,8 @@ export function Customers() {
           retry={() => void q.refetch()}
         />
         {q.data && (
-          <Table
+          <AdvancedTable
+            sortable={[0,1,2]}
             headers={['Name', 'Email', 'Source']}
             rows={q.data
               .filter((c) =>
@@ -122,8 +137,10 @@ export function Customers() {
                   .toLocaleLowerCase()
                   .includes(search.toLocaleLowerCase()),
               )
-              .map((c) => ({
+              .map((c):AdvancedRow => ({
                 id: c.id,
+                values:[c.name,c.email,t(c.source)],
+                details:[['Name',c.name],['Email',c.email||'—'],['Source',t(c.source)]],
                 cells: [<span className="if-v6-customer"><span aria-hidden="true" className="if-v6-avatar">{c.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('')}</span>{c.name}</span>, c.email || '—', t(c.source)],
               }))}
           />
@@ -178,7 +195,7 @@ function Policies() {
     [status, setStatus] = useState('All')
   return (
     <Panel
-      title="Policies"
+      sampleData title="Policies"
       description="All issued and existing demo insurance records."
     >
       <div className="if-toolbar">
@@ -232,6 +249,11 @@ function Calculator() {
       api.quote(v.type, v.coverage, v.months),
     'Premium calculated successfully.',
     [],
+    async (v) => {
+      const premium = estimatePremium(v.type, v.coverage, v.months)
+      if (premium === null) throw new Error('Enter a valid coverage amount and period.')
+      return { premium, currency: 'AZN', illustrative: true }
+    },
   )
   return (
     <>
@@ -324,7 +346,7 @@ function Properties() {
   const [view, setView] = useState<'grid' | 'table' | 'map'>('grid')
   return (
     <Panel
-      title="Property reservations"
+      sampleData title="Property reservations"
       description="Read-only reservations from the simulated Emlax API."
     >
       <PanoramaV2 property/>
@@ -366,6 +388,7 @@ function Properties() {
   )
 }
 function Applications() {
+  const guest = useGuestPreview()
   const { t, money } = useLocale()
   const q = useData('integrations', integrations.load),
     [property, setProperty] = useState(() => window.location.hash.startsWith('#property-') ? window.location.hash.slice(10) : ''),
@@ -400,7 +423,7 @@ function Applications() {
       {q.data && (
         <>
           <Panel
-            title="New property insurance"
+            sampleData title="New property insurance"
             description="Choose an Emlax reservation. The application and premium are created automatically."
           >
             {q.data.emlaxError && (
@@ -446,13 +469,13 @@ function Applications() {
               )}
               <ErrorMessage error={create.error} />
               <div>
-                <Button type="submit" disabled={!available.some(p => p.id === property) || create.isPending}>
+                <Button type={guest ? "button" : "submit"} onClick={guest ? guest.requestAuth : undefined} disabled={!guest && (!available.some(p => p.id === property) || create.isPending)}>
                   {create.isPending ? t("Creating…") : t("Create application")}
                 </Button>
               </div>
             </form>
           </Panel>
-          <Panel title="Applications">
+          <Panel sampleData title="Applications">
             <Table
               headers={[
                 'Application',
@@ -486,7 +509,7 @@ function Applications() {
           </Panel>
           {a && (
             <Panel
-              title={`${t('Application')} ${a.id}`}
+              sampleData title={`${t('Application')} ${a.id}`}
               description={`${a.customer} · ${a.unit} · ${money(a.premiumMinor / 100)}`}
             >
               <WorkflowProgress crm={a.crm} payment={a.payment} status={a.status} />
@@ -590,6 +613,7 @@ function Applications() {
   )
 }
 export function Claims() {
+  const guest = useGuestPreview()
   const { t, money, date } = useLocale()
   const { w } = useExperienceWords()
   const [review, setReview] = useState(false)
@@ -608,13 +632,14 @@ export function Claims() {
       'Claim status updated successfully.',
       ['claims'],
     )
+  const pendingStatus=(id:string,status:ClaimStatus)=>!guest&&update.isPending&&update.variables?.id===id?update.variables.status:status
   return (
     <>
       <Heading
         title="Claims"
         description="Submit and track claims for active insurance policies."
         action={
-          <Button disabled={add.isPending} onClick={() => { setOpen(!open); setReview(false); setReviewError(false) }}>
+          <Button disabled={add.isPending} onClick={() => { if (guest) { guest.requestAuth(); return } setOpen(!open); setReview(false); setReviewError(false) }}>
             {open ? t("Close form") : t("+ Create claim")}
           </Button>
         }
@@ -683,8 +708,10 @@ export function Claims() {
                 minLength={10}
                 maxLength={500}
                 value={description}
+                aria-describedby="if-v127-claim-count"
                 onChange={(e) => setDescription(e.target.value)}
               />
+              <small id="if-v127-claim-count" className="if-muted">{description.length}/500</small>
             </Field></> : <dl className="if-ex-claim-review"><dt>{t('Active policy')}</dt><dd>{policyId}</dd><dt>{t('Amount')}</dt><dd>{money(Number(amount))}</dd><dt>{t('Description')}</dt><dd>{description}</dd></dl>}
             {reviewError && <p role="alert" className="if-error">{w('Check the active policy, amount and description.','Aktiv müqaviləni, məbləği və təsviri yoxla.','Проверьте полис, сумму и описание.')}</p>}
             <ErrorMessage error={add.error} />
@@ -700,7 +727,7 @@ export function Claims() {
       {add.isSuccess && (
         <p className="if-notice" role="status">{t("Claim submitted successfully.")}</p>
       )}
-      <Panel title="Claim records">
+      <Panel sampleData title="Claim records">
         <div className="if-toolbar">
           <input
             className="if-search"
@@ -727,7 +754,8 @@ export function Claims() {
         />
         <ErrorMessage error={update.error} />
         {q.data && (
-          <Table
+          <AdvancedTable
+            sortable={[0,1,2,3,4]}
             headers={[
               'Claim / policy',
               'Description',
@@ -745,8 +773,10 @@ export function Claims() {
                     .toLocaleLowerCase()
                     .includes(search.toLocaleLowerCase()),
               )
-              .map((x) => ({
+              .map((x):AdvancedRow => ({
                 id: x.id,
+                values:[x.id,x.description,x.amount,x.date,t(x.status)],
+                details:[['Claim / policy',x.id+' / '+x.policyId],['Description',x.description],['Amount',money(x.amount)],['Date',date(x.date)],['Status',t(x.status)]],
                 cells: [
                   <>
                     {x.id}
@@ -755,11 +785,11 @@ export function Claims() {
                   x.description,
                   money(x.amount),
                   date(x.date),
-                  <ClaimStage status={x.status} />,
+                  <><ClaimStage status={pendingStatus(x.id,x.status)}/>{!guest&&update.isPending&&update.variables?.id===x.id&&<span role="status" className="if-muted">{t('Saving…')}</span>}</>,
                   <select
                     className="if-select min-w-30"
                     aria-label={`${t('Update status')}: ${x.id}`}
-                    value={x.status}
+                    value={pendingStatus(x.id,x.status)}
                     disabled={update.isPending}
                     onChange={(e) =>
                       update.mutate({
@@ -796,7 +826,7 @@ export function Payments() {
         }
       />
       <Panel
-        title="Payment history"
+        sampleData title="Payment history"
         description="Fictional transactions generated through insurance applications."
       >
         <QueryState
@@ -891,7 +921,7 @@ export function IntegrationCenter() {
             },
           ] as const
         ).map((s) => (
-          <Panel key={s.name} title={s.name}>
+          <Panel key={s.name} title={s.name} sampleData>
             <IntegrationBrand name={s.name} />
             <Status
               value={
@@ -906,7 +936,7 @@ export function IntegrationCenter() {
         ))}
       </div>
       <Panel
-        title="CRM delivery history"
+        sampleData title="CRM delivery history"
         description="Persistent integration events and retry attempts."
       >
         <QueryState
@@ -957,7 +987,7 @@ export function IntegrationCenter() {
           )}
         </details>
       </Panel>
-      <Panel title="Synchronized CRM deals">
+      <Panel sampleData title="Synchronized CRM deals">
         <QueryState
           loading={d.isPending}
           error={d.error}
