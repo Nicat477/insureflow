@@ -8,10 +8,11 @@ import type {
   Product,
   Customer,
 } from './types'
-export async function request<T>(path: string, init?: RequestInit, timeout = 12000): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit, timeout = 12000, onProgress?: (phase: string) => void): Promise<T> {
   let ticket = await workspaceAuthorization()
   const headers = new Headers(init?.headers)
   headers.set('Content-Type', 'application/json')
+  if (onProgress) headers.set('Accept', 'application/x-ndjson')
   if (ticket) headers.set('Authorization', ticket.authorization)
   const send = async () => {
     if (ticket && !currentWorkspaceTicket(ticket)) throw new SessionEndedError()
@@ -47,7 +48,34 @@ export async function request<T>(path: string, init?: RequestInit, timeout = 120
     }
     throw new Error(message)
   }
-  const result = await response.json() as T
+  let result: T
+  if (onProgress && response.headers.get('content-type')?.includes('application/x-ndjson')) {
+    if (!response.body) throw new Error('Missing response stream')
+    const reader = response.body.getReader(), decoder = new TextDecoder('utf-8', { fatal: true })
+    let buffer = '', size = 0, final: T | undefined
+    try {
+      for (;;) {
+        const { value, done } = await reader.read()
+        if (ticket && !currentWorkspaceTicket(ticket)) throw new SessionEndedError()
+        if (done) break
+        size += value.byteLength
+        if (size > 256000) throw new Error('Response too large')
+        buffer += decoder.decode(value, { stream: true })
+        let end: number
+        while ((end = buffer.indexOf('\n')) !== -1) {
+          const line = buffer.slice(0, end); buffer = buffer.slice(end + 1)
+          if (!line.trim()) continue
+          const event = JSON.parse(line)
+          if (event.type === 'progress' && ['retrieving','generating'].includes(event.phase)) onProgress(event.phase)
+          if (event.type === 'error') throw new Error('Copilot request failed')
+          if (event.type === 'result') final = event.value as T
+        }
+      }
+      buffer += decoder.decode()
+      if (buffer.trim() || final === undefined) throw new Error('Incomplete response stream')
+      result = final
+    } finally { try { await reader.cancel() } catch { /* already closed */ } reader.releaseLock() }
+  } else result = await response.json() as T
   if (ticket && !currentWorkspaceTicket(ticket)) throw new SessionEndedError()
   return result
 }

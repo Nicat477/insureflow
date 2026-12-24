@@ -10,9 +10,11 @@ export function knowledgeHistory(messages:Turn[]){
  while(start>0&&messages[start-1].scope==='knowledge')start--
  const turns=messages.slice(start).filter(m=>!(m.role==='user'&&isSourceQuestion(m.text)))
  let anchor=-1;for(let i=turns.length-1;i>=0;i--)if(turns[i].role==='user'&&!isFollowup(turns[i].text)){anchor=i;break}
- const recent=turns.slice(-4)
- const selected=anchor>=0&&anchor<turns.length-4?[turns[anchor],...recent.slice(-3)]:recent
- return selected.map(m=>({role:m.role,text:m.text.slice(0,400)}))
+ const recent=turns.slice(-6)
+ const selected=anchor>=0&&anchor<turns.length-6?[turns[anchor],...recent.slice(-5)]:recent
+ const bounded=selected.map(m=>({role:m.role,text:m.text.slice(0,400)}));
+ while(new TextEncoder().encode(JSON.stringify(bounded)).length>5800&&bounded.length>1)bounded.splice(anchor>=0&&bounded[0].role==='user'?1:0,1);
+ return bounded
 }
 export function contextualSearch(q:string,history:{role:string;text:string}[]){
  if(!isFollowup(q))return q

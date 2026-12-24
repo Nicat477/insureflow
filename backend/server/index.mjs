@@ -1,3 +1,4 @@
+import { openCopilotStream } from './copilot-stream-v1285.mjs';
 import http from 'node:http';
 import { hosting } from './hosting.mjs';
 import { handleFeedback } from './feedback-route.mjs';
@@ -12,7 +13,7 @@ import { connectPostgres, storageMode } from './postgres-store.mjs';
 import { authConfig, verifiedUser } from './account-auth.mjs';
 import { runTools } from './copilot-agents.mjs';
 import { documentsEnabled, readDocumentBody, analyzeDocument, answerPreparedDocument, DocumentError } from './copilot-documents.mjs';
-import { createDocumentMemory, validHistory } from './copilot-conversation.mjs';
+import { createDocumentMemory, validHistory, validKnowledgeHistory } from './copilot-conversation.mjs';
 // InsureFlow conversation memory v1
 const documentMemory = createDocumentMemory();
 import { createCopilotGuard, isCopilotRoute, readCopilotBody } from './copilot-guard.mjs';
@@ -147,7 +148,8 @@ const server = http.createServer(async (req, res) => {
   // InsureFlow Copilot V8: shared limits and privacy-preserving metrics.
   if (isCopilotRoute(path)) {
     if (!accounts || !userId || !storage) return send(res, 401, { message: 'Sign in to access Copilot.' });
-    return copilotGuard.run({path,userId,req,res,send}, async reply => {
+    let stream;
+    return copilotGuard.run({path,userId,req,res,send:(r,code,value)=>stream?stream.reply(code,value):send(r,code,value)}, async reply => {
       // InsureFlow Copilot V7: local-only, verified-account demo documents, no DB persistence.
       if (path === '/api/copilot/documents') {
         if (!accounts || !userId || !storage) return reply(401, { message: 'Sign in to access Copilot.' });
@@ -188,10 +190,11 @@ const server = http.createServer(async (req, res) => {
         if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, { message: 'JSON required.' });
         let data; try { data = await readCopilotBody(req); } catch { return reply(400, { message: 'Invalid JSON.' }); }
         if (typeof data?.question !== 'string' || !data.question.trim() || data.question.length > 800 || Object.keys(data).some(k => !['question','language','history'].includes(k))) return reply(400, { message: 'Invalid question.' });
-        if (!validHistory(data.history)) return reply(400, { message: 'Invalid conversation history.' });
+        if (!validKnowledgeHistory(data.history)) return reply(400, { message: 'Invalid conversation history.' });
         const language = data.language ?? 'az';
         if (!['az','en','ru'].includes(language)) return reply(400, { message: 'Invalid language.' });
-        try { return reply(200, await storage.answerCopilot(data.question, language, q => storage.searchCopilot(q), data.history || [])); }
+        if(req.headers.accept==='application/x-ndjson')stream=openCopilotStream(res);
+        try { return reply(200, await storage.answerCopilot(data.question, language, q => storage.searchCopilot(q), data.history || [],stream)); }
         catch { return reply(503, { message: 'Knowledge database unavailable.' }); }
       }
       return reply(404, { message: 'Unknown Copilot route.' });

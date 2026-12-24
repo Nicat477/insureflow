@@ -1,0 +1,25 @@
+import {test,beforeEach} from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog} from './copilot-store.mjs';
+import {curatedQuality,repeatedAnswer} from './copilot-quality-v1285.mjs';
+import {readGroqStream,matchesSchema,openCopilotStream} from './copilot-stream-v1285.mjs';
+import {groqJSON,resetGroqStateForTests} from './copilot-groq-v1282.mjs';
+import {validKnowledgeHistory,validHistory} from './copilot-conversation.mjs';
+import {makeRagStore} from './copilot-rag.mjs';
+import {createServer} from 'node:http';
+const h=[{role:'user',text:'Franşiza nədir?'},{role:'assistant',text:'Franşiza zərərin sığortalının üzərində qalan hissəsidir.'}];
+const example='Bəs konkret nümunə göstərə bilərsən?';
+const env={COPILOT_CLOUD_AI:'1',GROQ_API_KEY:'test-key'};
+beforeEach(resetGroqStateForTests);
+test('KASKO refusal distinguishes limit, deductible and exclusion, without model',async()=>{const r=await makeRagStore({},{env,fetcher:()=>{throw Error('no cloud')}}).answerCopilot('KASKO hansı hallarda ödəniş etmir?','az',()=>{throw Error('no database')});assert.equal(r.engine,'curated');assert.match(r.answer,/avtomatik rədd edilməsi deyil/);assert.match(r.answer,/qalan təmin olunan hissə/);assert.deepEqual(r.entries.map(e=>e.id),['exclusions','deductible','coverage']);});
+test('follow-up gets a new correct example and varies subsequent examples',()=>{const first=curatedQuality(example,'az',h,catalog);assert.match(first.answer,/1500 − 300 = 1200/);const second=curatedQuality(example,'az',[...h,{role:'user',text:example},{role:'assistant',text:first.answer}],catalog);assert.match(second.answer,/2400 − 400 = 2000/);assert.notEqual(first.answer,second.answer);});
+test('new topic does not inherit old deductible',()=>assert.equal(curatedQuality('Əmlak sığortası nədir?','az',h,catalog),null));
+test('local repetition guard rejects copied prior answer, does not send it',()=>assert.equal(repeatedAnswer(h[1].text,example,h),true));
+test('education history extends to six bounded turns, document limit unchanged',()=>{const a=Array(6).fill({role:'user',text:'Franşiza nədir?'});assert.equal(validKnowledgeHistory(a),true);assert.equal(validHistory(a),false);assert.equal(validKnowledgeHistory([...a,a[0]]),false);assert.equal(validKnowledgeHistory([{role:'assistant',text:'x'.repeat(401)}]),false);});
+const sse=(parts,finish='stop',done=true)=>{const frames=parts.map(content=>'data: '+JSON.stringify({choices:[{delta:{content,reasoning:'never forward'},finish_reason:null}]})+'\r\n\r\n').join('')+'data: '+JSON.stringify({choices:[{delta:{},finish_reason:finish}]})+'\r\n\r\n'+(done?'data: [DONE]\r\n\r\n':'');const bytes=new TextEncoder().encode(frames);return new Response(new ReadableStream({start(c){for(let i=0;i<bytes.length;i+=7)c.enqueue(bytes.slice(i,i+7));c.close()}}))};
+test('SSE decodes fragmented UTF-8 JSON and never emits reasoning',async()=>{const phases=[];assert.deepEqual(await readGroqStream(sse(['{"answer":"','Sığorta','"}']),p=>phases.push(p)),{answer:'Sığorta'});assert.deepEqual(phases,['generating']);});
+test('SSE rejects truncated and unfinished output',async()=>{await assert.rejects(readGroqStream(sse(['{}'],'length')));await assert.rejects(readGroqStream(sse(['{}'],'stop',false)));});
+test('Groq streams answer, enforces exact schema and hides reasoning',async()=>{const schema={type:'object',properties:{answer:{type:'string'}},required:['answer'],additionalProperties:false};const phases=[];const r=await groqJSON(env,async(_,opts)=>{const b=JSON.parse(opts.body);assert.equal(b.stream,true);assert.equal(b.reasoning_format,'hidden');assert.equal(b.response_format.type,'text');return sse(['{"answer":"Salam"}'])},'copilot_answer',schema,'Return JSON',{},1000,200,{signal:new AbortController().signal,onProgress:p=>phases.push(p)});assert.equal(r.answer,'Salam');assert.equal(matchesSchema({answer:'a',extra:'b'},schema),false);assert.ok(phases.length);});
+test('browser transport flushes progress before final validated result',async()=>{let release;const gate=new Promise(r=>release=r);const server=createServer(async(req,res)=>{const stream=openCopilotStream(res);await gate;stream.onProgress('generating');stream.reply(200,{answer:'Sığorta'});});await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const res=await fetch('http://127.0.0.1:'+server.address().port);assert.match(res.headers.get('content-type'),/ndjson/);const reader=res.body.getReader();const first=await reader.read();assert.match(new TextDecoder().decode(first.value),/retrieving/);release();let body='';while(true){const v=await reader.read();if(v.done)break;body+=new TextDecoder().decode(v.value);}assert.match(body,/generating/);assert.match(body,/Sığorta/);}finally{release();server.closeAllConnections();await new Promise(r=>server.close(r));}});
+
+test('database outage falls back to reviewed exact-title evidence',async()=>{const r=await makeRagStore({},{env:{}}).answerCopilot('Insurance coverage','en',async()=>{throw Error('db offline')});assert.equal(r.entries[0].id,'coverage');});
