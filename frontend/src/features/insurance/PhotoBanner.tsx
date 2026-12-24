@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useStagedSlides } from './use-staged-slides'
 import { useAccessibilityMotion } from '@/features/accessibility/use-accessibility-motion'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
@@ -29,6 +30,8 @@ export function PhotoBanner({ variant = 'dashboard' }: { variant?: 'dashboard' |
   const visibleSlides = login ? loginSlides : slides
   const slideCount = visibleSlides.length
   const [index, setIndex] = useState(0)
+  const [primaryReady, setPrimaryReady] = useState(false)
+  const shouldLoad = useStagedSlides(slideCount, index, primaryReady)
   const [focused, setFocused] = useState(false)
   const [bakuFallback, setBakuFallback] = useState(0)
   const [visible, setVisible] = useState(() => !document.hidden)
@@ -63,9 +66,9 @@ export function PhotoBanner({ variant = 'dashboard' }: { variant?: 'dashboard' |
             src={bakuFallback === 0 ? '/v1110-art/login-baku-2400.jpg' : bakuFallback === 1 ? '/v119-art/premium-baku-skyline-1920.webp' : '/insurance-images/premium/baku-skyline.jpg'}
             srcSet={bakuFallback === 0 ? '/v1110-art/login-baku-960.jpg 960w, /v1110-art/login-baku-2400.jpg 2400w' : bakuFallback === 1 ? '/v119-art/premium-baku-skyline-960.webp 960w, /v119-art/premium-baku-skyline-1920.webp 1920w' : undefined}
             sizes="(max-width: 850px) 100vw, 50vw"
-            alt="" fetchPriority="high" decoding="async" onError={() => setBakuFallback(n => Math.min(n + 1, 2))}
+            alt="" fetchPriority="auto" decoding="async" onLoad={() => setPrimaryReady(true)} onError={() => { if (bakuFallback === 2) setPrimaryReady(true); else setBakuFallback(n => Math.min(n + 1, 2)) }}
           />
-        </div> : <div className="if-photo-background" style={{backgroundImage: `url('/insurance-images/${source.image}')`, backgroundPosition: source.position}} />}
+        </div> : <div className="if-photo-background" style={{backgroundImage: shouldLoad(i) ? `url('/insurance-images/${source.image}')` : undefined, backgroundPosition: source.position}} />}
         <div className="if-photo-shade" />
         <div className="if-photo-content">
           <span className="if-photo-eyebrow">{w.demo}</span>

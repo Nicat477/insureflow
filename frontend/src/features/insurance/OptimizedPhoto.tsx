@@ -4,6 +4,9 @@ import { useState } from 'react'
 const optimized: Record<string, readonly [number, number]> = {
   'premium/baku-skyline.jpg': [960, 1920],
   'premium/living-room.jpg': [960, 1920],
+  'banners/dashboard-motor.jpg': [960, 1600],
+  'premium/lounge.jpg': [640, 1280],
+  'travel.jpg': [640, 960],
   'about-banner.jpg': [640, 1280],
   'about-mission.jpg': [640, 1280],
   'about-vision.jpg': [640, 1280],
@@ -11,13 +14,15 @@ const optimized: Record<string, readonly [number, number]> = {
   'city-garden.jpg': [640, 1280],
 }
 
+const v129 = new Set(['premium/baku-skyline.jpg', 'premium/living-room.jpg', 'banners/dashboard-motor.jpg', 'premium/lounge.jpg', 'travel.jpg'])
+
 function optimizedUrl(file: string, width: number) {
-  return '/v119-art/' + file.replace(/\//g, '-').replace(/\.jpg$/, '') + '-' + width + '.webp'
+  return (v129.has(file) ? '/v129-art/' : '/v119-art/') + file.replace(/\//g, '-').replace(/\.jpg$/, '') + '-' + width + '.webp'
 }
 
-export function OptimizedPhoto({ file, fallback, alt = '', eager = false, priority = 'auto', sizes = '100vw', onUnavailable }: {
+export function OptimizedPhoto({ file, fallback, alt = '', eager = false, priority = 'auto', sizes = '100vw', onUnavailable, onReady }: {
   file: string; fallback?: string; alt?: string; eager?: boolean;
-  priority?: 'high' | 'low' | 'auto'; sizes?: string; onUnavailable?: () => void
+  priority?: 'high' | 'low' | 'auto'; sizes?: string; onUnavailable?: () => void; onReady?: () => void
 }) {
   const [attempt, setAttempt] = useState(0)
   const widths = optimized[file]
@@ -28,5 +33,6 @@ export function OptimizedPhoto({ file, fallback, alt = '', eager = false, priori
   return <img key={current} src={useOptimized ? optimizedUrl(file, widths[1]) : '/insurance-images/' + current}
     srcSet={useOptimized ? widths.map(width => optimizedUrl(file, width) + ' ' + width + 'w').join(', ') : undefined}
     sizes={useOptimized ? sizes : undefined} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={priority}
-    onError={() => { if (attempt + 1 === candidates.length) onUnavailable?.(); setAttempt(n => n + 1) }} />
+    onLoad={() => onReady?.()}
+    onError={() => { if (attempt + 1 === candidates.length) { onUnavailable?.(); onReady?.() }; setAttempt(n => n + 1) }} />
 }

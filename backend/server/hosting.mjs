@@ -29,7 +29,10 @@ export function hosting({ directory, password }) {
         file = resolve(root, 'index.html');
       }
       const data = await readFile(file);
-      res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' });
+      // V12.9: cache only content-hashed Vite bundles and versioned public art.
+      // HTML, account/API data, mutable images and other files keep no-store.
+      const immutable = found && (/^\/assets\/[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8,}\.(?:js|css|png|jpe?g|webp|svg|woff2?)$/.test(decoded) || /^\/v129-art\/(?:premium-baku-skyline|premium-living-room|banners-dashboard-motor|premium-lounge|travel)-(?:640|960|1280|1600|1920)\.webp$/.test(decoded));
+      res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': immutable ? 'private, max-age=31536000, immutable' : 'private, no-store', 'X-Content-Type-Options': 'nosniff' });
       res.end(req.method === 'HEAD' ? undefined : data);
     } catch { res.writeHead(404); res.end(); }
   }

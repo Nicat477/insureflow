@@ -1,4 +1,5 @@
 import { OptimizedPhoto } from './OptimizedPhoto'
+import { useStagedSlides } from './use-staged-slides'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -23,6 +24,8 @@ export function PanoramaV2({property=false,afterHero,guest=false}:{property?:boo
  const w=(en:string,az:string,ru:string)=>[en,az,ru][l]
  const list=property?propertySlides:slides
  const [index,setIndex]=useState(0)
+ const [primaryReady,setPrimaryReady]=useState(false)
+ const shouldLoad=useStagedSlides(list.length,index%list.length,primaryReady)
  const [keyboardFocused,setKeyboardFocused]=useState(false)
  const accessibilityPaused=useAccessibilityMotion()
  const [reducedMotion,setReducedMotion]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -52,7 +55,7 @@ export function PanoramaV2({property=false,afterHero,guest=false}:{property?:boo
  },[running,index,list.length])
  return <section className="if-panorama-v2 if-cinema-v3" aria-label={w('Insurance highlights','Sığorta təqdimatı','Страховые продукты')}>
   <div className="if-cinema-hero" aria-roledescription="carousel" data-running={running} onPointerDownCapture={()=>setKeyboardFocused(false)} onFocusCapture={e=>setKeyboardFocused(e.target.matches(':focus-visible'))} onKeyDownCapture={e=>{if(e.target instanceof HTMLElement && e.target.matches(':focus-visible'))setKeyboardFocused(true)}} onBlurCapture={e=>{if(!(e.relatedTarget instanceof Node)||!e.currentTarget.contains(e.relatedTarget))setKeyboardFocused(false)}}>
-   {list.map((slide,i)=><div className="if-cinema-photo if-v116-slide-photo" key={slide.file} data-active={i===index%list.length} aria-hidden="true"><OptimizedPhoto file={slide.file} fallback={slide.fallback} eager priority={i===0?'high':'low'} /></div>)}
+   {list.map((slide,i)=><div className="if-cinema-photo if-v116-slide-photo" key={slide.file} data-active={i===index%list.length} aria-hidden="true">{shouldLoad(i)&&<OptimizedPhoto file={slide.file} fallback={slide.fallback} eager priority={i===index%list.length?'high':'low'} onReady={i===0?()=>setPrimaryReady(true):undefined} />}</div>)}
    <div className="if-cinema-shade" aria-hidden="true"/>
    <div className="if-cinema-copy" aria-live={running?'off':'polite'}><span>{current.label[l]}</span><h2>{current.title[l]}</h2><p>{guest&&index%list.length===1?w('Estimate an indicative premium for your home.','Eviniz üçün nümunəvi sığorta haqqını hesablayın.','Рассчитайте ориентировочную стоимость страхования жилья.'):current.detail[l]}</p><Link to={guest?(index%list.length===0?'/calculator':index%list.length===1?'/calculator':current.to):current.to} hash={guest&&index%list.length===1?'product-Property':current.hash} className="if-cinema-cta">{guest&&index%list.length===1?w('Calculate property premium','Əmlak sığortasını hesabla','Рассчитать страхование жилья'):current.cta[l]}<ArrowUpRight size={19}/></Link></div>
    <div className="if-cinema-nav"><button type="button" className="if-v11-slide-control" onClick={()=>setIndex(i=>(i-1+list.length)%list.length)} aria-label={w('Previous slide','Əvvəlki slayd','Предыдущий слайд')}><ChevronLeft size={20}/></button><div className="if-cinema-dots" role="group" aria-label={w('Choose slide','Slayd seç','Выбрать слайд')}>{list.map((s,i)=><button type="button" key={s.file} onClick={()=>setIndex(i)} aria-label={`${i+1}: ${s.title[l]}`} aria-current={i===index?'true':undefined}><span/></button>)}</div><button type="button" className="if-v11-slide-control" onClick={()=>setIndex(i=>(i+1)%list.length)} aria-label={w('Next slide','Növbəti slayd','Следующий слайд')}><ChevronRight size={20}/></button></div>

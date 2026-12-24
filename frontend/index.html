@@ -3,6 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- V12.9: route-aware responsive preload, before React starts. -->
+    <script>
+      (function () {
+        var p = location.pathname.replace(/\/+$/, '') || '/';
+        var name = p === '/' || p === '/reports' ? 'premium-baku-skyline' :
+          p === '/properties' || p === '/emlax' ? 'premium-living-room' : '';
+        if (!name) return;
+        var link = document.createElement('link');
+        if (!('imageSrcset' in link)) return;
+        link.rel = 'preload';
+        link.as = 'image';
+        link.type = 'image/webp';
+        link.setAttribute('fetchpriority', 'high');
+        link.setAttribute('imagesrcset', '/v129-art/' + name + '-960.webp 960w, /v129-art/' + name + '-1920.webp 1920w');
+        link.setAttribute('imagesizes', '100vw');
+        document.head.appendChild(link);
+      })();
+    </script>
     <link rel="icon" type="image/png" sizes="192x192" href="/pwa/icon-192.png?v=shield-flow-20261207" />
     <link rel="manifest" href="/manifest.webmanifest?v=shield-flow-20261207" />
     <link rel="apple-touch-icon" sizes="180x180" href="/pwa/apple-touch-icon.png?v=shield-flow-20261207" />
