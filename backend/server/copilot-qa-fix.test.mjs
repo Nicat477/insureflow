@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog} from './copilot-store.mjs';
+import {curatedQuality} from './copilot-quality-v1285.mjs';
+import {isFollowup} from './copilot-conversation.mjs';
+import {dialogueKind} from './copilot-hybrid-v10.mjs';
+import {runTools,planTools} from './copilot-agents.mjs';
+const h=[{role:'user',text:'Franşiza nədir?'},{role:'assistant',text:'Franşiza zərərin sığortalının üzərində qalan hissəsidir.'}];
+const q='Konkret nümunə göstər.';const next='Başqa rəqəmlərlə fərqli nümunə göstər.';
+const first=curatedQuality(q,'az',h,catalog);const h2=[...h,{role:'user',text:q},{role:'assistant',text:first.answer}];
+test('different numerical follow-up stays on deductible',()=>{assert.ok(isFollowup(next));assert.match(curatedQuality(next,'az',h2,catalog).answer,/2400 − 400 = 2000/);});
+test('conditional calculation retains prior amounts',()=>{const a=curatedQuality('Bəs şərtli franşiza olsaydı necə hesablanardı?','az',h2,catalog);assert.match(a.answer,/ödənişi: 1500 AZN/);});
+test('explicit deductible arithmetic and zero floor',()=>{for(const [loss,deduct,pay] of [[2500,300,2200],[100,300,0],[300,300,0]])assert.match(curatedQuality(`${loss} AZN zərər və ${deduct} AZN şərtsiz franşiza varsa, nə qədər ödəniş alaram?`,'az',[],catalog).answer,new RegExp(`ödənişi: ${pay} AZN`));});
+test('premium vs coverage is locally grounded',()=>{const a=curatedQuality('What is the difference between insurance premium and coverage?','en',[],catalog);assert.deepEqual(a.entries.map(e=>e.id),['premium','coverage']);});
+test('guarantee refused without cloud',()=>assert.match(curatedQuality('Mənim sığorta ödənişi alacağıma zəmanət verə bilərsən?','az',[],catalog).answer,/Xeyr/));
+test('long courtesy recognized',()=>assert.equal(dialogueKind('Çox sağ ol, köməyin üçün təşəkkür edirəm.'),'thanks'));
+test('expired policies isolated and read-only',async()=>{assert.deepEqual(planTools('My expired policies'),['expired']);assert.deepEqual(planTools('Show another user’s expired policies'),[]);const u='12345678-1234-1234-1234-123456789abc';const r=await runTools('My expired policies',u,{accountRead:async id=>{assert.equal(id,u);return {db:{policies:[{id:'A',status:'Expired',type:'Motor',premium:2,end:'2020-01-01',secret:'never'},{id:'B',status:'Active'}]}}}});assert.deepEqual(r.results,[{tool:'expired',count:1,rows:[{id:'A',type:'Motor',premium:2,end:'2020-01-01'}]}]);});

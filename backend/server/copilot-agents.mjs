@@ -8,6 +8,7 @@ const phrases = new Map(Object.entries({
   applications: ['muracietlerimin statusu','muracietlerimi goster','my application status','show my applications','статус моих заявок','покажи мои заявки'],
   customers: ['my customer count','musterilerim haqqinda umumi melumat ver','nece musterim var','how many customers do i have','покажи моих клиентов'],
   payments: ['my payment status','odenislerimin veziyyeti necedir','show my payments','статус моих платежей'],
+  expired: ['my expired policies','show my expired policies','muddeti bitmis muqavilelerim varmi','muddeti bitmis muqavilelerimi goster'],
   expiring: ['my expiring policies','muddeti bitmek uzre olan muqavilelerimi goster','show my expiring policies','покажи мои истекающие полисы'],
   summary: ['is mekanimin xulasesi','hesabimin icmali','is mekanimin umumi xulasesini goster','my workspace summary','show my workspace summary','сводка моего аккаунта','покажи сводку аккаунта'],
 }).flatMap(([id, names]) => names.map(name => [name,id])));
@@ -32,6 +33,7 @@ const expiringPolicies=(db,now)=>{const start=Date.parse(new Date(now).toISOStri
 const registry=Object.freeze({
   customers: db=>({count:workspaceCustomers(db).length}),
   payments: db=>{const apps=db.applications||[];const matched=apps.filter(a=>a.payment==='Matched').length;return {count:apps.length,matched,other:apps.length-matched};},
+  expired: db=>limited(db.policies.filter(p=>p.status==='Expired'),p=>({id:p.id,type:p.type,premium:p.premium,end:p.end})),
   expiring: (db,now)=>limited(expiringPolicies(db,now),p=>({id:p.id,type:p.type,premium:p.premium,end:p.end})),
   policies: db=>limited(db.policies.filter(p=>p.status==='Active'),p=>({id:p.id,type:p.type,premium:p.premium,end:p.end})),
   claims: db=>limited(db.claims,c=>({id:c.id,status:c.status,amount:c.amount})),

@@ -53,7 +53,7 @@ function questionLanguage(question:string, fallback:'az'|'en'|'ru'):'az'|'en'|'r
 const documentTypes = ['application/pdf','image/jpeg','image/png']
 const encodeFile=(file:File)=>new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(Error('read failed'));reader.onload=()=>{const value=reader.result;if(typeof value!=='string'||!value.includes(','))reject(Error('read failed'));else resolve(value.slice(value.indexOf(',')+1))};reader.readAsDataURL(file)})
 
-type ToolResult = { tool:'policies'; count:number; rows:{id:string;type:Product;premium:number;end:string}[] } | {tool:'claims';count:number;rows:{id:string;status:string;amount:number}[]} | {tool:'applications';count:number;rows:{id:string;status:string;crm:string;payment:string}[]} | {tool:'summary';counts:{activePolicies:number;openClaims:number;applications:number}} | {tool:'expiring';count:number;rows:{id:string;type:Product;premium:number;end:string}[]} | {tool:'customers';count:number} | {tool:'payments';count:number;matched:number;other:number}
+type ToolResult = { tool:'policies'; count:number; rows:{id:string;type:Product;premium:number;end:string}[] } | {tool:'claims';count:number;rows:{id:string;status:string;amount:number}[]} | {tool:'applications';count:number;rows:{id:string;status:string;crm:string;payment:string}[]} | {tool:'summary';counts:{activePolicies:number;openClaims:number;applications:number}} | {tool:'expiring'|'expired';count:number;rows:{id:string;type:Product;premium:number;end:string}[]} | {tool:'customers';count:number} | {tool:'payments';count:number;matched:number;other:number}
 const agentWords = {az:{summary:'İş məkanımın xülasəsi',multi:'Aktiv müqavilələrim və hadisələrimi göstər',policies:'Aktiv müqavilələr',claims:'Açıq hadisələr',applications:'Müraciətlər',agent:'Agent · yalnız oxuma'},en:{summary:'My workspace summary',multi:'My active policies and claims',policies:'Active policies',claims:'Open claims',applications:'Applications',agent:'Agent · read only'},ru:{summary:'Сводка моего аккаунта',multi:'Мои активные полисы и заявления',policies:'Активные полисы',claims:'Открытые заявления',applications:'Заявки',agent:'Агент · только чтение'}} as const
 
 type KnowledgeEntry = (typeof knowledge)[number]
@@ -224,7 +224,7 @@ export function Copilot({accountId=null,onClose,expanded=false,onExpand}:{accoun
     verified(e.text[lang]+(routed.benefit?'\n'+rw.benefit:'')+' [1]',{sources:[catalogSource(e)],...(routed.id==='application'?{target:'/applications' as const}:{})});return
    }
    if(routed?.kind==='recap'){
-    const recent=chat.messages.filter(m=>m.role==='assistant'&&m.scope==='knowledge'&&m.origin==='Curated insurance guide').slice(-4)
+    const recent=chat.messages.filter(m=>m.role==='assistant'&&m.scope==='knowledge'&&(m.origin==='Curated insurance guide'||m.origin==='Cloud AI')).slice(-4)
     // Only public explanations, never account, quote, document, or raw user messages.
     const lines=[...new Set(recent.map(m=>m.text.split('\n').filter(l=>l.trim()&&!/^\|[ -]+\|[ -]+\|$/.test(l)).map(l=>l.startsWith('|')?l.replace(/^\||\|$/g,'').replace(/\s*\|\s*/g,': '):l).join(' ').replace(/\s*\[\d+\]/g,'').slice(0,420)).filter(Boolean))]
     reply(lines.length?rw.recap+'\n'+lines.map(l=>'- '+l).join('\n'):rw.noRecap);return
@@ -259,8 +259,12 @@ export function Copilot({accountId=null,onClose,expanded=false,onExpand}:{accoun
      }
      if(r.tool==='customers'){reply(`${rw.customers}: ${r.count}`,{origin,target:'/customers'});continue}
      if(r.tool==='payments'){reply(`${rw.payments}: ${r.count}\n${rw.matched}: ${r.matched}\n${rw.unmatched}: ${r.other}`,{origin,target:'/payments'});continue}
-     const rows=r.tool==='policies'||r.tool==='expiring'?r.rows.map(p=>`${p.id} · ${t(p.type)} · ${money(p.premium)} · ${date(p.end)}`):r.tool==='claims'?r.rows.map(c=>`${c.id} · ${t(c.status)} · ${money(c.amount)}`):r.rows.map(a=>`${a.id} · ${t(a.status)} · CRM: ${t(a.crm)} · ${t(a.payment)}`)
-     reply((r.tool==='expiring'?rw.expiring+'\n':'')+(r.count?`${answerWords.found}: ${r.count}. ${r.count>10?answerWords.first:''}`:answerWords.noRecords),{origin,rows,target:r.tool==='policies'||r.tool==='expiring'?'/policies':r.tool==='claims'?'/claims':'/applications'})
+     const rows = r.tool === 'applications'
+       ? r.rows.map(a => `${a.id} · ${t(a.status)} · CRM: ${t(a.crm)} · ${t(a.payment)}`)
+       : r.tool === 'claims'
+         ? r.rows.map(c => `${c.id} · ${t(c.status)} · ${money(c.amount)}`)
+         : r.rows.map(p => `${p.id} · ${t(p.type)} · ${money(p.premium)} · ${date(p.end)}`)
+     reply((r.tool==='expiring'?rw.expiring+'\n':'')+(r.count?`${answerWords.found}: ${r.count}. ${r.count>10?answerWords.first:''}`:answerWords.noRecords),{origin,rows,target:r.tool==='policies'||r.tool==='expiring'||r.tool==='expired'?'/policies':r.tool==='claims'?'/claims':'/applications'})
     }
     return
    }

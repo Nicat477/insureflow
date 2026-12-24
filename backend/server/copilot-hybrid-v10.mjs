@@ -13,7 +13,7 @@ const texts={
 };
 export function dialogueKind(question){const q=norm(question);
  if(/^(?:salam|salamlar|salam necesen|salam necesiniz|her vaxtiniz xeyir|sabahiniz xeyir|axsaminiz xeyir|hello|hi|hey|good morning|good evening|how are you|привет|здравствуите|здравствуй|добрыи день|доброе утро|как дела)$/u.test(q))return 'hello';
- if(/^(?:sag ol|sag olun|tesekkur(?: edirem|ler)?|cox sag ol(?:un)?|thanks|thank you|thank you very much|спасибо|благодарю)$/u.test(q))return 'thanks';
+ if(/^(?:sag ol|sag olun|tesekkur(?: edirem|ler)?|cox sag ol(?:un)?(?: komeyin(?:iz)? ucun tesekkur edirem)?|komeyin(?:iz)? ucun tesekkur edirem|thanks|thank you|thank you very much|спасибо|благодарю)$/u.test(q))return 'thanks';
  if(/^(?:insureflow|insureflow nedir|bu tetbiq nedir|tetbiq nedir|(?:bu )?(?:tetbiq|platforma|insureflow) haqqinda (?:melumat (?:ver|vere bilersen|vere bilersiniz)|danis)|sen kims[eə]n|sen ne ede bilersen|what is insureflow|what is this app|tell me about (?:the app|insureflow|this platform)|what can you do|who are you|что такое insureflow|расскажи о приложении|что ты умеешь)$/u.test(q))return 'app';
  if(/^(?:nece|ne qeder) sigorta (?:goturum|alim|etdirim)(?: sirketden)?$|^how many (?:insurance )?policies (?:should i|do i need)|^сколько (?:полисов|страховок) (?:мне|нужно)/u.test(q))return 'choice';
  return null;
