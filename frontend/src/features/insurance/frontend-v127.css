@@ -102,3 +102,133 @@
     justify-self:center;margin:0;min-height:44px;max-width:100%;white-space:normal;
   }
 }
+
+/* Desktop record detail fix â€” existing mobile CSS unchanged. */
+@media(min-width:768px){
+  /* V12.8.2: compact, shared, content-sized mobile record dialog. */
+  [data-slot="dialog-content"].if-v127-detail-panel{
+    position:fixed!important;inset:auto!important;top:50%!important;left:50%!important;margin:0!important;
+    --tw-translate-x:-50%;--tw-translate-y:-50%;translate:-50% -50%!important;transform:none!important;scale:none!important;
+    box-sizing:border-box;
+    width:calc(100% - 2 * max(16px, env(safe-area-inset-left,0px), env(safe-area-inset-right,0px)))!important;
+    max-width:440px!important;min-width:0;
+    height:auto!important;min-height:0;
+    max-height:calc(100vh - 32px)!important;
+    max-height:calc(100dvh - 2 * max(16px,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px)))!important;
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;
+    border:1px solid var(--border);border-radius:20px;padding:0;
+    background:var(--card);color:var(--foreground);
+    overflow:hidden;overscroll-behavior:contain;animation:none!important;z-index:10002;
+    box-shadow:0 24px 64px rgb(0 0 0 / .27);
+  }
+  [data-slot="dialog-overlay"]:has(+ [data-slot="dialog-content"].if-v127-detail-panel[data-state="open"]){z-index:10001;background:rgb(12 23 40 / .58)}
+  .if-v127-detail-panel .if-v128-detail-heading{
+    display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px 12px;
+    flex:0 0 auto;padding:18px 18px 15px;
+    background:var(--card);border-bottom:1px solid var(--border);
+  }
+  .if-v127-detail-panel .if-v128-detail-heading [data-slot="dialog-title"]{
+    grid-column:1;grid-row:1;margin:0;font-size:18px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;
+  }
+  .if-v127-detail-panel .if-v128-detail-heading [data-slot="dialog-description"]{
+    grid-column:1;grid-row:2;margin:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere;color:var(--muted-foreground);
+  }
+  .if-v127-detail-panel .if-v128-detail-heading .if-v128-detail-mobile-close{
+    display:inline-flex;grid-column:2;grid-row:1/span 2;width:44px;height:44px;min-width:44px;min-height:44px;
+    justify-self:end;align-self:center;align-items:center;justify-content:center;
+    border:1px solid var(--border);border-radius:12px;background:var(--muted);color:var(--foreground);
+  }
+  .if-v127-detail-panel .if-v128-detail-fields{
+    flex:1 1 auto;min-width:0;min-height:0;margin:0;padding:6px 18px;
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+    display:block;scrollbar-width:thin;
+  }
+  .if-v127-detail-panel .if-v128-detail-fields>div{min-width:0;padding:12px 0;border-bottom:1px solid var(--border)}
+  .if-v127-detail-panel .if-v128-detail-fields>div:last-child{border-bottom:0}
+  .if-v127-detail-panel .if-v128-detail-fields dt{font-size:12px;line-height:1.4;color:var(--muted-foreground)}
+  .if-v127-detail-panel .if-v128-detail-fields dd{min-width:0;margin:5px 0 0;font-size:14px;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+  .if-v127-detail-panel>.if-v128-detail-footer-close{
+    flex:0 0 auto;min-height:44px;height:auto;width:auto;margin:12px 18px 18px;
+    border-radius:11px;padding:10px 16px;background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);
+  }
+  .if-v127-detail-panel :is(.if-v128-detail-mobile-close,.if-v128-detail-footer-close):focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+}
+
+
+/* Desktop record detail fix — existing mobile CSS unchanged. */
+@media(min-width:768px){
+  /* V12.8.2: compact, shared, content-sized mobile record dialog. */
+  [data-slot="dialog-content"].if-v127-detail-panel{
+    position:fixed!important;inset:auto!important;top:50%!important;left:50%!important;margin:0!important;
+    --tw-translate-x:-50%;--tw-translate-y:-50%;translate:-50% -50%!important;transform:none!important;scale:none!important;
+    box-sizing:border-box;
+    width:calc(100% - 2 * max(16px, env(safe-area-inset-left,0px), env(safe-area-inset-right,0px)))!important;
+    max-width:440px!important;min-width:0;
+    height:auto!important;min-height:0;
+    max-height:calc(100vh - 32px)!important;
+    max-height:calc(100dvh - 2 * max(16px,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px)))!important;
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;
+    border:1px solid var(--border);border-radius:20px;padding:0;
+    background:var(--card);color:var(--foreground);
+    overflow:hidden;overscroll-behavior:contain;animation:none!important;z-index:10002;
+    box-shadow:0 24px 64px rgb(0 0 0 / .27);
+  }
+  [data-slot="dialog-overlay"]:has(+ [data-slot="dialog-content"].if-v127-detail-panel[data-state="open"]){z-index:10001;background:rgb(12 23 40 / .58)}
+  .if-v127-detail-panel .if-v128-detail-heading{
+    display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px 12px;
+    flex:0 0 auto;padding:18px 18px 15px;
+    background:var(--card);border-bottom:1px solid var(--border);
+  }
+  .if-v127-detail-panel .if-v128-detail-heading [data-slot="dialog-title"]{
+    grid-column:1;grid-row:1;margin:0;font-size:18px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;
+  }
+  .if-v127-detail-panel .if-v128-detail-heading [data-slot="dialog-description"]{
+    grid-column:1;grid-row:2;margin:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere;color:var(--muted-foreground);
+  }
+  .if-v127-detail-panel .if-v128-detail-heading .if-v128-detail-mobile-close{
+    display:inline-flex;grid-column:2;grid-row:1/span 2;width:44px;height:44px;min-width:44px;min-height:44px;
+    justify-self:end;align-self:center;align-items:center;justify-content:center;
+    border:1px solid var(--border);border-radius:12px;background:var(--muted);color:var(--foreground);
+  }
+  .if-v127-detail-panel .if-v128-detail-fields{
+    flex:1 1 auto;min-width:0;min-height:0;margin:0;padding:6px 18px;
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+    display:block;scrollbar-width:thin;
+  }
+  .if-v127-detail-panel .if-v128-detail-fields>div{min-width:0;padding:12px 0;border-bottom:1px solid var(--border)}
+  .if-v127-detail-panel .if-v128-detail-fields>div:last-child{border-bottom:0}
+  .if-v127-detail-panel .if-v128-detail-fields dt{font-size:12px;line-height:1.4;color:var(--muted-foreground)}
+  .if-v127-detail-panel .if-v128-detail-fields dd{min-width:0;margin:5px 0 0;font-size:14px;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+  .if-v127-detail-panel>.if-v128-detail-footer-close{
+    flex:0 0 auto;min-height:44px;height:auto;width:auto;margin:12px 18px 18px;
+    border-radius:11px;padding:10px 16px;background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);
+  }
+  .if-v127-detail-panel :is(.if-v128-detail-mobile-close,.if-v128-detail-footer-close):focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+}
+
+
+/* Desktop record hover preview — mouse only. */
+.if-detail-hover-preview { display:none; }
+@media (min-width:768px) and (hover:hover) and (pointer:fine) {
+  .if-detail-hover-preview {
+    display:block; z-index:10000; box-sizing:border-box;
+    width: min(320px, calc(100vw - 32px));
+    max-height: min(460px, var(--radix-tooltip-content-available-height, 460px));
+    overflow:auto; overscroll-behavior:contain;
+    background:var(--card); color:var(--foreground);
+    border:1px solid var(--border); border-radius:14px;
+    padding:12px 14px; box-shadow:0 12px 35px rgb(0 0 0 / .18);
+    font-size:13px; line-height:1.4; overflow-wrap:anywhere;
+  }
+  .if-detail-hover-heading { display:grid; gap:3px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .if-detail-hover-heading strong { font-size:14px; }
+  .if-detail-hover-heading span, .if-detail-hover-preview dt, .if-detail-hover-hint { color:var(--muted-foreground); font-size:12px; }
+  .if-detail-hover-preview dl { margin:0; }
+  .if-detail-hover-preview dl>div { padding:7px 0; border-bottom:1px solid var(--border); }
+  .if-detail-hover-preview dd { margin:2px 0 0; font-weight:600; }
+  .if-detail-hover-hint { margin-top:8px; }
+  .if-detail-hover-arrow { fill:var(--card); }
+}
+
