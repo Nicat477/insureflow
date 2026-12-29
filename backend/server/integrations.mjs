@@ -22,6 +22,27 @@ export const properties = [
     value: 90000,
     status: 'Available',
   },
+  {
+    id: 'EML-104',
+    unit: 'Caspian Residence / A-15',
+    customer: 'Demo Customer D',
+    value: 100000,
+    status: 'Reserved',
+  },
+  {
+    id: 'EML-105',
+    unit: 'Park View / B-12',
+    customer: 'Demo Customer E',
+    value: 150000,
+    status: 'Reserved',
+  },
+  {
+    id: 'EML-106',
+    unit: 'City Garden / C-08',
+    customer: 'Demo Customer F',
+    value: 200000,
+    status: 'Reserved',
+  },
 ];
 export class DomainError extends Error {
   constructor(message, status = 400) {
