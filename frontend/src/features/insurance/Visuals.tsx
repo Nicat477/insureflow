@@ -5,7 +5,7 @@ import type { Product } from './types'
 
 const base = '/insurance-images/'
 const products: Record<Product, string> = { Motor: 'motor.jpg', Property: 'property.jpg', Travel: 'travel.jpg', Health: 'health.png' }
-const propertyFiles: Record<string, string> = { 'EML-101': 'caspian-residence.jpg', 'EML-102': 'park-view.jpg', 'EML-103': 'city-garden.jpg' }
+const propertyFiles: Record<string, string> = { 'EML-101': 'caspian-residence.jpg', 'EML-102': 'park-view.jpg', 'EML-103': 'city-garden.jpg', 'EML-104': 'caspian-residence-a15.webp', 'EML-105': 'park-view-b12.webp', 'EML-106': 'city-garden-c08.webp' }
 const logoFiles: Record<string, string> = { Emlax: 'emlax-logo.png', 'Bitrix24 CRM': 'bitrix24-logo.png', '1C Finance': '1c-logo.svg' }
 
 export function Photo({ file, fallback, alt = '', className = '' }: { file: string; fallback?: string; alt?: string; className?: string }) {
