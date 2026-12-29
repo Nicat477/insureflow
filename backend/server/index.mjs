@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { connectPostgres, storageMode } from './postgres-store.mjs';
 import { authConfig, verifiedUser } from './account-auth.mjs';
 import { runTools } from './copilot-agents.mjs';
+import { runSemanticAgent } from './copilot-agent-v12101.mjs';
 import { documentsEnabled, readDocumentBody, analyzeDocument, answerPreparedDocument, DocumentError } from './copilot-documents.mjs';
 import { createDocumentMemory, validHistory, validKnowledgeHistory } from './copilot-conversation.mjs';
 // InsureFlow conversation memory v1
@@ -172,6 +173,21 @@ const server = http.createServer(async (req, res) => {
         catch (e) { if (!res.destroyed) return reply(e instanceof DocumentError ? e.status : 503, { message: e instanceof DocumentError ? e.message : 'Local document analysis unavailable.' }); }
       }
       // InsureFlow Copilot V5: read-only allowlisted tools, verified account only.
+      // V12.10.1: opt-in semantic read-only routing; verified account guard above.
+      if (path === '/api/copilot/agent') {
+        if (req.method !== 'POST') return reply(405, { message: 'POST required.' });
+        if (req.headers.origin && !allowedOrigins.includes(req.headers.origin)) return reply(403, { message: 'Origin not allowed.' });
+        if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, { message: 'JSON required.' });
+        let data; try { data = await readCopilotBody(req); } catch { return reply(400, { message: 'Invalid JSON.' }); }
+        if (typeof data?.question !== 'string' || !data.question.trim() || data.question.length > 800 || !['az','en','ru'].includes(data.language) || (!validKnowledgeHistory(data.history)||data.history?.some(m=>m.role!=='user')) || Object.keys(data).some(k => !['question','language','history'].includes(k))) return reply(400, { message: 'Invalid question.' });
+        const controller=new AbortController();
+        const cancel=()=>{if(!res.writableEnded)controller.abort();};
+        res.once('close',cancel);
+        try { const result=await runSemanticAgent(data.question,data.language,userId,storage,{signal:controller.signal,history:data.history||[]}); const publicKnowledgeV3=process.env.COPILOT_AGENT_V12101==='1'&&process.env.COPILOT_AGENT_V12102==='1'&&process.env.COPILOT_AGENT_V12103==='1'; if(!res.destroyed)return reply(200,publicKnowledgeV3?{...result,publicKnowledgeV3:true}:result); }
+        catch { if(!res.destroyed)return reply(503,{message:'Semantic Copilot unavailable.'}); }
+        finally { res.off('close',cancel); }
+        return;
+      }
       if (path === '/api/copilot/tools') {
         if (!accounts || !userId || !storage) return reply(401, { message: 'Sign in to access Copilot.' });
         if (req.method !== 'POST') return reply(405, { message: 'POST required.' });

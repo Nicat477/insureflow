@@ -1,5 +1,5 @@
 import { performance } from 'node:perf_hooks';
-const routes = new Map([['/api/copilot/search','search'],['/api/copilot/tools','tools'],['/api/copilot/documents','documents'],['/api/copilot/document-followup','document_followup']]);
+const routes = new Map([['/api/copilot/search','search'],['/api/copilot/tools','tools'],['/api/copilot/agent','agent'],['/api/copilot/documents','documents'],['/api/copilot/document-followup','document_followup']]);
 const engines = new Set(['lexical','hybrid','rag','cloud','dialogue','curated']);
 const validUser = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isCopilotRoute = path => routes.has(path);
@@ -30,7 +30,7 @@ export function createCopilotGuard({clock=()=>performance.now(),logger=line=>con
     const key=user.toLowerCase(); let state=users.get(key);
     if(!state){if(users.size>=maxUsers)return reject('rate_limit');state={count:0,docs:0};users.set(key,state);}
     if(state.count>=perUser||route==='documents'&&state.docs>=documentLimit)return reject('rate_limit');
-    const isHeavy=route==='search'||route==='documents'||route==='document_followup';
+    const isHeavy=route==='agent'||route==='search'||route==='documents'||route==='document_followup';
     if(active>=maxActive||isHeavy&&heavy>=1)return reject('busy',5);
     globalCount++;state.count++;if(route==='documents')state.docs++;active++;if(isHeavy)heavy++;
     let released=false;

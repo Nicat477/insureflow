@@ -1,0 +1,30 @@
+import {test,beforeEach} from 'node:test';
+import assert from 'node:assert/strict';
+import {cloudAnswer} from './copilot-hybrid-v10.mjs';
+import {catalog} from './copilot-store.mjs';
+import {resetGroqStateForTests} from './copilot-groq-v1282.mjs';
+import {knowledgeSchema} from './copilot-knowledge-v12103.mjs';
+beforeEach(resetGroqStateForTests);
+const env={COPILOT_AGENT_V12101:'1',COPILOT_AGENT_V12102:'1',COPILOT_AGENT_V12103:'1',COPILOT_AGENT_V12104:'1',COPILOT_CLOUD_AI:'1',GROQ_API_KEY:'mock-only'};
+const json=v=>new Response(JSON.stringify({choices:[{finish_reason:'stop',message:{content:JSON.stringify(v)}}]}));
+const draft=(ids,answer,kind='grounded_text')=>({kind,ids,answer,followups:[]});
+const call=(q,lang,fetcher,lexical=[])=>cloudAnswer(q,lang,[],lexical,catalog,{env,fetcher});
+const travel=catalog.find(e=>e.id==='travel');
+const health=catalog.find(e=>e.id==='health');
+test('new provider schema has plain grounded mode and retains backward compatibility',()=>{assert.ok(knowledgeSchema.properties.kind.enum.includes('grounded_text'));assert.ok(knowledgeSchema.properties.kind.enum.includes('grounded'));});
+for(const [lang,q,entry,body] of [
+ ['az','Səfərdə qəfil xəstələnsəm, sığorta xəstəxana xərclərinə necə kömək edir?',travel,'Səyahət sığortası müqavilədə göstərilmiş riskləri əhatə edə bilər. Ölkə və istisnalar nəzərə alınmalıdır.'],
+ ['en','What does travel insurance actually cover?',travel,'Travel insurance may cover specified risks during a trip, subject to the exclusions and activities.'],
+ ['ru','Что покрывает медицинская страховка?',health,health.text.ru]
+])test('backend owns references in '+lang,async()=>{let n=0;const r=await call(q,lang,async(_,o)=>{n++;const b=JSON.parse(o.body);assert.match(b.messages[0].content,/server renders the source references/);return json(draft([entry.id],body));},[entry]);assert.equal(n,1);assert.equal(r.engine,'cloud');assert.deepEqual(r.entries.map(e=>e.id),[entry.id]);assert.ok(r.answer.startsWith(body));assert.match(r.answer,/\[1\]$/);});
+test('source order and numbering are determined by backend for multiple verified IDs',async()=>{const q='Compare travel and health insurance coverage';const r=await call(q,'en',async()=>json(draft(['health','travel'],'Health insurance may cover specified medical services, whereas travel insurance covers specified trip risks subject to contract conditions.')),[health,travel]);assert.equal(r.engine,'cloud');assert.deepEqual(r.entries.map(e=>e.id),['health','travel']);assert.match(r.answer,/\[1\] \[2\]$/);});
+for(const marker of ['[9]','[travel]','[1, 2]','【2】','［3］'])test('malformed '+marker+' produces explicitly partial verbatim evidence, never bad draft',async()=>{let n=0;const r=await call('What does travel insurance cover abroad?','en',async()=>{n++;return json(draft(['travel'],'UNSUPPORTED DRAFT '+marker));},[travel]);assert.equal(n,1);assert.equal(r.engine,'curated');assert.match(r.answer,/not a complete answer/);assert.ok(r.answer.includes(travel.text.en));assert.doesNotMatch(r.answer,/UNSUPPORTED DRAFT/);assert.deepEqual(r.entries.map(e=>e.id),['travel']);assert.match(r.answer,/\[1\]$/);});
+test('unknown IDs still rejected, no invented sources',async()=>{const r=await call('Explain travel insurance','en',async()=>json(draft(['made-up-source'],'Travel insurance covers all risks.')));assert.notEqual(r?.engine,'cloud');assert.notEqual(r?.engine,'curated');assert.doesNotMatch(r?.answer||'',/covers all risks/);});
+test('grounded text with no evidence rejected',async()=>{const r=await call('Explain travel insurance','en',async()=>json(draft([],'Travel insurance covers all risks.')));assert.notEqual(r?.engine,'cloud');assert.notEqual(r?.engine,'curated');});
+test('retrieval remains possible and only full evidence can be cited',async()=>{let n=0;const r=await call('Explain assistance','en',async(_,o)=>{n++;const b=JSON.parse(JSON.parse(o.body).messages[1].content);if(n===1)return json(draft(['travel'],'','retrieve'));assert.ok(b.catalog.some(d=>d.id==='travel'&&d.text===travel.text.en));return json(draft(['travel'],travel.text.en));});assert.equal(n,2);assert.equal(r.engine,'cloud');assert.equal(r.entries[0].id,'travel');});
+test('general answer remains explicitly labelled, no sources added',async()=>{const r=await call('Explain insurance generally','en',async()=>json(draft([],'Insurance helps manage certain risks.','general')));assert.match(r.answer,/General information/);assert.deepEqual(r.entries,[]);});
+test('account requests still never reach knowledge model',async()=>{const r=await call('show my policies','en',()=>assert.fail('private request reached provider'));assert.equal(r.engine,'dialogue');});
+test('repeated legacy citation mismatch on the reported real question yields only verified excerpts, not a full AI pass',async()=>{let n=0;const r=await call('Səfərdə qəfil xəstələnsəm, sığorta xəstəxana xərclərinə necə kömək edir?','az',async()=>{n++;return json(draft(['travel'],'Uydurma ödəniş zəmanəti [9]','grounded'));});assert.equal(n,2);assert.equal(r.engine,'curated');assert.ok(r.answer.includes(travel.text.az));assert.match(r.answer,/tam cavab deyil/);assert.doesNotMatch(r.answer,/Uydurma ödəniş zəmanəti|\[9\]/);});
+test('unknown source with wrong numbering cannot activate fallback',async()=>{const r=await call('Explain travel insurance','en',async()=>json(draft(['unknown'],'Bad answer [8]','grounded')));assert.notEqual(r?.engine,'curated');assert.notEqual(r?.engine,'cloud');});
+test('unrelated source cannot activate fallback merely because the model selects it',async()=>{const unrelated=catalog.find(e=>e.id==='v9-loss-ratio');const r=await call('What is travel insurance?','en',async()=>json(draft([unrelated.id],'UNRELATED [9]')),[unrelated]);assert.notEqual(r?.engine,'curated');assert.notEqual(r?.engine,'cloud');});
+test('non-grounded response with fake citations still fails validation',async()=>{const r=await call('Explain travel insurance','en',async()=>json(draft([],'Unsupported [9]','general')));assert.notEqual(r?.engine,'cloud');assert.notEqual(r?.engine,'curated');});

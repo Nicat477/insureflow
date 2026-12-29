@@ -1,7 +1,9 @@
 import { curatedQuality, exactCatalogHits } from './copilot-quality-v1285.mjs';
+import { explicitAppNavigation } from './copilot-dialogue-v12103.mjs';
 import { sensitiveText } from './copilot-hybrid-v10.mjs';
 import { AnswerQualityError, validateAnswerQuality } from './copilot-answer-quality.mjs';
 import { simpleDialogue, cloudAnswer, cloudEnabled, helpfulFallback } from './copilot-hybrid-v10.mjs';
+import { resilienceEnabled } from './copilot-resilience-v12104.mjs';
 // if-copilot-hybrid-v10
 import { workspaceGuide, navigationIntent } from './workspace-guide.mjs';
 import { localConversation } from './copilot-hybrid-v10.mjs';
@@ -86,19 +88,22 @@ export function makeRagStore(pool,{fetcher=fetch,env=process.env}={}){
     },
     async answerCopilot(question,language,lexicalSearch,history=[],stream){
       if(!validQuery(question)||!validLanguage(language)||!validKnowledgeHistory(history))throw Error('Invalid request');
-      const guide=workspaceGuide(question,language,history);
+      const v3=env.COPILOT_AGENT_V12101==='1'&&env.COPILOT_AGENT_V12102==='1'&&env.COPILOT_AGENT_V12103==='1';
+      const guide=(!v3||explicitAppNavigation(question))?workspaceGuide(question,language,history):null;
       if(guide)return {answer:guide.answer,engine:'dialogue',entries:[]};
       const conversational=simpleDialogue(question,language);
       if(conversational)return conversational;
-      const curated=!sensitiveText(question)&&curatedQuality(question,language,history,catalog);
+      const curated=!sensitiveText(question)&&(!v3||!/\d/u.test(question))&&curatedQuality(question,language,history,catalog);
       if(curated)return curated;
       const query=contextualQuery(question,history);
       let lexical;
       try{lexical=await lexicalSearch(query);}catch{lexical=exactCatalogHits(query,catalog);}
       if(stream?.signal?.aborted)return {entries:[],engine:'lexical'};
       const fallback={entries:lexical,engine:'lexical'};
-      const navigation=navigationIntent(question,history)?.likely;
-      if(cloudEnabled(env)&&!active){
+      const navigation=(!v3||explicitAppNavigation(question))&&navigationIntent(question,history)?.likely;
+      if(cloudEnabled(env)&&v3&&resilienceEnabled(env)){
+        const answer=await cloudAnswer(question,language,history,lexical,catalog,{env,fetcher,appOnly:!!navigation,stream});if(answer)return answer;
+      }else if(cloudEnabled(env)&&!active){
         active=true;
         try{const answer=await cloudAnswer(question,language,history,lexical,catalog,{env,fetcher,appOnly:!!navigation,stream});if(answer)return answer;}finally{active=false}
       }

@@ -1,4 +1,6 @@
 import { repeatedAnswer } from './copilot-quality-v1285.mjs';
+import { semanticKnowledge } from './copilot-knowledge-v12103.mjs';
+import { resilienceEnabled, publicCacheKey, readPublicCache, writePublicCache, publicProviderMessage } from './copilot-resilience-v12104.mjs';
 import { groqEnabled, groqJSON } from './copilot-groq-v1282.mjs';
 import { finalAnswer, isFollowup } from './copilot-conversation.mjs';
 import { validateAnswerQuality } from './copilot-answer-quality.mjs';
@@ -52,6 +54,15 @@ const languageNames={az:'Azerbaijani',en:'English',ru:'Russian'};
 export async function cloudAnswer(question,language,history,lexical,catalog,{env=process.env,fetcher=fetch,appOnly=false,stream}={}){
  if(!cloudEnabled(env)&&env.__localConversation!==true)return null;
  if(sensitiveText(question)||accountText(question))return result(texts[language].private);
+ // V12.10.3: one structured model call retrieves and answers from the small public corpus.
+ if(env.COPILOT_AGENT_V12101==='1'&&env.COPILOT_AGENT_V12102==='1'&&env.COPILOT_AGENT_V12103==='1'&&env.__localConversation!==true){
+  const privateText=q=>sensitiveText(q)||accountText(q)||/\b(?:adli|named|passport|password|telefon nomresi|phone number)\b|sigorta(?:lar)?(?:im|imiz)\w*.{0,40}(?:goster|sadal|aktiv|quvve|bit|say)|(?:мои|мой|моих)\s+(?:страхов|договор|полис)/iu.test(norm(q));
+  if(privateText(question))return result(texts[language].private);
+  const v4=resilienceEnabled(env),key=v4?publicCacheKey(question,language,history,catalog,appOnly):null;
+  if(v4&&stream?.signal?.aborted)return null;
+  const cached=readPublicCache(key);if(cached)return cached;
+  try{const answer=await semanticKnowledge({question,language,history,lexical,catalog,appFacts,appOnly,ask:(schema,instructions,data)=>callCloud(env,fetcher,'copilot_answer',schema,instructions,data,25000,768,stream),isPrivate:privateText,isCourtesy:q=>['hello','thanks'].includes(dialogueKind(q)),followups:safeFollowups,privateReply:result(texts[language].private)});if(v4&&!stream?.signal?.aborted)writePublicCache(key,answer);return answer;}catch(e){if(v4&&!stream?.signal?.aborted&&(appOnly||!lexical.length||e?.code==='payload_too_large'))return result(publicProviderMessage(language,e?.code||'invalid_response'));return null;}
+ }
  // Only the bounded knowledge turns supplied to this endpoint, no assistant outputs or workspace records.
  const context=history.filter(m=>m.role==='user'&&!sensitiveText(m.text)&&!accountText(m.text)&&!['hello','thanks'].includes(dialogueKind(m.text))).map(m=>({role:'user',text:m.text}));
  const data={question,language:languageNames[language],history:context};
