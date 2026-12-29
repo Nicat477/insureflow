@@ -402,17 +402,19 @@ function Applications() {
     act = useAction((v: { id: string; action: Action; data?: object }) =>
       integrations.action(v.id, v.action, v.data),
     )
-  const a =
-      q.data?.applications.find((x) => x.id === selected) ??
-      q.data?.applications[0],
+  // if-application-selection-stability-v1
+  const busy = create.isPending || act.isPending
+  const a = property ? undefined : q.data?.applications.find((x) => x.id === selected),
     available =
       q.data?.properties.filter(
         (p) =>
           p.status === 'Reserved' &&
           !q.data?.applications.some((x) => x.propertyId === p.id),
       ) ?? []
-  const action = (app: Application, action: Action, data?: object) =>
+  const action = (app: Application, action: Action, data?: object) => {
+    if (busy || !a || a.id !== app.id) return
     act.mutate({ id: app.id, action, data })
+  }
   return (
     <>
       <QueryState
@@ -433,6 +435,7 @@ function Applications() {
               className="if-form"
               onSubmit={(e) => {
                 e.preventDefault()
+                if (busy || !available.some(p => p.id === property)) return
                 create.mutate(
                   { property, key },
                   {
@@ -440,6 +443,7 @@ function Applications() {
                       setSelected(app.id)
                       setProperty('')
                       setKey(crypto.randomUUID())
+                      setScenario('exact')
                       act.reset()
                     },
                   },
@@ -450,8 +454,14 @@ function Applications() {
                 <select
                   required
                   value={property}
+                  disabled={busy}
                   onChange={(e) => {
+                    if (busy) return
                     setProperty(e.target.value)
+                    setSelected('')
+                    setScenario('exact')
+                    create.reset()
+                    act.reset()
                     setKey(crypto.randomUUID())
                   }}
                 >
@@ -469,7 +479,7 @@ function Applications() {
               )}
               <ErrorMessage error={create.error} />
               <div>
-                <Button type={guest ? "button" : "submit"} onClick={guest ? guest.requestAuth : undefined} disabled={!guest && (!available.some(p => p.id === property) || create.isPending)}>
+                <Button type={guest ? "button" : "submit"} onClick={guest ? guest.requestAuth : undefined} disabled={!guest && (!available.some(p => p.id === property) || busy)}>
                   {create.isPending ? t("Creating…") : t("Create application")}
                 </Button>
               </div>
@@ -494,8 +504,13 @@ function Applications() {
                   <Button
                     size="sm"
                     variant={a?.id === x.id ? 'secondary' : 'outline'}
+                    disabled={busy}
                     onClick={() => {
+                      if (busy) return
+                      setProperty('')
+                      setKey(crypto.randomUUID())
                       setSelected(x.id)
+                      create.reset()
                       act.reset()
                       setScenario('exact')
                     }}
@@ -543,7 +558,7 @@ function Applications() {
                       className="if-select max-w-48"
                       value={scenario}
                       onChange={(e) => setScenario(e.target.value)}
-                      disabled={a.status !== 'Awaiting payment'}
+                      disabled={busy || a.status !== 'Awaiting payment'}
                     >
                       <option value="exact">{t("Exact amount")}</option>
                       <option value="wrong">{t("Wrong amount (test)")}</option>
