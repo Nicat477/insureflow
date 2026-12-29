@@ -17,7 +17,7 @@ const optimized: Record<string, readonly [number, number]> = {
 const v129 = new Set(['premium/baku-skyline.jpg', 'premium/living-room.jpg', 'banners/dashboard-motor.jpg', 'premium/lounge.jpg', 'travel.jpg'])
 
 function optimizedUrl(file: string, width: number) {
-  return (v129.has(file) ? '/v129-art/' : '/v119-art/') + file.replace(/\//g, '-').replace(/\.jpg$/, '') + '-' + width + '.webp'
+  return (v129.has(file) ? '/v129b-art/' : '/v119-art/') + file.replace(/\//g, '-').replace(/\.jpg$/, '') + '-' + width + '.webp'
 }
 
 export function OptimizedPhoto({ file, fallback, alt = '', eager = false, priority = 'auto', sizes = '100vw', onUnavailable, onReady }: {
